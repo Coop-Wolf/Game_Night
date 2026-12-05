@@ -13,6 +13,7 @@ Brief overview of the core source files in **Game Night**.
 - `games/shirtShowdown.ts` — State and action types for `Shirt Showdown`.
 - `games/whoSaidThat.ts` — State and action types for `Who Said That?`.
 - `games/drawAndPass.ts` — State and action types for `Draw & Pass`.
+- `games/closestWins.ts` — State and action types for `Closest Wins`.
 
 ## Server (`apps/server/src`)
 - `index.ts` — Express + Socket.IO entry point; binds to `0.0.0.0`, loads DB content, and serves `/api/health`.
@@ -41,6 +42,8 @@ Brief overview of the core source files in **Game Night**.
 - `games/whoSaidThat/index.ts` — Server state machine, fair author rotation, and scoring for `Who Said That?`.
 - `games/whoSaidThat/prompts.ts` — 200 `Who Said That?` prompts used for seeding and fallback.
 - `games/drawAndPass/index.ts` — Server state machine and sketchbook-passing chain logic for `Draw & Pass`.
+- `games/closestWins/index.ts` — Server state machine, absolute-distance ranking, and scoring for `Closest Wins`.
+- `games/closestWins/questions.ts` — 201 verifiable numeric trivia questions used for seeding and fallback.
 
 ## Client (`apps/client/src`)
 - `App.tsx` — Top-level router (`/`, `/host`, `/join`, `/join/:code`).
@@ -71,3 +74,5 @@ Brief overview of the core source files in **Game Night**.
 - `games/whoSaidThat/PlayerScreen.tsx` — Phone controller for answering prompts and guessing authors in `Who Said That?`.
 - `games/drawAndPass/HostScreen.tsx` — TV display for `Draw & Pass` progress and full sketchbook chain reveals.
 - `games/drawAndPass/PlayerScreen.tsx` — Phone controller for drawing and guessing passed sketchbooks in `Draw & Pass`.
+- `games/closestWins/HostScreen.tsx` — TV display for `Closest Wins` estimation prompts, ranked reveals, and scores.
+- `games/closestWins/PlayerScreen.tsx` — Phone controller for entering numeric estimates in `Closest Wins`.

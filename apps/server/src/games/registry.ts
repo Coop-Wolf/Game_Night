@@ -1,5 +1,6 @@
 import type { GameMetadata } from '@game-night/shared';
 import type { GameModule } from './types.js';
+import { closestWinsGame } from './closestWins/index.js';
 import { drawAndPassGame } from './drawAndPass/index.js';
 import { fibbageGame } from './fibbage/index.js';
 import { mostLikelyGame } from './mostLikely/index.js';
@@ -19,6 +20,7 @@ const games = new Map<string, GameModule<any, any, any, any>>([
   [shirtShowdownGame.meta.id, shirtShowdownGame],
   [whoSaidThatGame.meta.id, whoSaidThatGame],
   [drawAndPassGame.meta.id, drawAndPassGame],
+  [closestWinsGame.meta.id, closestWinsGame],
 ]);
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any

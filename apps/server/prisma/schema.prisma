@@ -63,3 +63,13 @@ model WhoSaidThatPrompt {
   active    Boolean  @default(true)
   createdAt DateTime @default(now())
 }
+
+model ClosestWinsQuestion {
+  id        Int      @id @default(autoincrement())
+  prompt    String   @unique
+  answer    Float
+  unit      String   @default("")
+  pack      String   @default("base")
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+}

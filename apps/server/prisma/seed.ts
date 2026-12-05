@@ -1,5 +1,6 @@
 import { PrismaBetterSqlite3 } from '@prisma/adapter-better-sqlite3';
 import { PrismaClient } from '../src/generated/prisma/client.js';
+import { CLOSEST_WINS_QUESTIONS } from '../src/games/closestWins/questions.js';
 import { FIBBAGE_QUESTIONS } from '../src/games/fibbage/questions.js';
 import { MOST_LIKELY_PROMPTS } from '../src/games/mostLikely/prompts.js';
 import { QUIPLASH_PROMPTS } from '../src/games/quiplash/prompts.js';
@@ -88,8 +89,25 @@ async function main() {
     });
   }
 
+  for (const q of CLOSEST_WINS_QUESTIONS) {
+    await prisma.closestWinsQuestion.upsert({
+      where: { prompt: q.prompt },
+      update: {
+        answer: q.answer,
+        unit: q.unit,
+      },
+      create: {
+        prompt: q.prompt,
+        answer: q.answer,
+        unit: q.unit,
+        pack: 'base',
+        active: true,
+      },
+    });
+  }
+
   console.log(
-    `Seeded ${QUIPLASH_PROMPTS.length} Quiplash prompts, ${FIBBAGE_QUESTIONS.length} Fibbage questions, ${SPEED_TRIVIA_QUESTIONS.length} Speed Trivia questions, ${SKETCH_PROMPTS.length} Sketch prompts, ${MOST_LIKELY_PROMPTS.length} Most Likely prompts, and ${WHO_SAID_THAT_PROMPTS.length} Who Said That prompts.`
+    `Seeded ${QUIPLASH_PROMPTS.length} Quiplash prompts, ${FIBBAGE_QUESTIONS.length} Fibbage questions, ${SPEED_TRIVIA_QUESTIONS.length} Speed Trivia questions, ${SKETCH_PROMPTS.length} Sketch prompts, ${MOST_LIKELY_PROMPTS.length} Most Likely prompts, ${WHO_SAID_THAT_PROMPTS.length} Who Said That prompts, and ${CLOSEST_WINS_QUESTIONS.length} Closest Wins questions.`
   );
 }
 

@@ -71,3 +71,8 @@ export type MostLikelyPrompt = Prisma.MostLikelyPromptModel
  * 
  */
 export type WhoSaidThatPrompt = Prisma.WhoSaidThatPromptModel
+/**
+ * Model ClosestWinsQuestion
+ * 
+ */
+export type ClosestWinsQuestion = Prisma.ClosestWinsQuestionModel

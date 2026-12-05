@@ -1,3 +1,4 @@
+import { CLOSEST_WINS_QUESTIONS } from '../games/closestWins/questions.js';
 import { FIBBAGE_QUESTIONS } from '../games/fibbage/questions.js';
 import { MOST_LIKELY_PROMPTS } from '../games/mostLikely/prompts.js';
 import { QUIPLASH_PROMPTS } from '../games/quiplash/prompts.js';
@@ -29,6 +30,13 @@ export interface SketchPromptItem {
   decoys: string[];
 }
 
+export interface ClosestWinsQuestionItem {
+  id: number;
+  prompt: string;
+  answer: number;
+  unit: string;
+}
+
 let cachedQuiplashPrompts: string[] = [...QUIPLASH_PROMPTS];
 let cachedFibbageQuestions: FibbageQuestionItem[] = FIBBAGE_QUESTIONS.map((q, idx) => ({
   id: idx + 1,
@@ -50,6 +58,13 @@ let cachedSketchPrompts: SketchPromptItem[] = SKETCH_PROMPTS.map((p, idx) => ({
 }));
 let cachedMostLikelyPrompts: string[] = [...MOST_LIKELY_PROMPTS];
 let cachedWhoSaidThatPrompts: string[] = [...WHO_SAID_THAT_PROMPTS];
+let cachedClosestWinsQuestions: ClosestWinsQuestionItem[] =
+  CLOSEST_WINS_QUESTIONS.map((q, idx) => ({
+    id: idx + 1,
+    prompt: q.prompt,
+    answer: q.answer,
+    unit: q.unit,
+  }));
 
 function parseStringArray(jsonText: string): string[] {
   try {
@@ -132,8 +147,21 @@ export async function loadContentFromDb(): Promise<void> {
     cachedWhoSaidThatPrompts = whoSaidThatRows.map((p) => p.text);
   }
 
+  const closestWinsRows = await prisma.closestWinsQuestion.findMany({
+    where: { active: true },
+  });
+
+  if (closestWinsRows.length > 0) {
+    cachedClosestWinsQuestions = closestWinsRows.map((q) => ({
+      id: q.id,
+      prompt: q.prompt,
+      answer: q.answer,
+      unit: q.unit,
+    }));
+  }
+
   console.log(
-    `[db] loaded ${cachedQuiplashPrompts.length} Quiplash prompts, ${cachedFibbageQuestions.length} Fibbage questions, ${cachedSpeedTriviaQuestions.length} Speed Trivia questions, ${cachedSketchPrompts.length} Sketch prompts, ${cachedMostLikelyPrompts.length} Most Likely prompts, and ${cachedWhoSaidThatPrompts.length} Who Said That prompts`
+    `[db] loaded ${cachedQuiplashPrompts.length} Quiplash prompts, ${cachedFibbageQuestions.length} Fibbage questions, ${cachedSpeedTriviaQuestions.length} Speed Trivia questions, ${cachedSketchPrompts.length} Sketch prompts, ${cachedMostLikelyPrompts.length} Most Likely prompts, ${cachedWhoSaidThatPrompts.length} Who Said That prompts, and ${cachedClosestWinsQuestions.length} Closest Wins questions`
   );
 }
 
@@ -159,4 +187,8 @@ export function getMostLikelyPrompts(): string[] {
 
 export function getWhoSaidThatPrompts(): string[] {
   return cachedWhoSaidThatPrompts;
+}
+
+export function getClosestWinsQuestions(): ClosestWinsQuestionItem[] {
+  return cachedClosestWinsQuestions;
 }

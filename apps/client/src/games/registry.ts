@@ -1,4 +1,6 @@
 import type { ComponentType } from 'react';
+import { ClosestWinsHostScreen } from './closestWins/HostScreen';
+import { ClosestWinsPlayerScreen } from './closestWins/PlayerScreen';
 import { DrawAndPassHostScreen } from './drawAndPass/HostScreen';
 import { DrawAndPassPlayerScreen } from './drawAndPass/PlayerScreen';
 import { FibbageHostScreen } from './fibbage/HostScreen';
@@ -66,6 +68,10 @@ const gameUIRegistry: Record<string, RegisteredGameUI> = {
   'draw-and-pass': {
     HostScreen: DrawAndPassHostScreen,
     PlayerScreen: DrawAndPassPlayerScreen,
+  },
+  'closest-wins': {
+    HostScreen: ClosestWinsHostScreen,
+    PlayerScreen: ClosestWinsPlayerScreen,
   },
 };
 

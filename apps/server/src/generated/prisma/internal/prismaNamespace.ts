@@ -402,7 +402,8 @@ export const ModelName = {
   SpeedTriviaQuestion: 'SpeedTriviaQuestion',
   SketchPrompt: 'SketchPrompt',
   MostLikelyPrompt: 'MostLikelyPrompt',
-  WhoSaidThatPrompt: 'WhoSaidThatPrompt'
+  WhoSaidThatPrompt: 'WhoSaidThatPrompt',
+  ClosestWinsQuestion: 'ClosestWinsQuestion'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -418,7 +419,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "quiplashPrompt" | "fibbageQuestion" | "speedTriviaQuestion" | "sketchPrompt" | "mostLikelyPrompt" | "whoSaidThatPrompt"
+    modelProps: "quiplashPrompt" | "fibbageQuestion" | "speedTriviaQuestion" | "sketchPrompt" | "mostLikelyPrompt" | "whoSaidThatPrompt" | "closestWinsQuestion"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -866,6 +867,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    ClosestWinsQuestion: {
+      payload: Prisma.$ClosestWinsQuestionPayload<ExtArgs>
+      fields: Prisma.ClosestWinsQuestionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ClosestWinsQuestionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClosestWinsQuestionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ClosestWinsQuestionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClosestWinsQuestionPayload>
+        }
+        findFirst: {
+          args: Prisma.ClosestWinsQuestionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClosestWinsQuestionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ClosestWinsQuestionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClosestWinsQuestionPayload>
+        }
+        findMany: {
+          args: Prisma.ClosestWinsQuestionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClosestWinsQuestionPayload>[]
+        }
+        create: {
+          args: Prisma.ClosestWinsQuestionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClosestWinsQuestionPayload>
+        }
+        createMany: {
+          args: Prisma.ClosestWinsQuestionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ClosestWinsQuestionCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClosestWinsQuestionPayload>[]
+        }
+        delete: {
+          args: Prisma.ClosestWinsQuestionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClosestWinsQuestionPayload>
+        }
+        update: {
+          args: Prisma.ClosestWinsQuestionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClosestWinsQuestionPayload>
+        }
+        deleteMany: {
+          args: Prisma.ClosestWinsQuestionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ClosestWinsQuestionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ClosestWinsQuestionUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClosestWinsQuestionPayload>[]
+        }
+        upsert: {
+          args: Prisma.ClosestWinsQuestionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClosestWinsQuestionPayload>
+        }
+        aggregate: {
+          args: Prisma.ClosestWinsQuestionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateClosestWinsQuestion>
+        }
+        groupBy: {
+          args: Prisma.ClosestWinsQuestionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ClosestWinsQuestionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ClosestWinsQuestionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ClosestWinsQuestionCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -974,6 +1049,19 @@ export const WhoSaidThatPromptScalarFieldEnum = {
 } as const
 
 export type WhoSaidThatPromptScalarFieldEnum = (typeof WhoSaidThatPromptScalarFieldEnum)[keyof typeof WhoSaidThatPromptScalarFieldEnum]
+
+
+export const ClosestWinsQuestionScalarFieldEnum = {
+  id: 'id',
+  prompt: 'prompt',
+  answer: 'answer',
+  unit: 'unit',
+  pack: 'pack',
+  active: 'active',
+  createdAt: 'createdAt'
+} as const
+
+export type ClosestWinsQuestionScalarFieldEnum = (typeof ClosestWinsQuestionScalarFieldEnum)[keyof typeof ClosestWinsQuestionScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -1181,6 +1269,7 @@ export type GlobalOmitConfig = {
   sketchPrompt?: Prisma.SketchPromptOmit
   mostLikelyPrompt?: Prisma.MostLikelyPromptOmit
   whoSaidThatPrompt?: Prisma.WhoSaidThatPromptOmit
+  closestWinsQuestion?: Prisma.ClosestWinsQuestionOmit
 }
 
 /* Types for Logging */
