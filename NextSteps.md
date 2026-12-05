@@ -2,6 +2,10 @@
 
 Planned expansions for **Game Night**.
 
+## Full Screen
+
+allow for full screen so we dont see browser tabs and stuff.
+
 ## 1. New Games
 Implement via the existing `GameModule` interface (`apps/server/src/games`) and client `registry.ts`:
 - **Head-to-Head Bracket** — Players submit answers to a category and vote through a single-elimination tournament bracket.
