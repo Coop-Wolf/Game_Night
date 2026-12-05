@@ -7,3 +7,4 @@ export * from './games/sketch.js';
 export * from './games/mostLikely.js';
 export * from './games/shirtShowdown.js';
 export * from './games/whoSaidThat.js';
+export * from './games/drawAndPass.js';

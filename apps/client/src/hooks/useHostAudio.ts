@@ -33,6 +33,7 @@ const REVEAL_PHASES = new Set([
   'REVEAL_TRUTH',
   'ANSWER_REVEAL',
   'REVEAL',
+  'SHOWCASE',
 ]);
 
 export function useHostAudio(roomState: HostRoomState | null) {
@@ -99,7 +100,7 @@ export function useHostAudio(roomState: HostRoomState | null) {
     if (phase && phase !== prevPhaseRef.current) {
       if (REVEAL_PHASES.has(phase)) {
         soundEngine.playSfx('reveal');
-      } else if (phase === 'FINAL_RESULTS') {
+      } else if (phase === 'FINAL_RESULTS' || phase === 'FINISHED') {
         soundEngine.playSfx('winner');
       }
       lastTickSecondRef.current = null;

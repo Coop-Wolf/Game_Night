@@ -404,4 +404,404 @@ export const SKETCH_PROMPTS: SeedSketchPrompt[] = [
     prompt: 'A time traveler stepping out of a phone booth',
     decoys: ['A mad scientist inventing a ray gun', 'A knight walking through a portal', 'An astronaut floating in zero gravity'],
   },
+  {
+    prompt: 'A hippo doing ballet in a tutu',
+    decoys: ['An elephant tap dancing', 'A rhino doing gymnastics', 'A bear ice skating'],
+  },
+  {
+    prompt: 'A seagull stealing an ice cream cone',
+    decoys: ['A pigeon eating a slice of pizza', 'A pelican swallowing a fish', 'A crow stealing shiny keys'],
+  },
+  {
+    prompt: 'A cactus wearing boxing gloves',
+    decoys: ['A pineapple wearing sunglasses', 'A watermelon with a mustache', 'A mushroom holding a shield'],
+  },
+  {
+    prompt: 'A cat flying a hot air balloon',
+    decoys: ['A dog piloting a blimp', 'A mouse riding a paper airplane', 'A hamster in a rocket ship'],
+  },
+  {
+    prompt: 'A pirate digging up an old boot instead of treasure',
+    decoys: ['A fisherman catching a tire', 'A diver finding a sunken bicycle', 'A treasure hunter opening an empty chest'],
+  },
+  {
+    prompt: 'A llama spitting at a traffic camera',
+    decoys: ['A camel sneezing in the desert', 'An alpaca photobombing a wedding', 'A goat chewing a stop sign'],
+  },
+  {
+    prompt: 'A snowman melting in front of a campfire',
+    decoys: ['A candle melting on a cake', 'An ice cream cone dripping in the sun', 'A popsicle crying in summer'],
+  },
+  {
+    prompt: 'A spider knitting a cozy scarf',
+    decoys: ['A caterpillar sewing a jacket', 'An ant weaving a basket', 'A silkworm making a hammock'],
+  },
+  {
+    prompt: 'A panda sliding down a rainbow',
+    decoys: ['A koala sliding down a waterfall', 'A sloth swinging on a vine', 'A monkey sliding down a fire pole'],
+  },
+  {
+    prompt: 'A zombie ordering a salad at a drive-thru',
+    decoys: ['A vampire buying garlic bread', 'A werewolf getting a flea bath', 'A ghost buying bedsheets'],
+  },
+  {
+    prompt: 'A giraffe wearing a very long scarf',
+    decoys: ['A snake wearing a tiny sweater', 'An ostrich wearing a necktie', 'A flamingo wearing leg warmers'],
+  },
+  {
+    prompt: 'A dog trying to catch its own tail in a kiddie pool',
+    decoys: ['A cat chasing a laser dot', 'A puppy digging a giant hole', 'A frog jumping into a fountain'],
+  },
+  {
+    prompt: 'A robot watering a plastic plant',
+    decoys: ['An alien mowing a carpet', 'A cyborg charging a potato', 'A drone walking a stuffed dog'],
+  },
+  {
+    prompt: 'A squirrel riding a skateboard down a handrail',
+    decoys: ['A raccoon riding a BMX bike', 'A chipmunk on a scooter', 'A ferret on rollerblades'],
+  },
+  {
+    prompt: 'A witch parallel parking her broomstick',
+    decoys: ['A wizard getting a speeding ticket', 'A fairy losing her wand', 'A genie stuck in traffic'],
+  },
+  {
+    prompt: 'A frog conducting a symphony orchestra',
+    decoys: ['A cricket playing a tiny violin', 'A toad playing a tuba', 'A bird singing opera'],
+  },
+  {
+    prompt: 'A donut lifting weights to get sprinkles',
+    decoys: ['A bagel running on a track', 'A croissant doing yoga', 'A cupcake jumping rope'],
+  },
+  {
+    prompt: 'A bear riding a unicycle through a circus tent',
+    decoys: ['A lion jumping through a flaming hoop', 'An elephant balancing on a ball', 'A seal clapping with a beach ball'],
+  },
+  {
+    prompt: 'A penguin wearing a Hawaiian shirt and sunglasses',
+    decoys: ['A polar bear holding a surfboard', 'A walrus lounging on a beach chair', 'A puffin sipping coconut water'],
+  },
+  {
+    prompt: 'A knight getting chased by an angry goose',
+    decoys: ['A king running from a bee', 'A prince chased by a rooster', 'A viking hiding from a crab'],
+  },
+  {
+    prompt: 'A taco doing a backflip into a plate',
+    decoys: ['A burrito rolling down a hill', 'A pancake flipping onto a ceiling', 'A meatball rolling off a table'],
+  },
+  {
+    prompt: 'A turtle with a jetpack strapped to its shell',
+    decoys: ['A snail with rocket boosters', 'A tortoise on a hoverboard', 'A hedgehog with wings'],
+  },
+  {
+    prompt: 'A shark brushing all 300 of its teeth',
+    decoys: ['A crocodile flossing with rope', 'A whale using a giant toothbrush', 'A piranha eating corn on the cob'],
+  },
+  {
+    prompt: 'A raccoon wearing a tiny chef hat making soup',
+    decoys: ['A mouse baking a baguette', 'A fox flipping crepes', 'A badger grilling hot dogs'],
+  },
+  {
+    prompt: 'An owl drinking a giant cup of espresso',
+    decoys: ['A rooster yawning at sunrise', 'A bat hanging upside down with tea', 'A sloth sipping an energy drink'],
+  },
+  {
+    prompt: 'A dinosaur struggling to open a jar of pickles',
+    decoys: ['A T-Rex trying to use chopsticks', 'A stegosaurus wearing a backpack', 'A raptor playing video games'],
+  },
+  {
+    prompt: 'A mermaid brushing her hair with a fork',
+    decoys: ['A pirate combing his beard with a crab', 'A diver taking notes underwater', 'An octopus holding eight mirrors'],
+  },
+  {
+    prompt: 'A cloud using a watering can on a flower',
+    decoys: ['A sun wearing sunscreen', 'A rainbow painting a fence', 'A lightning bolt charging a phone'],
+  },
+  {
+    prompt: 'A monkey stealing a tourist’s camera',
+    decoys: ['A parrot stealing sunglasses', 'A raccoon stealing a backpack', 'A squirrel stealing a sandwich'],
+  },
+  {
+    prompt: 'A skeleton trying on hats at a clothing store',
+    decoys: ['A ghost looking in a mirror', 'A mummy picking out bandages', 'A vampire shopping for sunglasses'],
+  },
+  {
+    prompt: 'A cow wearing headphones listening to music',
+    decoys: ['A pig singing into a hairbrush', 'A sheep playing drums', 'A horse dancing in a barn'],
+  },
+  {
+    prompt: 'A UFO trying to parallel park between two skyscrapers',
+    decoys: ['A rocket crashing into a giant marshmallow', 'A helicopter landing on a trampoline', 'A blimp stuck in a tree'],
+  },
+  {
+    prompt: 'A crab snipping a ribbon at a grand opening',
+    decoys: ['A lobster cutting a cake', 'A beaver cutting down a Christmas tree', 'A swordfish slicing a watermelon'],
+  },
+  {
+    prompt: 'A cat sleeping inside a giant shoe',
+    decoys: ['A puppy napping in a flowerpot', 'A bunny hiding in a mailbox', 'A kitten sitting inside a mug'],
+  },
+  {
+    prompt: 'A hot dog putting ketchup on itself',
+    decoys: ['A burger adding extra pickles', 'A french fry dipping into ketchup', 'A pretzel sprinkling salt on itself'],
+  },
+  {
+    prompt: 'A wizard accidentally turning his beard into spaghetti',
+    decoys: ['A witch turning her broom into a snake', 'A magician pulling a shark from a hat', 'An alchemist blowing up a cauldron'],
+  },
+  {
+    prompt: 'A kangaroo carrying groceries in its pouch',
+    decoys: ['A pelican carrying mail in its beak', 'A camel carrying a sofa', 'A beaver carrying books on its tail'],
+  },
+  {
+    prompt: 'A goldfish driving a water-filled car',
+    decoys: ['A hamster driving a ball-shaped car', 'A turtle riding a Roomba', 'A frog riding a lawnmower'],
+  },
+  {
+    prompt: 'A moose stuck in a hammock',
+    decoys: ['A deer tangled in a soccer net', 'A bear stuck in a tree swing', 'An elk standing on a seesaw'],
+  },
+  {
+    prompt: 'A pirate ship sailing inside a giant bathtub',
+    decoys: ['A rubber duck leading a navy fleet', 'A toy submarine in a fish tank', 'A paper boat in a rain gutter'],
+  },
+  {
+    prompt: 'A bee delivering a tiny Amazon package',
+    decoys: ['A carrier pigeon holding a postcard', 'A stork carrying a pizza box', 'An eagle carrying a briefcase'],
+  },
+  {
+    prompt: 'A chameleon wearing a rainbow tie-dye shirt',
+    decoys: ['A zebra wearing polka dots', 'A leopard wearing plaid', 'A tiger wearing stripes on stripes'],
+  },
+  {
+    prompt: 'A snowman holding a hair dryer like a weapon',
+    decoys: ['A gingerbread man running from a fork', 'A marshmallow hiding from a campfire', 'An ice cube wearing a winter coat'],
+  },
+  {
+    prompt: 'A penguin bowling using a frozen fish',
+    decoys: ['A polar bear playing curling', 'A seal playing volleyball', 'An otter playing water polo'],
+  },
+  {
+    prompt: 'A dog wearing glasses reading the morning newspaper',
+    decoys: ['A cat typing on a laptop', 'A parrot reading a dictionary', 'A rabbit checking the stock market'],
+  },
+  {
+    prompt: 'A volcano sneezing out lava and smoke',
+    decoys: ['A geyser spraying soda', 'A tornado eating a barn', 'An iceberg cracking in half'],
+  },
+  {
+    prompt: 'A ninja slicing a flying tomato in mid-air',
+    decoys: ['A samurai chopping sushi', 'A chef juggling knives and onions', 'A pirate slicing a pineapple'],
+  },
+  {
+    prompt: 'A koala hugging a giant iced coffee cup',
+    decoys: ['A sloth hugging a pillow', 'A panda hugging a giant bamboo', 'A cat hugging a warm laptop'],
+  },
+  {
+    prompt: 'A duck wearing a detective trench coat and magnifying glass',
+    decoys: ['A goose wearing a judge’s wig', 'A pigeon wearing a pilot helmet', 'A chicken wearing a lab coat'],
+  },
+  {
+    prompt: 'A snail crossing the finish line in first place',
+    decoys: ['A turtle holding a gold trophy', 'A sloth standing on a podium', 'A worm wearing a medal'],
+  },
+  {
+    prompt: 'A dragon accidentally burning its own birthday cake',
+    decoys: ['A phoenix lighting a campfire', 'A wizard spilling a potion', 'A chef setting a pan on fire'],
+  },
+  {
+    prompt: 'A goat eating a homework assignment',
+    decoys: ['A dog chewing a report card', 'A cat shredding toilet paper', 'A hamster chewing a charging cable'],
+  },
+  {
+    prompt: 'A strawberry wearing a tiny crown',
+    decoys: ['A pineapple wearing a tuxedo', 'A banana wearing a cape', 'An avocado wearing a beret'],
+  },
+  {
+    prompt: 'A flamingo standing on one leg on a tightrope',
+    decoys: ['A stork balancing on a flagpole', 'A crane standing on a surfboard', 'A swan balancing on a beach ball'],
+  },
+  {
+    prompt: 'A robot crying oil tears at a sad movie',
+    decoys: ['An alien laughing at a comedy', 'A ghost eating popcorn at a theater', 'A monster hiding under a theater seat'],
+  },
+  {
+    prompt: 'A squirrel riding a Roomba like a surfboard',
+    decoys: ['A cat riding a vacuum cleaner', 'A frog riding a skateboard', 'A duck riding a lawnmower'],
+  },
+  {
+    prompt: 'A Yeti sipping hot cocoa in a log cabin',
+    decoys: ['Bigfoot roasting a hot dog', 'A Loch Ness monster taking a bubble bath', 'An alien camping in the woods'],
+  },
+  {
+    prompt: 'A pizza delivery guy riding a pogo stick',
+    decoys: ['A mailman on rollerblades', 'A waiter balancing plates on a unicycle', 'A courier on a skateboard'],
+  },
+  {
+    prompt: 'A hedgehog using its spikes to carry strawberries',
+    decoys: ['A porcupine carrying marshmallows', 'A cactus holding balloons', 'A crab holding french fries'],
+  },
+  {
+    prompt: 'A whale sneezing a giant rainbow out of its blowhole',
+    decoys: ['A dolphin jumping through a hoop', 'A fountain spraying glitter', 'A submarine launching confetti'],
+  },
+  {
+    prompt: 'A frog prince waiting at a bus stop in the rain',
+    decoys: ['A toad sitting under a mushroom umbrella', 'A lizard waiting for a taxi', 'A duck standing in a puddle'],
+  },
+  {
+    prompt: 'A scarecrow trying to take a selfie with crows',
+    decoys: ['A snowman posing with squirrels', 'A statue posing with pigeons', 'A mannequin posing with shoppers'],
+  },
+  {
+    prompt: 'A hamster lifting a single giant sunflower seed',
+    decoys: ['An ant lifting a potato chip', 'A mouse pushing a marshmallow', 'A beetle rolling a grape'],
+  },
+  {
+    prompt: 'A pirate captain using a rubber duck as a compass',
+    decoys: ['A sailor steering with a frying pan', 'An explorer reading an upside-down map', 'A captain looking through two toilet paper rolls'],
+  },
+  {
+    prompt: 'A sheep jumping over a sleeping person’s bed',
+    decoys: ['A cow jumping over the moon', 'A horse leaping over a fence', 'A goat jumping on a trampoline'],
+  },
+  {
+    prompt: 'A lobster playing a tiny accordion',
+    decoys: ['A crab playing maracas', 'An octopus playing a drum set', 'A shrimp playing a flute'],
+  },
+  {
+    prompt: 'A ghost trying to scare a dog who just wants to play fetch',
+    decoys: ['A skeleton throwing a bone to a puppy', 'A vampire petting a bat', 'A zombie playing tug-of-war'],
+  },
+  {
+    prompt: 'A banana slipping on another banana peel',
+    decoys: ['An egg tripping over a spoon', 'A stick of butter sliding down a pan', 'An ice cube skating on a counter'],
+  },
+  {
+    prompt: 'A bear fishing with a tiny plastic toy rod',
+    decoys: ['A penguin ice fishing with a net', 'A pelican scooping fish with a bucket', 'A cat fishing in a goldfish bowl'],
+  },
+  {
+    prompt: 'A superhero folding laundry at super speed',
+    decoys: ['A wizard sweeping with a magic broom', 'A robot washing dishes', 'A ninja ironing a cape'],
+  },
+  {
+    prompt: 'A pigeon wearing a tiny backpack going to school',
+    decoys: ['A squirrel carrying a lunchbox', 'A duck wearing a graduation cap', 'A raccoon reading a textbook'],
+  },
+  {
+    prompt: 'A pineapple surfing a giant ocean wave',
+    decoys: ['A coconut riding a jet ski', 'A mango paddleboarding', 'A watermelon floating on a pool noodle'],
+  },
+  {
+    prompt: 'A cat judging someone’s cooking from the kitchen counter',
+    decoys: ['A dog begging under the dinner table', 'A parrot critiquing a chef', 'A mouse tasting soup with a spoon'],
+  },
+  {
+    prompt: 'A giraffe trying to hide behind a skinny streetlight',
+    decoys: ['An elephant hiding behind a small bush', 'A hippo hiding behind a beach umbrella', 'A bear hiding behind a stop sign'],
+  },
+  {
+    prompt: 'A toaster popping up two slices of burnt toast like fireworks',
+    decoys: ['A popcorn maker overflowing everywhere', 'A blender exploding a smoothie', 'A soda bottle erupting with Mentos'],
+  },
+  {
+    prompt: 'A T-Rex trying to take a selfie with tiny arms',
+    decoys: ['A T-Rex trying to tie a necktie', 'A T-Rex trying to play the piano', 'A T-Rex trying to carry groceries'],
+  },
+  {
+    prompt: 'A penguin wearing flippers on top of its feet',
+    decoys: ['A duck wearing swim goggles', 'A frog wearing water wings', 'A crab wearing a life vest'],
+  },
+  {
+    prompt: 'A knight jousting on a giant dachshund',
+    decoys: ['A cowboy riding a giant rooster', 'A viking riding a polar bear', 'A wizard riding a giant snail'],
+  },
+  {
+    prompt: 'A coffee bean lifting weights to become espresso',
+    decoys: ['A tea bag relaxing in a hot mug', 'A sugar cube diving into coffee', 'A marshmallow swimming in hot cocoa'],
+  },
+  {
+    prompt: 'A fox wearing a monocle and top hat',
+    decoys: ['A badger wearing a bowtie', 'A raccoon wearing a tuxedo', 'An owl wearing reading glasses'],
+  },
+  {
+    prompt: 'A mermaid eating sushi and looking guilty',
+    decoys: ['A shark going vegan with a salad', 'A cat eating broccoli', 'A bear eating honey from a jar'],
+  },
+  {
+    prompt: 'A broomstick sweeping by itself while the witch naps',
+    decoys: ['A mop dancing in a bucket', 'A vacuum chasing a dust bunny', 'A lawnmower mowing in circles'],
+  },
+  {
+    prompt: 'A cow abducted by aliens waving goodbye from the tractor beam',
+    decoys: ['A sheep floating up to a UFO', 'A chicken wearing a tin foil hat', 'A farmer chasing a flying saucer'],
+  },
+  {
+    prompt: 'A chameleon turning invisible except for its eyeballs',
+    decoys: ['A ghost wearing sunglasses', 'A ninja blending into a brick wall', 'An octopus hiding inside a coconut shell'],
+  },
+  {
+    prompt: 'A monkey typing a masterpiece on a typewriter',
+    decoys: ['A parrot writing a novel with a quill', 'A dog signing a contract with a paw', 'A cat walking across a keyboard'],
+  },
+  {
+    prompt: 'A snowman wearing floaties in a heated pool',
+    decoys: ['A penguin sitting in a sauna', 'A polar bear using a beach umbrella', 'An ice cube in a frying pan'],
+  },
+  {
+    prompt: 'A raccoon wearing a bandit mask holding a bag of donuts',
+    decoys: ['A squirrel holding a giant slice of pizza', 'A seagull flying off with a hot dog', 'A bear holding a picnic basket'],
+  },
+  {
+    prompt: 'A sloth hanging from a gym pull-up bar asleep',
+    decoys: ['A koala napping on a barbell', 'A panda rolling off a yoga mat', 'A cat stretching on a treadmill'],
+  },
+  {
+    prompt: 'A dog wearing a graduation cap holding a diploma',
+    decoys: ['A cat wearing a professor’s robe', 'An owl wearing a mortarboard', 'A parrot teaching a class'],
+  },
+  {
+    prompt: 'A frog catching a paper airplane with its tongue',
+    decoys: ['A chameleon catching a frisbee', 'A toad catching a falling leaf', 'A lizard catching a snowflake'],
+  },
+  {
+    prompt: 'A pumpkin carving a human face into a watermelon',
+    decoys: ['A snowman building a tiny snow-human', 'A turkey cooking a casserole', 'A carrot chopping a cucumber'],
+  },
+  {
+    prompt: 'A flamingo using its beak as a golf club',
+    decoys: ['An ostrich playing soccer', 'A pelican playing basketball', 'A kangaroo playing tennis'],
+  },
+  {
+    prompt: 'A skeleton walking a skeleton dog on a leash',
+    decoys: ['A vampire walking a bat', 'A witch walking a black cat', 'A ghost floating next to a ghost cat'],
+  },
+  {
+    prompt: 'A duck standing on a turtle like a surfboard',
+    decoys: ['A frog riding on a koi fish', 'A mouse riding on a cat', 'A bird standing on a hippo’s back'],
+  },
+  {
+    prompt: 'A robot trying to smell a bouquet of flowers',
+    decoys: ['A robot trying to eat an ice cream cone', 'A robot trying to blow out birthday candles', 'A robot trying to pet a porcupine'],
+  },
+  {
+    prompt: 'A whale wearing a tiny sailor hat',
+    decoys: ['A shark wearing a pirate eyepatch', 'An octopus wearing eight mittens', 'A crab wearing a tiny crown'],
+  },
+  {
+    prompt: 'A cat trapped inside a clear fishbowl looking confused',
+    decoys: ['A dog with its head stuck in a bucket', 'A raccoon stuck in a cookie jar', 'A bear with its head in a honey pot'],
+  },
+  {
+    prompt: 'A superhero tripping over his own long cape',
+    decoys: ['A wizard stepping on his own beard', 'A king tripping on his royal robe', 'A mummy tripping on loose bandages'],
+  },
+  {
+    prompt: 'A horse wearing sunglasses driving a convertible',
+    decoys: ['A dog sticking its head out a car window', 'A llama riding in a limousine', 'A pig riding a motorcycle'],
+  },
+  {
+    prompt: 'A penguin sliding down a giant playground slide',
+    decoys: ['A polar bear swinging on a swing set', 'An otter sliding down a muddy riverbank', 'A seal bouncing on a trampoline'],
+  },
 ];

@@ -12,6 +12,7 @@ Brief overview of the core source files in **Game Night**.
 - `games/mostLikely.ts` — State and action types for `Most Likely`.
 - `games/shirtShowdown.ts` — State and action types for `Shirt Showdown`.
 - `games/whoSaidThat.ts` — State and action types for `Who Said That?`.
+- `games/drawAndPass.ts` — State and action types for `Draw & Pass`.
 
 ## Server (`apps/server/src`)
 - `index.ts` — Express + Socket.IO entry point; binds to `0.0.0.0`, loads DB content, and serves `/api/health`.
@@ -33,12 +34,13 @@ Brief overview of the core source files in **Game Night**.
 - `games/speedTrivia/generalQuestions.ts` — 240 general `Speed Trivia` questions (40 each across 6 categories).
 - `games/speedTrivia/christianQuestions.ts` — 140 Christian `Speed Trivia` questions (50 *Bible Verses*, 50 *Bible Characters*, 40 *Miracles*).
 - `games/sketch/index.ts` — Server state machine, drawing collection, bluffing, and scoring for `Sketch & Bluff`.
-- `games/sketch/prompts.ts` — 100 drawable `Sketch & Bluff` prompts and decoys used for seeding and fallback.
+- `games/sketch/prompts.ts` — 200 drawable prompts and decoys used for `Sketch & Bluff` and `Draw & Pass`.
 - `games/mostLikely/index.ts` — Server state machine, consensus voting, and 1,000-pt self-awareness bonus for `Most Likely`.
 - `games/mostLikely/prompts.ts` — 200 `Most Likely` prompts used for seeding and fallback.
 - `games/shirtShowdown/index.ts` — Server state machine, shirt assembly dealing, K.O. bracket, and scoring for `Shirt Showdown`.
 - `games/whoSaidThat/index.ts` — Server state machine, fair author rotation, and scoring for `Who Said That?`.
 - `games/whoSaidThat/prompts.ts` — 200 `Who Said That?` prompts used for seeding and fallback.
+- `games/drawAndPass/index.ts` — Server state machine and sketchbook-passing chain logic for `Draw & Pass`.
 
 ## Client (`apps/client/src`)
 - `App.tsx` — Top-level router (`/`, `/host`, `/join`, `/join/:code`).
@@ -67,3 +69,5 @@ Brief overview of the core source files in **Game Night**.
 - `games/shirtShowdown/PlayerScreen.tsx` — Phone controller for drawing, writing slogans, building shirts, and voting.
 - `games/whoSaidThat/HostScreen.tsx` — TV display for `Who Said That?` prompts, featured answers, reveals, and scores.
 - `games/whoSaidThat/PlayerScreen.tsx` — Phone controller for answering prompts and guessing authors in `Who Said That?`.
+- `games/drawAndPass/HostScreen.tsx` — TV display for `Draw & Pass` progress and full sketchbook chain reveals.
+- `games/drawAndPass/PlayerScreen.tsx` — Phone controller for drawing and guessing passed sketchbooks in `Draw & Pass`.

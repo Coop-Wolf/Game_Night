@@ -1,4 +1,6 @@
 import type { ComponentType } from 'react';
+import { DrawAndPassHostScreen } from './drawAndPass/HostScreen';
+import { DrawAndPassPlayerScreen } from './drawAndPass/PlayerScreen';
 import { FibbageHostScreen } from './fibbage/HostScreen';
 import { FibbagePlayerScreen } from './fibbage/PlayerScreen';
 import { MostLikelyHostScreen } from './mostLikely/HostScreen';
@@ -60,6 +62,10 @@ const gameUIRegistry: Record<string, RegisteredGameUI> = {
   'who-said-that': {
     HostScreen: WhoSaidThatHostScreen,
     PlayerScreen: WhoSaidThatPlayerScreen,
+  },
+  'draw-and-pass': {
+    HostScreen: DrawAndPassHostScreen,
+    PlayerScreen: DrawAndPassPlayerScreen,
   },
 };
 

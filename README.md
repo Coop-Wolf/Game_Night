@@ -10,8 +10,9 @@ A self-hosted, real-time multiplayer party game platform inspired by Jackbox. On
 - **Most Likely** *(3–12 players)* — Players vote on who fits the prompt best; match the group consensus for +500 pts (or vote for yourself and win for +1,000!).
 - **Shirt Showdown** *(3–12 players)* — Tee K.O.–style game: draw weird art, write slogans, assemble custom T-shirts from other players' pieces, and battle in a K.O. bracket.
 - **Who Said That?** *(3–12 players)* — Answer personal & hypothetical questions, then guess whose answer is featured on the screen.
+- **Draw & Pass** *(3–12 players)* — Telestrations-style telephone: draw, pass, guess, and watch how wildly each sketchbook mutates (no points).
 
-Includes **300 Quip Clash prompts**, **300 Fib & Seek trivia questions**, **380 Speed Trivia questions**, **100 Sketch & Bluff prompts**, **200 Most Likely prompts**, and **200 Who Said That? prompts** stored in SQLite.
+Includes **300 Quip Clash prompts**, **300 Fib & Seek trivia questions**, **380 Speed Trivia questions**, **200 drawable prompts**, **200 Most Likely prompts**, and **200 Who Said That? prompts** stored in SQLite.
 
 ## Tech Stack
 - **Frontend:** React, TypeScript, Vite, Tailwind CSS, `qrcode.react`
