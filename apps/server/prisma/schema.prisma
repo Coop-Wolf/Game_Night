@@ -1,0 +1,28 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model QuiplashPrompt {
+  id        Int      @id @default(autoincrement())
+  text      String   @unique
+  pack      String   @default("base")
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+}
+
+model FibbageQuestion {
+  id               Int      @id @default(autoincrement())
+  category         String
+  prompt           String   @unique
+  answer           String
+  alternateAnswers String   @default("[]")
+  decoys           String   @default("[]")
+  pack             String   @default("base")
+  active           Boolean  @default(true)
+  createdAt        DateTime @default(now())
+}

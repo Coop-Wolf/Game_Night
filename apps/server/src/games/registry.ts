@@ -1,0 +1,19 @@
+import type { GameMetadata } from '@game-night/shared';
+import type { GameModule } from './types.js';
+import { fibbageGame } from './fibbage/index.js';
+import { quiplashGame } from './quiplash/index.js';
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const games = new Map<string, GameModule<any, any, any, any>>([
+  [quiplashGame.meta.id, quiplashGame],
+  [fibbageGame.meta.id, fibbageGame],
+]);
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export function getGameModule(gameId: string): GameModule<any, any, any, any> | undefined {
+  return games.get(gameId);
+}
+
+export function listGameMetadata(): GameMetadata[] {
+  return Array.from(games.values()).map((g) => g.meta);
+}

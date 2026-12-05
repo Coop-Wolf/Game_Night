@@ -1,0 +1,20 @@
+{
+  "name": "game-night",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,client -c cyan,magenta \"npm run dev -w @game-night/server\" \"npm run dev -w @game-night/client\"",
+    "dev:server": "npm run dev -w @game-night/server",
+    "dev:client": "npm run dev -w @game-night/client",
+    "build": "npm run build -w @game-night/shared && npm run build -w @game-night/client && npm run build -w @game-night/server",
+    "typecheck": "npm run typecheck -w @game-night/shared && npm run typecheck -w @game-night/server && npm run typecheck -w @game-night/client"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "typescript": "^5.7.3"
+  }
+}
