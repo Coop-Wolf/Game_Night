@@ -9,7 +9,8 @@ import type {
 import { getFibbageQuestions, type FibbageQuestionItem } from '../../db/content.js';
 import type { GameModule, GamePlayer } from '../types.js';
 
-const TOTAL_ROUNDS = 5;
+const DEFAULT_ROUNDS = 5;
+const ALLOWED_ROUNDS = new Set([3, 5, 10]);
 const SUBMIT_LIE_DURATION_MS = 45_000;
 const PICK_ANSWER_DURATION_MS = 25_000;
 const REVEAL_DURATION_MS = 10_000;
@@ -148,9 +149,13 @@ export const fibbageGame: GameModule<
     maxPlayers: 12,
   },
 
-  init(players) {
+  init(players, options) {
+    const requested = options?.totalRounds;
+    const totalRounds =
+      requested && ALLOWED_ROUNDS.has(requested) ? requested : DEFAULT_ROUNDS;
+
     const pool = shuffle(getFibbageQuestions());
-    const questions = pool.slice(0, TOTAL_ROUNDS);
+    const questions = pool.slice(0, totalRounds);
     const scores: Record<string, number> = {};
     for (const p of players) {
       scores[p.id] = 0;

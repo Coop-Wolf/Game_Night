@@ -398,7 +398,9 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 
 export const ModelName = {
   QuiplashPrompt: 'QuiplashPrompt',
-  FibbageQuestion: 'FibbageQuestion'
+  FibbageQuestion: 'FibbageQuestion',
+  SpeedTriviaQuestion: 'SpeedTriviaQuestion',
+  SketchPrompt: 'SketchPrompt'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -414,7 +416,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "quiplashPrompt" | "fibbageQuestion"
+    modelProps: "quiplashPrompt" | "fibbageQuestion" | "speedTriviaQuestion" | "sketchPrompt"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -566,6 +568,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    SpeedTriviaQuestion: {
+      payload: Prisma.$SpeedTriviaQuestionPayload<ExtArgs>
+      fields: Prisma.SpeedTriviaQuestionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SpeedTriviaQuestionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SpeedTriviaQuestionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SpeedTriviaQuestionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SpeedTriviaQuestionPayload>
+        }
+        findFirst: {
+          args: Prisma.SpeedTriviaQuestionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SpeedTriviaQuestionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SpeedTriviaQuestionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SpeedTriviaQuestionPayload>
+        }
+        findMany: {
+          args: Prisma.SpeedTriviaQuestionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SpeedTriviaQuestionPayload>[]
+        }
+        create: {
+          args: Prisma.SpeedTriviaQuestionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SpeedTriviaQuestionPayload>
+        }
+        createMany: {
+          args: Prisma.SpeedTriviaQuestionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SpeedTriviaQuestionCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SpeedTriviaQuestionPayload>[]
+        }
+        delete: {
+          args: Prisma.SpeedTriviaQuestionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SpeedTriviaQuestionPayload>
+        }
+        update: {
+          args: Prisma.SpeedTriviaQuestionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SpeedTriviaQuestionPayload>
+        }
+        deleteMany: {
+          args: Prisma.SpeedTriviaQuestionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SpeedTriviaQuestionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SpeedTriviaQuestionUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SpeedTriviaQuestionPayload>[]
+        }
+        upsert: {
+          args: Prisma.SpeedTriviaQuestionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SpeedTriviaQuestionPayload>
+        }
+        aggregate: {
+          args: Prisma.SpeedTriviaQuestionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSpeedTriviaQuestion>
+        }
+        groupBy: {
+          args: Prisma.SpeedTriviaQuestionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SpeedTriviaQuestionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SpeedTriviaQuestionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SpeedTriviaQuestionCountAggregateOutputType> | number
+        }
+      }
+    }
+    SketchPrompt: {
+      payload: Prisma.$SketchPromptPayload<ExtArgs>
+      fields: Prisma.SketchPromptFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SketchPromptFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SketchPromptPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SketchPromptFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SketchPromptPayload>
+        }
+        findFirst: {
+          args: Prisma.SketchPromptFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SketchPromptPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SketchPromptFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SketchPromptPayload>
+        }
+        findMany: {
+          args: Prisma.SketchPromptFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SketchPromptPayload>[]
+        }
+        create: {
+          args: Prisma.SketchPromptCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SketchPromptPayload>
+        }
+        createMany: {
+          args: Prisma.SketchPromptCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SketchPromptCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SketchPromptPayload>[]
+        }
+        delete: {
+          args: Prisma.SketchPromptDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SketchPromptPayload>
+        }
+        update: {
+          args: Prisma.SketchPromptUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SketchPromptPayload>
+        }
+        deleteMany: {
+          args: Prisma.SketchPromptDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SketchPromptUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SketchPromptUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SketchPromptPayload>[]
+        }
+        upsert: {
+          args: Prisma.SketchPromptUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SketchPromptPayload>
+        }
+        aggregate: {
+          args: Prisma.SketchPromptAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSketchPrompt>
+        }
+        groupBy: {
+          args: Prisma.SketchPromptGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SketchPromptGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SketchPromptCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SketchPromptCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -626,6 +776,32 @@ export const FibbageQuestionScalarFieldEnum = {
 } as const
 
 export type FibbageQuestionScalarFieldEnum = (typeof FibbageQuestionScalarFieldEnum)[keyof typeof FibbageQuestionScalarFieldEnum]
+
+
+export const SpeedTriviaQuestionScalarFieldEnum = {
+  id: 'id',
+  category: 'category',
+  prompt: 'prompt',
+  answer: 'answer',
+  choices: 'choices',
+  pack: 'pack',
+  active: 'active',
+  createdAt: 'createdAt'
+} as const
+
+export type SpeedTriviaQuestionScalarFieldEnum = (typeof SpeedTriviaQuestionScalarFieldEnum)[keyof typeof SpeedTriviaQuestionScalarFieldEnum]
+
+
+export const SketchPromptScalarFieldEnum = {
+  id: 'id',
+  prompt: 'prompt',
+  decoys: 'decoys',
+  pack: 'pack',
+  active: 'active',
+  createdAt: 'createdAt'
+} as const
+
+export type SketchPromptScalarFieldEnum = (typeof SketchPromptScalarFieldEnum)[keyof typeof SketchPromptScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -829,6 +1005,8 @@ export type PrismaClientOptions = PrismaClientOptionsWithAccelerateUrl | PrismaC
 export type GlobalOmitConfig = {
   quiplashPrompt?: Prisma.QuiplashPromptOmit
   fibbageQuestion?: Prisma.FibbageQuestionOmit
+  speedTriviaQuestion?: Prisma.SpeedTriviaQuestionOmit
+  sketchPrompt?: Prisma.SketchPromptOmit
 }
 
 /* Types for Logging */

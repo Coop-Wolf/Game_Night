@@ -52,7 +52,9 @@ export const AnyNull = runtime.AnyNull
 
 export const ModelName = {
   QuiplashPrompt: 'QuiplashPrompt',
-  FibbageQuestion: 'FibbageQuestion'
+  FibbageQuestion: 'FibbageQuestion',
+  SpeedTriviaQuestion: 'SpeedTriviaQuestion',
+  SketchPrompt: 'SketchPrompt'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -92,6 +94,32 @@ export const FibbageQuestionScalarFieldEnum = {
 } as const
 
 export type FibbageQuestionScalarFieldEnum = (typeof FibbageQuestionScalarFieldEnum)[keyof typeof FibbageQuestionScalarFieldEnum]
+
+
+export const SpeedTriviaQuestionScalarFieldEnum = {
+  id: 'id',
+  category: 'category',
+  prompt: 'prompt',
+  answer: 'answer',
+  choices: 'choices',
+  pack: 'pack',
+  active: 'active',
+  createdAt: 'createdAt'
+} as const
+
+export type SpeedTriviaQuestionScalarFieldEnum = (typeof SpeedTriviaQuestionScalarFieldEnum)[keyof typeof SpeedTriviaQuestionScalarFieldEnum]
+
+
+export const SketchPromptScalarFieldEnum = {
+  id: 'id',
+  prompt: 'prompt',
+  decoys: 'decoys',
+  pack: 'pack',
+  active: 'active',
+  createdAt: 'createdAt'
+} as const
+
+export type SketchPromptScalarFieldEnum = (typeof SketchPromptScalarFieldEnum)[keyof typeof SketchPromptScalarFieldEnum]
 
 
 export const SortOrder = {

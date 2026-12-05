@@ -2,6 +2,8 @@ import { PrismaBetterSqlite3 } from '@prisma/adapter-better-sqlite3';
 import { PrismaClient } from '../src/generated/prisma/client.js';
 import { FIBBAGE_QUESTIONS } from '../src/games/fibbage/questions.js';
 import { QUIPLASH_PROMPTS } from '../src/games/quiplash/prompts.js';
+import { SKETCH_PROMPTS } from '../src/games/sketch/prompts.js';
+import { SPEED_TRIVIA_QUESTIONS } from '../src/games/speedTrivia/questions.js';
 
 const dbUrl = process.env.DATABASE_URL ?? 'file:./prisma/dev.db';
 const adapter = new PrismaBetterSqlite3({ url: dbUrl });
@@ -34,8 +36,42 @@ async function main() {
     });
   }
 
+  for (const q of SPEED_TRIVIA_QUESTIONS) {
+    await prisma.speedTriviaQuestion.upsert({
+      where: { prompt: q.prompt },
+      update: {
+        category: q.category,
+        answer: q.answer,
+        choices: JSON.stringify(q.wrongChoices),
+      },
+      create: {
+        category: q.category,
+        prompt: q.prompt,
+        answer: q.answer,
+        choices: JSON.stringify(q.wrongChoices),
+        pack: 'base',
+        active: true,
+      },
+    });
+  }
+
+  for (const s of SKETCH_PROMPTS) {
+    await prisma.sketchPrompt.upsert({
+      where: { prompt: s.prompt },
+      update: {
+        decoys: JSON.stringify(s.decoys),
+      },
+      create: {
+        prompt: s.prompt,
+        decoys: JSON.stringify(s.decoys),
+        pack: 'base',
+        active: true,
+      },
+    });
+  }
+
   console.log(
-    `Seeded ${QUIPLASH_PROMPTS.length} Quiplash prompts and ${FIBBAGE_QUESTIONS.length} Fibbage questions.`
+    `Seeded ${QUIPLASH_PROMPTS.length} Quiplash prompts, ${FIBBAGE_QUESTIONS.length} Fibbage questions, ${SPEED_TRIVIA_QUESTIONS.length} Speed Trivia questions, and ${SKETCH_PROMPTS.length} Sketch prompts.`
   );
 }
 

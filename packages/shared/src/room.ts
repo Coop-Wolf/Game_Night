@@ -6,6 +6,8 @@ export interface GameMetadata {
   description: string;
   minPlayers: number;
   maxPlayers: number;
+  roundOptions?: number[];
+  categories?: string[];
 }
 
 export interface PlayerPublic {

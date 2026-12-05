@@ -51,3 +51,13 @@ export type QuiplashPrompt = Prisma.QuiplashPromptModel
  * 
  */
 export type FibbageQuestion = Prisma.FibbageQuestionModel
+/**
+ * Model SpeedTriviaQuestion
+ * 
+ */
+export type SpeedTriviaQuestion = Prisma.SpeedTriviaQuestionModel
+/**
+ * Model SketchPrompt
+ * 
+ */
+export type SketchPrompt = Prisma.SketchPromptModel

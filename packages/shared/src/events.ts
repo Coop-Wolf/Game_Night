@@ -22,7 +22,14 @@ export interface ClientToServerEvents {
     callback?: (ack: AckResult) => void
   ) => void;
   'host:startGame': (
-    payload: { code: string; hostToken: string; gameId: string },
+    payload: {
+      code: string;
+      hostToken: string;
+      gameId: string;
+      totalRounds?: number;
+      categoryMode?: 'fixed' | 'leader';
+      category?: string;
+    },
     callback?: (ack: AckResult) => void
   ) => void;
   'host:nextPhase': (

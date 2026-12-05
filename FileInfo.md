@@ -7,6 +7,8 @@ Brief overview of the core source files in **Game Night**.
 - `events.ts` — Typed Socket.IO event contracts for host and player communication.
 - `games/quiplash.ts` — State and action types for the Quiplash-style game (`Quip Clash`).
 - `games/fibbage.ts` — State and action types for the Fibbage-style game (`Fib & Seek`).
+- `games/speedTrivia.ts` — State and action types for `Speed Trivia`.
+- `games/sketch.ts` — State and action types for `Sketch & Bluff`.
 
 ## Server (`apps/server/src`)
 - `index.ts` — Express + Socket.IO entry point; binds to `0.0.0.0`, loads DB content, and serves `/api/health`.
@@ -23,6 +25,12 @@ Brief overview of the core source files in **Game Night**.
 - `games/quiplash/prompts.ts` — 300 `Quip Clash` prompts used for seeding and fallback.
 - `games/fibbage/index.ts` — Server state machine, truth-matching, lie collection, and scoring for `Fib & Seek`.
 - `games/fibbage/questions.ts` — 300 `Fib & Seek` trivia questions used for seeding and fallback.
+- `games/speedTrivia/index.ts` — Server state machine, speed-bonus scoring, and category modes for `Speed Trivia`.
+- `games/speedTrivia/questions.ts` — Combines all 9 `Speed Trivia` categories (240 questions total).
+- `games/speedTrivia/generalQuestions.ts` — 120 general `Speed Trivia` questions across 6 categories.
+- `games/speedTrivia/christianQuestions.ts` — 120 Christian `Speed Trivia` questions (*Bible Verses*, *Bible Characters*, *Miracles*).
+- `games/sketch/index.ts` — Server state machine, drawing collection, bluffing, and scoring for `Sketch & Bluff`.
+- `games/sketch/prompts.ts` — 100 drawable `Sketch & Bluff` prompts and decoys used for seeding and fallback.
 
 ## Client (`apps/client/src`)
 - `App.tsx` — Top-level router (`/`, `/host`, `/join`, `/join/:code`).
@@ -37,3 +45,8 @@ Brief overview of the core source files in **Game Night**.
 - `games/quiplash/PlayerScreen.tsx` — Phone controller for submitting answers and voting in `Quip Clash`.
 - `games/fibbage/HostScreen.tsx` — TV display for `Fib & Seek` prompts, answer choices, truth reveals, and scores.
 - `games/fibbage/PlayerScreen.tsx` — Phone controller for submitting lies and guessing the truth in `Fib & Seek`.
+- `games/speedTrivia/HostScreen.tsx` — TV display for `Speed Trivia` questions, reveals, and scores.
+- `games/speedTrivia/PlayerScreen.tsx` — Phone controller for answering questions and picking categories in `Speed Trivia`.
+- `games/sketch/DrawingPad.tsx` — Touch-friendly HTML5 `<canvas>` drawing pad with colors, brush sizes, undo, and clear.
+- `games/sketch/HostScreen.tsx` — TV display for `Sketch & Bluff` drawings, fake titles, reveals, and scores.
+- `games/sketch/PlayerScreen.tsx` — Phone controller for drawing prompts, writing fake titles, and guessing in `Sketch & Bluff`.

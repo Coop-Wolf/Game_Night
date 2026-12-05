@@ -3,6 +3,10 @@ import { FibbageHostScreen } from './fibbage/HostScreen';
 import { FibbagePlayerScreen } from './fibbage/PlayerScreen';
 import { QuiplashHostScreen } from './quiplash/HostScreen';
 import { QuiplashPlayerScreen } from './quiplash/PlayerScreen';
+import { SketchHostScreen } from './sketch/HostScreen';
+import { SketchPlayerScreen } from './sketch/PlayerScreen';
+import { SpeedTriviaHostScreen } from './speedTrivia/HostScreen';
+import { SpeedTriviaPlayerScreen } from './speedTrivia/PlayerScreen';
 
 interface RegisteredGameUI {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -30,6 +34,14 @@ const gameUIRegistry: Record<string, RegisteredGameUI> = {
   fibbage: {
     HostScreen: FibbageHostScreen,
     PlayerScreen: FibbagePlayerScreen,
+  },
+  'speed-trivia': {
+    HostScreen: SpeedTriviaHostScreen,
+    PlayerScreen: SpeedTriviaPlayerScreen,
+  },
+  sketch: {
+    HostScreen: SketchHostScreen,
+    PlayerScreen: SketchPlayerScreen,
   },
 };
 

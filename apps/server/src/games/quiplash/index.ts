@@ -9,7 +9,8 @@ import type {
 import { getQuiplashPrompts } from '../../db/content.js';
 import type { GameModule, GamePlayer } from '../types.js';
 
-const TOTAL_ROUNDS = 2;
+const DEFAULT_ROUNDS = 3;
+const ALLOWED_ROUNDS = new Set([3, 5, 10]);
 const WRITING_DURATION_MS = 60_000;
 const VOTING_DURATION_MS = 25_000;
 const REVEAL_DURATION_MS = 8_000;
@@ -33,6 +34,7 @@ interface Matchup {
 interface QuiplashState {
   phase: QuiplashPhase;
   round: number;
+  totalRounds: number;
   players: GamePlayer[];
   scores: Record<string, number>;
   usedPrompts: string[];
@@ -138,7 +140,11 @@ export const quiplashGame: GameModule<
     maxPlayers: 12,
   },
 
-  init(players) {
+  init(players, options) {
+    const requested = options?.totalRounds;
+    const totalRounds =
+      requested && ALLOWED_ROUNDS.has(requested) ? requested : DEFAULT_ROUNDS;
+
     const scores: Record<string, number> = {};
     for (const p of players) {
       scores[p.id] = 0;
@@ -147,6 +153,7 @@ export const quiplashGame: GameModule<
     const state: QuiplashState = {
       phase: 'PROMPT_WRITING',
       round: 1,
+      totalRounds,
       players,
       scores,
       usedPrompts: matchups.map((m) => m.prompt),
@@ -247,7 +254,7 @@ export const quiplashGame: GameModule<
         return { state, phaseDurationMs: VOTING_DURATION_MS, gameOver: false };
       }
 
-      if (state.round < TOTAL_ROUNDS) {
+      if (state.round < state.totalRounds) {
         state.phase = 'ROUND_SCOREBOARD';
         return { state, phaseDurationMs: SCOREBOARD_DURATION_MS, gameOver: false };
       }
@@ -291,7 +298,7 @@ export const quiplashGame: GameModule<
     const base: QuiplashHostState = {
       phase: state.phase,
       round: state.round,
-      totalRounds: TOTAL_ROUNDS,
+      totalRounds: state.totalRounds,
       phaseEndsAt,
       submittedCount,
       totalExpected,
@@ -340,7 +347,7 @@ export const quiplashGame: GameModule<
     const view: QuiplashPlayerState = {
       phase: state.phase,
       round: state.round,
-      totalRounds: TOTAL_ROUNDS,
+      totalRounds: state.totalRounds,
       phaseEndsAt,
       myScore: state.scores[playerId] ?? 0,
     };

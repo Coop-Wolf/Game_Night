@@ -5,6 +5,12 @@ export interface GamePlayer {
   nickname: string;
 }
 
+export interface GameStartOptions {
+  totalRounds?: number;
+  categoryMode?: 'fixed' | 'leader';
+  category?: string;
+}
+
 export interface GameModule<
   TState = unknown,
   THostView = unknown,
@@ -12,7 +18,10 @@ export interface GameModule<
   TAction = unknown,
 > {
   meta: GameMetadata;
-  init(players: GamePlayer[]): { state: TState; phaseDurationMs: number | null };
+  init(
+    players: GamePlayer[],
+    options?: GameStartOptions
+  ): { state: TState; phaseDurationMs: number | null };
   handleAction(
     state: TState,
     playerId: string,

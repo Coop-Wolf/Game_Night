@@ -6,6 +6,7 @@ import type {
   RoomStatus,
 } from '@game-night/shared';
 import { getGameModule, listGameMetadata } from '../games/registry.js';
+import type { GameStartOptions } from '../games/types.js';
 import type { TimerManager } from './timerManager.js';
 
 const ROOM_CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ'; // Excludes I and O to avoid confusion
@@ -310,6 +311,7 @@ export class RoomManager {
     codeInput: string,
     hostToken: string,
     gameId: string,
+    options: GameStartOptions,
     onPhaseTimeout: (room: InternalRoom) => void
   ): { ok: true; room: InternalRoom } | { ok: false; error: string } {
     const room = this.getRoom(codeInput);
@@ -332,7 +334,7 @@ export class RoomManager {
       };
     }
 
-    const { state, phaseDurationMs } = game.init(players);
+    const { state, phaseDurationMs } = game.init(players, options);
     room.selectedGameId = gameId;
     room.gameState = state;
     room.status = 'IN_GAME';

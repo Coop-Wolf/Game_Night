@@ -70,8 +70,16 @@ export function registerSocketRoutes(io: GameServer, roomManager: RoomManager): 
       callback?.({ ok: true });
     });
 
-    socket.on('host:startGame', ({ code, hostToken, gameId }, callback) => {
-      const result = roomManager.startGame(code, hostToken, gameId, onPhaseTimeout);
+    socket.on(
+      'host:startGame',
+      ({ code, hostToken, gameId, totalRounds, categoryMode, category }, callback) => {
+        const result = roomManager.startGame(
+          code,
+          hostToken,
+          gameId,
+          { totalRounds, categoryMode, category },
+          onPhaseTimeout
+        );
       if (!result.ok) {
         callback?.({ ok: false, error: result.error });
         return;

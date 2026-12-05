@@ -27,3 +27,23 @@ model FibbageQuestion {
   active           Boolean  @default(true)
   createdAt        DateTime @default(now())
 }
+
+model SpeedTriviaQuestion {
+  id        Int      @id @default(autoincrement())
+  category  String
+  prompt    String   @unique
+  answer    String
+  choices   String   @default("[]")
+  pack      String   @default("base")
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+}
+
+model SketchPrompt {
+  id        Int      @id @default(autoincrement())
+  prompt    String   @unique
+  decoys    String   @default("[]")
+  pack      String   @default("base")
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+}

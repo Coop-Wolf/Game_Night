@@ -31,6 +31,9 @@ export function HostView() {
   const [roomState, setRoomState] = useState<HostRoomState | null>(null);
   const [hostToken, setHostToken] = useState<string | null>(null);
   const [selectedGame, setSelectedGame] = useState<string>('quiplash');
+  const [totalRounds, setTotalRounds] = useState<number>(3);
+  const [categoryMode, setCategoryMode] = useState<'fixed' | 'leader'>('fixed');
+  const [selectedCategory, setSelectedCategory] = useState<string>('ALL');
   const [error, setError] = useState<string | null>(null);
 
   const createNewRoom = () => {
@@ -93,7 +96,17 @@ export function HostView() {
     setError(null);
     socket.emit(
       'host:startGame',
-      { code: roomState.code, hostToken, gameId: selectedGame },
+      {
+        code: roomState.code,
+        hostToken,
+        gameId: selectedGame,
+        totalRounds,
+        categoryMode: selectedGame === 'speed-trivia' ? categoryMode : undefined,
+        category:
+          selectedGame === 'speed-trivia' && categoryMode === 'fixed'
+            ? selectedCategory
+            : undefined,
+      },
       (ack) => {
         if (!ack.ok) {
           setError(ack.error);
@@ -122,6 +135,7 @@ export function HostView() {
 
   const activeGameUI = getGameUI(roomState.selectedGameId);
   const chosenMeta = roomState.availableGames.find((g) => g.id === selectedGame);
+  const roundOptions = chosenMeta?.roundOptions ?? [3, 5, 10];
   const canStart = chosenMeta ? roomState.players.length >= chosenMeta.minPlayers : false;
 
   return (
@@ -243,7 +257,13 @@ export function HostView() {
                   <button
                     key={game.id}
                     type="button"
-                    onClick={() => setSelectedGame(game.id)}
+                    onClick={() => {
+                      setSelectedGame(game.id);
+                      const nextRounds = game.roundOptions ?? [3, 5, 10];
+                      if (!nextRounds.includes(totalRounds)) {
+                        setTotalRounds(nextRounds[0]);
+                      }
+                    }}
                     className={`w-full rounded-xl border p-3.5 text-left transition ${
                       selectedGame === game.id
                         ? 'border-indigo-500 bg-indigo-950/40'
@@ -260,6 +280,75 @@ export function HostView() {
                   </button>
                 ))}
               </div>
+
+              <div className="space-y-2">
+                <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                  Rounds
+                </p>
+                <div className="grid grid-cols-3 gap-2">
+                  {roundOptions.map((count) => (
+                    <button
+                      key={count}
+                      type="button"
+                      onClick={() => setTotalRounds(count)}
+                      className={`rounded-xl border py-2.5 text-sm font-bold transition ${
+                        totalRounds === count
+                          ? 'border-indigo-500 bg-indigo-950/50 text-white'
+                          : 'border-slate-800 bg-slate-950/60 text-slate-400 hover:border-slate-700 hover:text-slate-200'
+                      }`}
+                    >
+                      {count} {count === 1 ? 'Round' : 'Rounds'}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {chosenMeta?.categories && (
+                <div className="space-y-2.5">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                    Category Mode
+                  </p>
+                  <div className="grid grid-cols-2 gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setCategoryMode('fixed')}
+                      className={`rounded-xl border py-2.5 text-sm font-bold transition ${
+                        categoryMode === 'fixed'
+                          ? 'border-indigo-500 bg-indigo-950/50 text-white'
+                          : 'border-slate-800 bg-slate-950/60 text-slate-400 hover:border-slate-700'
+                      }`}
+                    >
+                      Fixed Category
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setCategoryMode('leader')}
+                      className={`rounded-xl border py-2.5 text-sm font-bold transition ${
+                        categoryMode === 'leader'
+                          ? 'border-indigo-500 bg-indigo-950/50 text-white'
+                          : 'border-slate-800 bg-slate-950/60 text-slate-400 hover:border-slate-700'
+                      }`}
+                    >
+                      Leader Picks
+                    </button>
+                  </div>
+
+                  {categoryMode === 'fixed' && (
+                    <select
+                      value={selectedCategory}
+                      onChange={(e) => setSelectedCategory(e.target.value)}
+                      className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm font-medium text-white focus:border-indigo-500 focus:outline-none"
+                    >
+                      <option value="ALL">All Categories (Mixed)</option>
+                      {chosenMeta.categories.map((cat) => (
+                        <option key={cat} value={cat}>
+                          {cat}
+                        </option>
+                      ))}
+                    </select>
+                  )}
+                </div>
+              )}
 
               <button
                 type="button"

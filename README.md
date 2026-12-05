@@ -5,8 +5,10 @@ A self-hosted, real-time multiplayer party game platform inspired by Jackbox. On
 ## Current Games
 - **Quip Clash** *(2–12 players)* — Players write funny answers to prompts and vote head-to-head on their favorites.
 - **Fib & Seek** *(2–12 players)* — Players invent believable lies to trivia questions, spot the real truth, and earn points for fooling others (automatically padded with House decoys so there are always 4+ choices).
+- **Speed Trivia** *(2–12 players)* — Fast multiple-choice trivia across 9 categories (including *Bible Verses*, *Bible Characters*, and *Miracles*) with speed bonus points and either Fixed Category or Leader Picks mode.
+- **Sketch & Bluff** *(2–12 players)* — Players draw secret prompts on their phones, write fake titles for each other's drawings, and try to guess the real prompt.
 
-Includes **300 Quip Clash prompts** and **300 Fib & Seek trivia questions** stored in SQLite.
+Includes **300 Quip Clash prompts**, **300 Fib & Seek trivia questions**, **240 Speed Trivia questions**, and **100 Sketch & Bluff prompts** stored in SQLite.
 
 ## Tech Stack
 - **Frontend:** React, TypeScript, Vite, Tailwind CSS, `qrcode.react`

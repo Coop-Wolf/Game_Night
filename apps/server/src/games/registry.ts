@@ -2,11 +2,15 @@ import type { GameMetadata } from '@game-night/shared';
 import type { GameModule } from './types.js';
 import { fibbageGame } from './fibbage/index.js';
 import { quiplashGame } from './quiplash/index.js';
+import { sketchGame } from './sketch/index.js';
+import { speedTriviaGame } from './speedTrivia/index.js';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const games = new Map<string, GameModule<any, any, any, any>>([
   [quiplashGame.meta.id, quiplashGame],
   [fibbageGame.meta.id, fibbageGame],
+  [speedTriviaGame.meta.id, speedTriviaGame],
+  [sketchGame.meta.id, sketchGame],
 ]);
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any

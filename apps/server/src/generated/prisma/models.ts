@@ -10,4 +10,6 @@
  */
 export type * from './models/QuiplashPrompt.js'
 export type * from './models/FibbageQuestion.js'
+export type * from './models/SpeedTriviaQuestion.js'
+export type * from './models/SketchPrompt.js'
 export type * from './commonInputTypes.js'

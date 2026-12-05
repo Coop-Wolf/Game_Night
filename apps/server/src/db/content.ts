@@ -1,5 +1,7 @@
 import { FIBBAGE_QUESTIONS } from '../games/fibbage/questions.js';
 import { QUIPLASH_PROMPTS } from '../games/quiplash/prompts.js';
+import { SKETCH_PROMPTS } from '../games/sketch/prompts.js';
+import { SPEED_TRIVIA_QUESTIONS } from '../games/speedTrivia/questions.js';
 import { prisma } from './client.js';
 
 export interface FibbageQuestionItem {
@@ -11,10 +13,38 @@ export interface FibbageQuestionItem {
   decoys: string[];
 }
 
+export interface SpeedTriviaQuestionItem {
+  id: number;
+  category: string;
+  prompt: string;
+  answer: string;
+  wrongChoices: string[];
+}
+
+export interface SketchPromptItem {
+  id: number;
+  prompt: string;
+  decoys: string[];
+}
+
 let cachedQuiplashPrompts: string[] = [...QUIPLASH_PROMPTS];
 let cachedFibbageQuestions: FibbageQuestionItem[] = FIBBAGE_QUESTIONS.map((q, idx) => ({
   id: idx + 1,
   ...q,
+}));
+let cachedSpeedTriviaQuestions: SpeedTriviaQuestionItem[] = SPEED_TRIVIA_QUESTIONS.map(
+  (q, idx) => ({
+    id: idx + 1,
+    category: q.category,
+    prompt: q.prompt,
+    answer: q.answer,
+    wrongChoices: [...q.wrongChoices],
+  })
+);
+let cachedSketchPrompts: SketchPromptItem[] = SKETCH_PROMPTS.map((p, idx) => ({
+  id: idx + 1,
+  prompt: p.prompt,
+  decoys: [...p.decoys],
 }));
 
 function parseStringArray(jsonText: string): string[] {
@@ -54,8 +84,34 @@ export async function loadContentFromDb(): Promise<void> {
     }));
   }
 
+  const speedQuestions = await prisma.speedTriviaQuestion.findMany({
+    where: { active: true },
+  });
+
+  if (speedQuestions.length > 0) {
+    cachedSpeedTriviaQuestions = speedQuestions.map((q) => ({
+      id: q.id,
+      category: q.category,
+      prompt: q.prompt,
+      answer: q.answer,
+      wrongChoices: parseStringArray(q.choices),
+    }));
+  }
+
+  const sketchRows = await prisma.sketchPrompt.findMany({
+    where: { active: true },
+  });
+
+  if (sketchRows.length > 0) {
+    cachedSketchPrompts = sketchRows.map((p) => ({
+      id: p.id,
+      prompt: p.prompt,
+      decoys: parseStringArray(p.decoys),
+    }));
+  }
+
   console.log(
-    `[db] loaded ${cachedQuiplashPrompts.length} Quiplash prompts and ${cachedFibbageQuestions.length} Fibbage questions`
+    `[db] loaded ${cachedQuiplashPrompts.length} Quiplash prompts, ${cachedFibbageQuestions.length} Fibbage questions, ${cachedSpeedTriviaQuestions.length} Speed Trivia questions, and ${cachedSketchPrompts.length} Sketch prompts`
   );
 }
 
@@ -65,4 +121,12 @@ export function getQuiplashPrompts(): string[] {
 
 export function getFibbageQuestions(): FibbageQuestionItem[] {
   return cachedFibbageQuestions;
+}
+
+export function getSpeedTriviaQuestions(): SpeedTriviaQuestionItem[] {
+  return cachedSpeedTriviaQuestions;
+}
+
+export function getSketchPrompts(): SketchPromptItem[] {
+  return cachedSketchPrompts;
 }
