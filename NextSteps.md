@@ -10,9 +10,5 @@ Implement via the existing `GameModule` interface (`apps/server/src/games`) and 
 - Build a simple pack manager UI to add, edit, and toggle prompts/questions using the existing `pack` and `active` columns in SQLite.
 - Allow the Host to choose which prompt pack(s) to use before starting a game in the lobby.
 
-## 3. Sound Effects & Music
-- Add TV audio cues on `HostView` / `HostScreen` for player joins, countdown timers, reveals, and final winners.
-- Include a mute/volume toggle in the Host header.
-
-## 4. Player Avatars & Colors
+## 3. Player Avatars & Colors
 - Let players pick an avatar (emoji/icon) and accent color when entering their nickname, displayed in the lobby, reveals, and scoreboards.

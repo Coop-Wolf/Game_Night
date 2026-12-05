@@ -42,6 +42,8 @@ Brief overview of the core source files in **Game Night**.
 - `hooks/useSocket.ts` — Shared Socket.IO client instance and connection status hook.
 - `hooks/usePlayerSession.ts` — `localStorage` helpers for automatic player reconnection on refresh.
 - `hooks/useCountdown.ts` — Local countdown timer synced to the server's `phaseEndsAt` timestamp.
+- `hooks/useHostAudio.ts` — Watches host room/game state to trigger TV sound effects, countdown ticks, and music moods.
+- `audio/soundEngine.ts` — Web Audio API synthesizer for game SFX and background music loops.
 - `pages/Home.tsx` — Landing page to host a game or join with a room code.
 - `pages/HostView.tsx` — TV/PC lobby (QR code, player list, game selector) and active game host shell.
 - `pages/PlayerView.tsx` — Phone join form, waiting lobby, and active game controller shell.

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { QRCodeSVG } from 'qrcode.react';
 import type { HostRoomState } from '@game-night/shared';
 import { getGameUI } from '../games/registry';
+import { useHostAudio } from '../hooks/useHostAudio';
 import { useSocket } from '../hooks/useSocket';
 
 const HOST_SESSION_KEY = 'game_night_host_session';
@@ -35,6 +36,7 @@ export function HostView() {
   const [categoryMode, setCategoryMode] = useState<'fixed' | 'leader'>('fixed');
   const [selectedCategory, setSelectedCategory] = useState<string>('ALL');
   const [error, setError] = useState<string | null>(null);
+  const audio = useHostAudio(roomState);
 
   const createNewRoom = () => {
     setError(null);
@@ -149,7 +151,42 @@ export function HostView() {
             Game Night <span className="font-mono text-indigo-400">#{roomState.code}</span>
           </h1>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2.5">
+          <div className="flex items-center gap-2 rounded-xl border border-slate-800 bg-slate-900/90 px-3 py-1.5">
+            <button
+              type="button"
+              onClick={audio.toggleSfx}
+              className={`rounded-lg px-2.5 py-1 text-xs font-bold transition ${
+                audio.sfxEnabled
+                  ? 'bg-emerald-600/20 text-emerald-300'
+                  : 'bg-slate-800 text-slate-500'
+              }`}
+            >
+              SFX {audio.sfxEnabled ? 'On' : 'Off'}
+            </button>
+            <button
+              type="button"
+              onClick={audio.toggleMusic}
+              className={`rounded-lg px-2.5 py-1 text-xs font-bold transition ${
+                audio.musicEnabled
+                  ? 'bg-indigo-600/20 text-indigo-300'
+                  : 'bg-slate-800 text-slate-500'
+              }`}
+            >
+              Music {audio.musicEnabled ? 'On' : 'Off'}
+            </button>
+            <input
+              type="range"
+              min={0}
+              max={1}
+              step={0.05}
+              value={audio.volume}
+              onChange={(e) => audio.setVolume(Number(e.target.value))}
+              aria-label="Master Volume"
+              className="w-16 accent-indigo-500 cursor-pointer"
+            />
+          </div>
+
           {roomState.status !== 'LOBBY' && (
             <button
               type="button"
