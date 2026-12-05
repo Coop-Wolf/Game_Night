@@ -55,3 +55,11 @@ model MostLikelyPrompt {
   active    Boolean  @default(true)
   createdAt DateTime @default(now())
 }
+
+model WhoSaidThatPrompt {
+  id        Int      @id @default(autoincrement())
+  text      String   @unique
+  pack      String   @default("base")
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+}

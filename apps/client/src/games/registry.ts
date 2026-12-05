@@ -11,6 +11,8 @@ import { SketchHostScreen } from './sketch/HostScreen';
 import { SketchPlayerScreen } from './sketch/PlayerScreen';
 import { SpeedTriviaHostScreen } from './speedTrivia/HostScreen';
 import { SpeedTriviaPlayerScreen } from './speedTrivia/PlayerScreen';
+import { WhoSaidThatHostScreen } from './whoSaidThat/HostScreen';
+import { WhoSaidThatPlayerScreen } from './whoSaidThat/PlayerScreen';
 
 interface RegisteredGameUI {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -54,6 +56,10 @@ const gameUIRegistry: Record<string, RegisteredGameUI> = {
   'shirt-showdown': {
     HostScreen: ShirtShowdownHostScreen,
     PlayerScreen: ShirtShowdownPlayerScreen,
+  },
+  'who-said-that': {
+    HostScreen: WhoSaidThatHostScreen,
+    PlayerScreen: WhoSaidThatPlayerScreen,
   },
 };
 

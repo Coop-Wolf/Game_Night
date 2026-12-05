@@ -401,7 +401,8 @@ export const ModelName = {
   FibbageQuestion: 'FibbageQuestion',
   SpeedTriviaQuestion: 'SpeedTriviaQuestion',
   SketchPrompt: 'SketchPrompt',
-  MostLikelyPrompt: 'MostLikelyPrompt'
+  MostLikelyPrompt: 'MostLikelyPrompt',
+  WhoSaidThatPrompt: 'WhoSaidThatPrompt'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -417,7 +418,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "quiplashPrompt" | "fibbageQuestion" | "speedTriviaQuestion" | "sketchPrompt" | "mostLikelyPrompt"
+    modelProps: "quiplashPrompt" | "fibbageQuestion" | "speedTriviaQuestion" | "sketchPrompt" | "mostLikelyPrompt" | "whoSaidThatPrompt"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -791,6 +792,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    WhoSaidThatPrompt: {
+      payload: Prisma.$WhoSaidThatPromptPayload<ExtArgs>
+      fields: Prisma.WhoSaidThatPromptFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.WhoSaidThatPromptFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WhoSaidThatPromptPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.WhoSaidThatPromptFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WhoSaidThatPromptPayload>
+        }
+        findFirst: {
+          args: Prisma.WhoSaidThatPromptFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WhoSaidThatPromptPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.WhoSaidThatPromptFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WhoSaidThatPromptPayload>
+        }
+        findMany: {
+          args: Prisma.WhoSaidThatPromptFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WhoSaidThatPromptPayload>[]
+        }
+        create: {
+          args: Prisma.WhoSaidThatPromptCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WhoSaidThatPromptPayload>
+        }
+        createMany: {
+          args: Prisma.WhoSaidThatPromptCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.WhoSaidThatPromptCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WhoSaidThatPromptPayload>[]
+        }
+        delete: {
+          args: Prisma.WhoSaidThatPromptDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WhoSaidThatPromptPayload>
+        }
+        update: {
+          args: Prisma.WhoSaidThatPromptUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WhoSaidThatPromptPayload>
+        }
+        deleteMany: {
+          args: Prisma.WhoSaidThatPromptDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.WhoSaidThatPromptUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.WhoSaidThatPromptUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WhoSaidThatPromptPayload>[]
+        }
+        upsert: {
+          args: Prisma.WhoSaidThatPromptUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WhoSaidThatPromptPayload>
+        }
+        aggregate: {
+          args: Prisma.WhoSaidThatPromptAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateWhoSaidThatPrompt>
+        }
+        groupBy: {
+          args: Prisma.WhoSaidThatPromptGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.WhoSaidThatPromptGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.WhoSaidThatPromptCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.WhoSaidThatPromptCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -888,6 +963,17 @@ export const MostLikelyPromptScalarFieldEnum = {
 } as const
 
 export type MostLikelyPromptScalarFieldEnum = (typeof MostLikelyPromptScalarFieldEnum)[keyof typeof MostLikelyPromptScalarFieldEnum]
+
+
+export const WhoSaidThatPromptScalarFieldEnum = {
+  id: 'id',
+  text: 'text',
+  pack: 'pack',
+  active: 'active',
+  createdAt: 'createdAt'
+} as const
+
+export type WhoSaidThatPromptScalarFieldEnum = (typeof WhoSaidThatPromptScalarFieldEnum)[keyof typeof WhoSaidThatPromptScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -1094,6 +1180,7 @@ export type GlobalOmitConfig = {
   speedTriviaQuestion?: Prisma.SpeedTriviaQuestionOmit
   sketchPrompt?: Prisma.SketchPromptOmit
   mostLikelyPrompt?: Prisma.MostLikelyPromptOmit
+  whoSaidThatPrompt?: Prisma.WhoSaidThatPromptOmit
 }
 
 /* Types for Logging */

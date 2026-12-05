@@ -3,6 +3,7 @@ import { MOST_LIKELY_PROMPTS } from '../games/mostLikely/prompts.js';
 import { QUIPLASH_PROMPTS } from '../games/quiplash/prompts.js';
 import { SKETCH_PROMPTS } from '../games/sketch/prompts.js';
 import { SPEED_TRIVIA_QUESTIONS } from '../games/speedTrivia/questions.js';
+import { WHO_SAID_THAT_PROMPTS } from '../games/whoSaidThat/prompts.js';
 import { prisma } from './client.js';
 
 export interface FibbageQuestionItem {
@@ -48,6 +49,7 @@ let cachedSketchPrompts: SketchPromptItem[] = SKETCH_PROMPTS.map((p, idx) => ({
   decoys: [...p.decoys],
 }));
 let cachedMostLikelyPrompts: string[] = [...MOST_LIKELY_PROMPTS];
+let cachedWhoSaidThatPrompts: string[] = [...WHO_SAID_THAT_PROMPTS];
 
 function parseStringArray(jsonText: string): string[] {
   try {
@@ -121,8 +123,17 @@ export async function loadContentFromDb(): Promise<void> {
     cachedMostLikelyPrompts = mostLikelyRows.map((p) => p.text);
   }
 
+  const whoSaidThatRows = await prisma.whoSaidThatPrompt.findMany({
+    where: { active: true },
+    select: { text: true },
+  });
+
+  if (whoSaidThatRows.length > 0) {
+    cachedWhoSaidThatPrompts = whoSaidThatRows.map((p) => p.text);
+  }
+
   console.log(
-    `[db] loaded ${cachedQuiplashPrompts.length} Quiplash prompts, ${cachedFibbageQuestions.length} Fibbage questions, ${cachedSpeedTriviaQuestions.length} Speed Trivia questions, ${cachedSketchPrompts.length} Sketch prompts, and ${cachedMostLikelyPrompts.length} Most Likely prompts`
+    `[db] loaded ${cachedQuiplashPrompts.length} Quiplash prompts, ${cachedFibbageQuestions.length} Fibbage questions, ${cachedSpeedTriviaQuestions.length} Speed Trivia questions, ${cachedSketchPrompts.length} Sketch prompts, ${cachedMostLikelyPrompts.length} Most Likely prompts, and ${cachedWhoSaidThatPrompts.length} Who Said That prompts`
   );
 }
 
@@ -144,4 +155,8 @@ export function getSketchPrompts(): SketchPromptItem[] {
 
 export function getMostLikelyPrompts(): string[] {
   return cachedMostLikelyPrompts;
+}
+
+export function getWhoSaidThatPrompts(): string[] {
+  return cachedWhoSaidThatPrompts;
 }

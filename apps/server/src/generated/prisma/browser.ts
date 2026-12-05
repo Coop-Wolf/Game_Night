@@ -42,3 +42,8 @@ export type SketchPrompt = Prisma.SketchPromptModel
  * 
  */
 export type MostLikelyPrompt = Prisma.MostLikelyPromptModel
+/**
+ * Model WhoSaidThatPrompt
+ * 
+ */
+export type WhoSaidThatPrompt = Prisma.WhoSaidThatPromptModel

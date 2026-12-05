@@ -6,6 +6,7 @@ import { quiplashGame } from './quiplash/index.js';
 import { shirtShowdownGame } from './shirtShowdown/index.js';
 import { sketchGame } from './sketch/index.js';
 import { speedTriviaGame } from './speedTrivia/index.js';
+import { whoSaidThatGame } from './whoSaidThat/index.js';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const games = new Map<string, GameModule<any, any, any, any>>([
@@ -15,6 +16,7 @@ const games = new Map<string, GameModule<any, any, any, any>>([
   [sketchGame.meta.id, sketchGame],
   [mostLikelyGame.meta.id, mostLikelyGame],
   [shirtShowdownGame.meta.id, shirtShowdownGame],
+  [whoSaidThatGame.meta.id, whoSaidThatGame],
 ]);
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any

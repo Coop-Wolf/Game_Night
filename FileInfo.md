@@ -11,6 +11,7 @@ Brief overview of the core source files in **Game Night**.
 - `games/sketch.ts` — State and action types for `Sketch & Bluff`.
 - `games/mostLikely.ts` — State and action types for `Most Likely`.
 - `games/shirtShowdown.ts` — State and action types for `Shirt Showdown`.
+- `games/whoSaidThat.ts` — State and action types for `Who Said That?`.
 
 ## Server (`apps/server/src`)
 - `index.ts` — Express + Socket.IO entry point; binds to `0.0.0.0`, loads DB content, and serves `/api/health`.
@@ -36,6 +37,8 @@ Brief overview of the core source files in **Game Night**.
 - `games/mostLikely/index.ts` — Server state machine, consensus voting, and 1,000-pt self-awareness bonus for `Most Likely`.
 - `games/mostLikely/prompts.ts` — 200 `Most Likely` prompts used for seeding and fallback.
 - `games/shirtShowdown/index.ts` — Server state machine, shirt assembly dealing, K.O. bracket, and scoring for `Shirt Showdown`.
+- `games/whoSaidThat/index.ts` — Server state machine, fair author rotation, and scoring for `Who Said That?`.
+- `games/whoSaidThat/prompts.ts` — 200 `Who Said That?` prompts used for seeding and fallback.
 
 ## Client (`apps/client/src`)
 - `App.tsx` — Top-level router (`/`, `/host`, `/join`, `/join/:code`).
@@ -62,3 +65,5 @@ Brief overview of the core source files in **Game Night**.
 - `games/shirtShowdown/ShirtPreview.tsx` — T-shirt visual card rendering shirt color, drawing, and slogan.
 - `games/shirtShowdown/HostScreen.tsx` — TV display for `Shirt Showdown` phases and K.O. bracket battles.
 - `games/shirtShowdown/PlayerScreen.tsx` — Phone controller for drawing, writing slogans, building shirts, and voting.
+- `games/whoSaidThat/HostScreen.tsx` — TV display for `Who Said That?` prompts, featured answers, reveals, and scores.
+- `games/whoSaidThat/PlayerScreen.tsx` — Phone controller for answering prompts and guessing authors in `Who Said That?`.

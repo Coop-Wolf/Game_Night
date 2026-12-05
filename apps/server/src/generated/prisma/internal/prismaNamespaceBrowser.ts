@@ -55,7 +55,8 @@ export const ModelName = {
   FibbageQuestion: 'FibbageQuestion',
   SpeedTriviaQuestion: 'SpeedTriviaQuestion',
   SketchPrompt: 'SketchPrompt',
-  MostLikelyPrompt: 'MostLikelyPrompt'
+  MostLikelyPrompt: 'MostLikelyPrompt',
+  WhoSaidThatPrompt: 'WhoSaidThatPrompt'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -132,6 +133,17 @@ export const MostLikelyPromptScalarFieldEnum = {
 } as const
 
 export type MostLikelyPromptScalarFieldEnum = (typeof MostLikelyPromptScalarFieldEnum)[keyof typeof MostLikelyPromptScalarFieldEnum]
+
+
+export const WhoSaidThatPromptScalarFieldEnum = {
+  id: 'id',
+  text: 'text',
+  pack: 'pack',
+  active: 'active',
+  createdAt: 'createdAt'
+} as const
+
+export type WhoSaidThatPromptScalarFieldEnum = (typeof WhoSaidThatPromptScalarFieldEnum)[keyof typeof WhoSaidThatPromptScalarFieldEnum]
 
 
 export const SortOrder = {

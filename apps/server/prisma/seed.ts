@@ -5,6 +5,7 @@ import { MOST_LIKELY_PROMPTS } from '../src/games/mostLikely/prompts.js';
 import { QUIPLASH_PROMPTS } from '../src/games/quiplash/prompts.js';
 import { SKETCH_PROMPTS } from '../src/games/sketch/prompts.js';
 import { SPEED_TRIVIA_QUESTIONS } from '../src/games/speedTrivia/questions.js';
+import { WHO_SAID_THAT_PROMPTS } from '../src/games/whoSaidThat/prompts.js';
 
 const dbUrl = process.env.DATABASE_URL ?? 'file:./prisma/dev.db';
 const adapter = new PrismaBetterSqlite3({ url: dbUrl });
@@ -79,8 +80,16 @@ async function main() {
     });
   }
 
+  for (const text of WHO_SAID_THAT_PROMPTS) {
+    await prisma.whoSaidThatPrompt.upsert({
+      where: { text },
+      update: {},
+      create: { text, pack: 'base', active: true },
+    });
+  }
+
   console.log(
-    `Seeded ${QUIPLASH_PROMPTS.length} Quiplash prompts, ${FIBBAGE_QUESTIONS.length} Fibbage questions, ${SPEED_TRIVIA_QUESTIONS.length} Speed Trivia questions, ${SKETCH_PROMPTS.length} Sketch prompts, and ${MOST_LIKELY_PROMPTS.length} Most Likely prompts.`
+    `Seeded ${QUIPLASH_PROMPTS.length} Quiplash prompts, ${FIBBAGE_QUESTIONS.length} Fibbage questions, ${SPEED_TRIVIA_QUESTIONS.length} Speed Trivia questions, ${SKETCH_PROMPTS.length} Sketch prompts, ${MOST_LIKELY_PROMPTS.length} Most Likely prompts, and ${WHO_SAID_THAT_PROMPTS.length} Who Said That prompts.`
   );
 }
 
