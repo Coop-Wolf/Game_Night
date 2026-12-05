@@ -3,6 +3,7 @@ import type { GameModule } from './types.js';
 import { fibbageGame } from './fibbage/index.js';
 import { mostLikelyGame } from './mostLikely/index.js';
 import { quiplashGame } from './quiplash/index.js';
+import { shirtShowdownGame } from './shirtShowdown/index.js';
 import { sketchGame } from './sketch/index.js';
 import { speedTriviaGame } from './speedTrivia/index.js';
 
@@ -13,6 +14,7 @@ const games = new Map<string, GameModule<any, any, any, any>>([
   [speedTriviaGame.meta.id, speedTriviaGame],
   [sketchGame.meta.id, sketchGame],
   [mostLikelyGame.meta.id, mostLikelyGame],
+  [shirtShowdownGame.meta.id, shirtShowdownGame],
 ]);
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any

@@ -10,6 +10,7 @@ Brief overview of the core source files in **Game Night**.
 - `games/speedTrivia.ts` — State and action types for `Speed Trivia`.
 - `games/sketch.ts` — State and action types for `Sketch & Bluff`.
 - `games/mostLikely.ts` — State and action types for `Most Likely`.
+- `games/shirtShowdown.ts` — State and action types for `Shirt Showdown`.
 
 ## Server (`apps/server/src`)
 - `index.ts` — Express + Socket.IO entry point; binds to `0.0.0.0`, loads DB content, and serves `/api/health`.
@@ -27,13 +28,14 @@ Brief overview of the core source files in **Game Night**.
 - `games/fibbage/index.ts` — Server state machine, truth-matching, lie collection, and scoring for `Fib & Seek`.
 - `games/fibbage/questions.ts` — 300 `Fib & Seek` trivia questions used for seeding and fallback.
 - `games/speedTrivia/index.ts` — Server state machine, speed-bonus scoring, and category modes for `Speed Trivia`.
-- `games/speedTrivia/questions.ts` — Combines all 9 `Speed Trivia` categories (240 questions total).
-- `games/speedTrivia/generalQuestions.ts` — 120 general `Speed Trivia` questions across 6 categories.
-- `games/speedTrivia/christianQuestions.ts` — 120 Christian `Speed Trivia` questions (*Bible Verses*, *Bible Characters*, *Miracles*).
+- `games/speedTrivia/questions.ts` — Combines all 9 `Speed Trivia` categories (380 questions total).
+- `games/speedTrivia/generalQuestions.ts` — 240 general `Speed Trivia` questions (40 each across 6 categories).
+- `games/speedTrivia/christianQuestions.ts` — 140 Christian `Speed Trivia` questions (50 *Bible Verses*, 50 *Bible Characters*, 40 *Miracles*).
 - `games/sketch/index.ts` — Server state machine, drawing collection, bluffing, and scoring for `Sketch & Bluff`.
 - `games/sketch/prompts.ts` — 100 drawable `Sketch & Bluff` prompts and decoys used for seeding and fallback.
 - `games/mostLikely/index.ts` — Server state machine, consensus voting, and 1,000-pt self-awareness bonus for `Most Likely`.
 - `games/mostLikely/prompts.ts` — 200 `Most Likely` prompts used for seeding and fallback.
+- `games/shirtShowdown/index.ts` — Server state machine, shirt assembly dealing, K.O. bracket, and scoring for `Shirt Showdown`.
 
 ## Client (`apps/client/src`)
 - `App.tsx` — Top-level router (`/`, `/host`, `/join`, `/join/:code`).
@@ -55,3 +57,6 @@ Brief overview of the core source files in **Game Night**.
 - `games/sketch/PlayerScreen.tsx` — Phone controller for drawing prompts, writing fake titles, and guessing in `Sketch & Bluff`.
 - `games/mostLikely/HostScreen.tsx` — TV display for `Most Likely` prompts, vote reveals, and scores.
 - `games/mostLikely/PlayerScreen.tsx` — Phone controller for voting on players in `Most Likely`.
+- `games/shirtShowdown/ShirtPreview.tsx` — T-shirt visual card rendering shirt color, drawing, and slogan.
+- `games/shirtShowdown/HostScreen.tsx` — TV display for `Shirt Showdown` phases and K.O. bracket battles.
+- `games/shirtShowdown/PlayerScreen.tsx` — Phone controller for drawing, writing slogans, building shirts, and voting.

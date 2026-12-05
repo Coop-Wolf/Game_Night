@@ -5,3 +5,4 @@ export * from './games/fibbage.js';
 export * from './games/speedTrivia.js';
 export * from './games/sketch.js';
 export * from './games/mostLikely.js';
+export * from './games/shirtShowdown.js';

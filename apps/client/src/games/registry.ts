@@ -5,6 +5,8 @@ import { MostLikelyHostScreen } from './mostLikely/HostScreen';
 import { MostLikelyPlayerScreen } from './mostLikely/PlayerScreen';
 import { QuiplashHostScreen } from './quiplash/HostScreen';
 import { QuiplashPlayerScreen } from './quiplash/PlayerScreen';
+import { ShirtShowdownHostScreen } from './shirtShowdown/HostScreen';
+import { ShirtShowdownPlayerScreen } from './shirtShowdown/PlayerScreen';
 import { SketchHostScreen } from './sketch/HostScreen';
 import { SketchPlayerScreen } from './sketch/PlayerScreen';
 import { SpeedTriviaHostScreen } from './speedTrivia/HostScreen';
@@ -48,6 +50,10 @@ const gameUIRegistry: Record<string, RegisteredGameUI> = {
   'most-likely': {
     HostScreen: MostLikelyHostScreen,
     PlayerScreen: MostLikelyPlayerScreen,
+  },
+  'shirt-showdown': {
+    HostScreen: ShirtShowdownHostScreen,
+    PlayerScreen: ShirtShowdownPlayerScreen,
   },
 };
 
