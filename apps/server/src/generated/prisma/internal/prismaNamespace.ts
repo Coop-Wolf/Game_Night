@@ -400,7 +400,8 @@ export const ModelName = {
   QuiplashPrompt: 'QuiplashPrompt',
   FibbageQuestion: 'FibbageQuestion',
   SpeedTriviaQuestion: 'SpeedTriviaQuestion',
-  SketchPrompt: 'SketchPrompt'
+  SketchPrompt: 'SketchPrompt',
+  MostLikelyPrompt: 'MostLikelyPrompt'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -416,7 +417,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "quiplashPrompt" | "fibbageQuestion" | "speedTriviaQuestion" | "sketchPrompt"
+    modelProps: "quiplashPrompt" | "fibbageQuestion" | "speedTriviaQuestion" | "sketchPrompt" | "mostLikelyPrompt"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -716,6 +717,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    MostLikelyPrompt: {
+      payload: Prisma.$MostLikelyPromptPayload<ExtArgs>
+      fields: Prisma.MostLikelyPromptFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.MostLikelyPromptFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MostLikelyPromptPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.MostLikelyPromptFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MostLikelyPromptPayload>
+        }
+        findFirst: {
+          args: Prisma.MostLikelyPromptFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MostLikelyPromptPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.MostLikelyPromptFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MostLikelyPromptPayload>
+        }
+        findMany: {
+          args: Prisma.MostLikelyPromptFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MostLikelyPromptPayload>[]
+        }
+        create: {
+          args: Prisma.MostLikelyPromptCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MostLikelyPromptPayload>
+        }
+        createMany: {
+          args: Prisma.MostLikelyPromptCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.MostLikelyPromptCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MostLikelyPromptPayload>[]
+        }
+        delete: {
+          args: Prisma.MostLikelyPromptDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MostLikelyPromptPayload>
+        }
+        update: {
+          args: Prisma.MostLikelyPromptUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MostLikelyPromptPayload>
+        }
+        deleteMany: {
+          args: Prisma.MostLikelyPromptDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.MostLikelyPromptUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.MostLikelyPromptUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MostLikelyPromptPayload>[]
+        }
+        upsert: {
+          args: Prisma.MostLikelyPromptUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MostLikelyPromptPayload>
+        }
+        aggregate: {
+          args: Prisma.MostLikelyPromptAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMostLikelyPrompt>
+        }
+        groupBy: {
+          args: Prisma.MostLikelyPromptGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MostLikelyPromptGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.MostLikelyPromptCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MostLikelyPromptCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -802,6 +877,17 @@ export const SketchPromptScalarFieldEnum = {
 } as const
 
 export type SketchPromptScalarFieldEnum = (typeof SketchPromptScalarFieldEnum)[keyof typeof SketchPromptScalarFieldEnum]
+
+
+export const MostLikelyPromptScalarFieldEnum = {
+  id: 'id',
+  text: 'text',
+  pack: 'pack',
+  active: 'active',
+  createdAt: 'createdAt'
+} as const
+
+export type MostLikelyPromptScalarFieldEnum = (typeof MostLikelyPromptScalarFieldEnum)[keyof typeof MostLikelyPromptScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -1007,6 +1093,7 @@ export type GlobalOmitConfig = {
   fibbageQuestion?: Prisma.FibbageQuestionOmit
   speedTriviaQuestion?: Prisma.SpeedTriviaQuestionOmit
   sketchPrompt?: Prisma.SketchPromptOmit
+  mostLikelyPrompt?: Prisma.MostLikelyPromptOmit
 }
 
 /* Types for Logging */

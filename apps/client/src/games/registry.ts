@@ -1,6 +1,8 @@
 import type { ComponentType } from 'react';
 import { FibbageHostScreen } from './fibbage/HostScreen';
 import { FibbagePlayerScreen } from './fibbage/PlayerScreen';
+import { MostLikelyHostScreen } from './mostLikely/HostScreen';
+import { MostLikelyPlayerScreen } from './mostLikely/PlayerScreen';
 import { QuiplashHostScreen } from './quiplash/HostScreen';
 import { QuiplashPlayerScreen } from './quiplash/PlayerScreen';
 import { SketchHostScreen } from './sketch/HostScreen';
@@ -42,6 +44,10 @@ const gameUIRegistry: Record<string, RegisteredGameUI> = {
   sketch: {
     HostScreen: SketchHostScreen,
     PlayerScreen: SketchPlayerScreen,
+  },
+  'most-likely': {
+    HostScreen: MostLikelyHostScreen,
+    PlayerScreen: MostLikelyPlayerScreen,
   },
 };
 

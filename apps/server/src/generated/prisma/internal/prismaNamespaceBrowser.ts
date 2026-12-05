@@ -54,7 +54,8 @@ export const ModelName = {
   QuiplashPrompt: 'QuiplashPrompt',
   FibbageQuestion: 'FibbageQuestion',
   SpeedTriviaQuestion: 'SpeedTriviaQuestion',
-  SketchPrompt: 'SketchPrompt'
+  SketchPrompt: 'SketchPrompt',
+  MostLikelyPrompt: 'MostLikelyPrompt'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -120,6 +121,17 @@ export const SketchPromptScalarFieldEnum = {
 } as const
 
 export type SketchPromptScalarFieldEnum = (typeof SketchPromptScalarFieldEnum)[keyof typeof SketchPromptScalarFieldEnum]
+
+
+export const MostLikelyPromptScalarFieldEnum = {
+  id: 'id',
+  text: 'text',
+  pack: 'pack',
+  active: 'active',
+  createdAt: 'createdAt'
+} as const
+
+export type MostLikelyPromptScalarFieldEnum = (typeof MostLikelyPromptScalarFieldEnum)[keyof typeof MostLikelyPromptScalarFieldEnum]
 
 
 export const SortOrder = {

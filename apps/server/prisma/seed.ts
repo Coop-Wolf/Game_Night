@@ -1,6 +1,7 @@
 import { PrismaBetterSqlite3 } from '@prisma/adapter-better-sqlite3';
 import { PrismaClient } from '../src/generated/prisma/client.js';
 import { FIBBAGE_QUESTIONS } from '../src/games/fibbage/questions.js';
+import { MOST_LIKELY_PROMPTS } from '../src/games/mostLikely/prompts.js';
 import { QUIPLASH_PROMPTS } from '../src/games/quiplash/prompts.js';
 import { SKETCH_PROMPTS } from '../src/games/sketch/prompts.js';
 import { SPEED_TRIVIA_QUESTIONS } from '../src/games/speedTrivia/questions.js';
@@ -70,8 +71,16 @@ async function main() {
     });
   }
 
+  for (const text of MOST_LIKELY_PROMPTS) {
+    await prisma.mostLikelyPrompt.upsert({
+      where: { text },
+      update: {},
+      create: { text, pack: 'base', active: true },
+    });
+  }
+
   console.log(
-    `Seeded ${QUIPLASH_PROMPTS.length} Quiplash prompts, ${FIBBAGE_QUESTIONS.length} Fibbage questions, ${SPEED_TRIVIA_QUESTIONS.length} Speed Trivia questions, and ${SKETCH_PROMPTS.length} Sketch prompts.`
+    `Seeded ${QUIPLASH_PROMPTS.length} Quiplash prompts, ${FIBBAGE_QUESTIONS.length} Fibbage questions, ${SPEED_TRIVIA_QUESTIONS.length} Speed Trivia questions, ${SKETCH_PROMPTS.length} Sketch prompts, and ${MOST_LIKELY_PROMPTS.length} Most Likely prompts.`
   );
 }
 

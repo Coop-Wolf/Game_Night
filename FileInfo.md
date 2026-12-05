@@ -9,6 +9,7 @@ Brief overview of the core source files in **Game Night**.
 - `games/fibbage.ts` — State and action types for the Fibbage-style game (`Fib & Seek`).
 - `games/speedTrivia.ts` — State and action types for `Speed Trivia`.
 - `games/sketch.ts` — State and action types for `Sketch & Bluff`.
+- `games/mostLikely.ts` — State and action types for `Most Likely`.
 
 ## Server (`apps/server/src`)
 - `index.ts` — Express + Socket.IO entry point; binds to `0.0.0.0`, loads DB content, and serves `/api/health`.
@@ -31,6 +32,8 @@ Brief overview of the core source files in **Game Night**.
 - `games/speedTrivia/christianQuestions.ts` — 120 Christian `Speed Trivia` questions (*Bible Verses*, *Bible Characters*, *Miracles*).
 - `games/sketch/index.ts` — Server state machine, drawing collection, bluffing, and scoring for `Sketch & Bluff`.
 - `games/sketch/prompts.ts` — 100 drawable `Sketch & Bluff` prompts and decoys used for seeding and fallback.
+- `games/mostLikely/index.ts` — Server state machine, consensus voting, and 1,000-pt self-awareness bonus for `Most Likely`.
+- `games/mostLikely/prompts.ts` — 200 `Most Likely` prompts used for seeding and fallback.
 
 ## Client (`apps/client/src`)
 - `App.tsx` — Top-level router (`/`, `/host`, `/join`, `/join/:code`).
@@ -50,3 +53,5 @@ Brief overview of the core source files in **Game Night**.
 - `games/sketch/DrawingPad.tsx` — Touch-friendly HTML5 `<canvas>` drawing pad with colors, brush sizes, undo, and clear.
 - `games/sketch/HostScreen.tsx` — TV display for `Sketch & Bluff` drawings, fake titles, reveals, and scores.
 - `games/sketch/PlayerScreen.tsx` — Phone controller for drawing prompts, writing fake titles, and guessing in `Sketch & Bluff`.
+- `games/mostLikely/HostScreen.tsx` — TV display for `Most Likely` prompts, vote reveals, and scores.
+- `games/mostLikely/PlayerScreen.tsx` — Phone controller for voting on players in `Most Likely`.

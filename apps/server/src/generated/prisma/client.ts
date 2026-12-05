@@ -61,3 +61,8 @@ export type SpeedTriviaQuestion = Prisma.SpeedTriviaQuestionModel
  * 
  */
 export type SketchPrompt = Prisma.SketchPromptModel
+/**
+ * Model MostLikelyPrompt
+ * 
+ */
+export type MostLikelyPrompt = Prisma.MostLikelyPromptModel

@@ -1,4 +1,5 @@
 import { FIBBAGE_QUESTIONS } from '../games/fibbage/questions.js';
+import { MOST_LIKELY_PROMPTS } from '../games/mostLikely/prompts.js';
 import { QUIPLASH_PROMPTS } from '../games/quiplash/prompts.js';
 import { SKETCH_PROMPTS } from '../games/sketch/prompts.js';
 import { SPEED_TRIVIA_QUESTIONS } from '../games/speedTrivia/questions.js';
@@ -46,6 +47,7 @@ let cachedSketchPrompts: SketchPromptItem[] = SKETCH_PROMPTS.map((p, idx) => ({
   prompt: p.prompt,
   decoys: [...p.decoys],
 }));
+let cachedMostLikelyPrompts: string[] = [...MOST_LIKELY_PROMPTS];
 
 function parseStringArray(jsonText: string): string[] {
   try {
@@ -110,8 +112,17 @@ export async function loadContentFromDb(): Promise<void> {
     }));
   }
 
+  const mostLikelyRows = await prisma.mostLikelyPrompt.findMany({
+    where: { active: true },
+    select: { text: true },
+  });
+
+  if (mostLikelyRows.length > 0) {
+    cachedMostLikelyPrompts = mostLikelyRows.map((p) => p.text);
+  }
+
   console.log(
-    `[db] loaded ${cachedQuiplashPrompts.length} Quiplash prompts, ${cachedFibbageQuestions.length} Fibbage questions, ${cachedSpeedTriviaQuestions.length} Speed Trivia questions, and ${cachedSketchPrompts.length} Sketch prompts`
+    `[db] loaded ${cachedQuiplashPrompts.length} Quiplash prompts, ${cachedFibbageQuestions.length} Fibbage questions, ${cachedSpeedTriviaQuestions.length} Speed Trivia questions, ${cachedSketchPrompts.length} Sketch prompts, and ${cachedMostLikelyPrompts.length} Most Likely prompts`
   );
 }
 
@@ -129,4 +140,8 @@ export function getSpeedTriviaQuestions(): SpeedTriviaQuestionItem[] {
 
 export function getSketchPrompts(): SketchPromptItem[] {
   return cachedSketchPrompts;
+}
+
+export function getMostLikelyPrompts(): string[] {
+  return cachedMostLikelyPrompts;
 }

@@ -47,3 +47,11 @@ model SketchPrompt {
   active    Boolean  @default(true)
   createdAt DateTime @default(now())
 }
+
+model MostLikelyPrompt {
+  id        Int      @id @default(autoincrement())
+  text      String   @unique
+  pack      String   @default("base")
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+}
