@@ -12,7 +12,7 @@
  */
 
 import * as runtime from "@prisma/client/runtime/client"
-import type * as Prisma from "./prismaNamespace"
+import type * as Prisma from "./prismaNamespace.js"
 
 
 const config: runtime.GetPrismaClientConfig = {
@@ -20,7 +20,7 @@ const config: runtime.GetPrismaClientConfig = {
   "clientVersion": "7.10.1",
   "engineVersion": "d1b3f377ca835d73fd50954a5e22128b9ebdd6b8",
   "activeProvider": "sqlite",
-  "inlineSchema": "generator client {\n  provider = \"prisma-client\"\n  output   = \"../src/generated/prisma\"\n}\n\ndatasource db {\n  provider = \"sqlite\"\n}\n\nmodel QuiplashPrompt {\n  id        Int      @id @default(autoincrement())\n  text      String   @unique\n  pack      String   @default(\"base\")\n  active    Boolean  @default(true)\n  createdAt DateTime @default(now())\n}\n\nmodel FibbageQuestion {\n  id               Int      @id @default(autoincrement())\n  category         String\n  prompt           String   @unique\n  answer           String\n  alternateAnswers String   @default(\"[]\")\n  decoys           String   @default(\"[]\")\n  pack             String   @default(\"base\")\n  active           Boolean  @default(true)\n  createdAt        DateTime @default(now())\n}\n",
+  "inlineSchema": "generator client {\n  provider            = \"prisma-client\"\n  output              = \"../src/generated/prisma\"\n  importFileExtension = \"js\"\n}\n\ndatasource db {\n  provider = \"sqlite\"\n}\n\nmodel QuiplashPrompt {\n  id        Int      @id @default(autoincrement())\n  text      String   @unique\n  pack      String   @default(\"base\")\n  active    Boolean  @default(true)\n  createdAt DateTime @default(now())\n}\n\nmodel FibbageQuestion {\n  id               Int      @id @default(autoincrement())\n  category         String\n  prompt           String   @unique\n  answer           String\n  alternateAnswers String   @default(\"[]\")\n  decoys           String   @default(\"[]\")\n  pack             String   @default(\"base\")\n  active           Boolean  @default(true)\n  createdAt        DateTime @default(now())\n}\n",
   "runtimeDataModel": {
     "models": {},
     "enums": {},

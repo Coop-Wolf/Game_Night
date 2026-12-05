@@ -15,20 +15,43 @@ const PORT = Number(process.env.PORT ?? 3001);
 const HOST = process.env.HOST ?? '0.0.0.0';
 const CLIENT_PORT = Number(process.env.CLIENT_PORT ?? 5173);
 
+const VIRTUAL_INTERFACE_PREFIXES = [
+  'docker',
+  'veth',
+  'br-',
+  'virbr',
+  'tun',
+  'tap',
+  'tailscale',
+  'wg',
+  'wsl',
+  'vethernet',
+];
+
+function isVirtualInterface(name: string): boolean {
+  const lower = name.toLowerCase();
+  return VIRTUAL_INTERFACE_PREFIXES.some((prefix) => lower.startsWith(prefix));
+}
+
 function getLanIPv4Addresses(): string[] {
   const interfaces = os.networkInterfaces();
-  const addresses: string[] = [];
+  const preferred: string[] = [];
+  const fallback: string[] = [];
 
-  for (const entries of Object.values(interfaces)) {
-    if (!entries) continue;
+  for (const [name, entries] of Object.entries(interfaces)) {
+    if (!entries || isVirtualInterface(name)) continue;
     for (const entry of entries) {
       if (entry.family === 'IPv4' && !entry.internal) {
-        addresses.push(entry.address);
+        if (entry.address.startsWith('192.168.') || entry.address.startsWith('10.')) {
+          preferred.push(entry.address);
+        } else {
+          fallback.push(entry.address);
+        }
       }
     }
   }
 
-  return addresses;
+  return [...preferred, ...fallback];
 }
 
 function getPublicBaseUrl(): string {

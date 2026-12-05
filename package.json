@@ -11,6 +11,7 @@
     "dev:server": "npm run dev -w @game-night/server",
     "dev:client": "npm run dev -w @game-night/client",
     "build": "npm run build -w @game-night/shared && npm run build -w @game-night/client && npm run build -w @game-night/server",
+    "prod:setup": "npm run db:generate -w @game-night/server && npm run db:push -w @game-night/server && npm run db:seed -w @game-night/server && npm run build",
     "typecheck": "npm run typecheck -w @game-night/shared && npm run typecheck -w @game-night/server && npm run typecheck -w @game-night/client"
   },
   "devDependencies": {

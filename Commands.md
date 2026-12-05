@@ -17,4 +17,5 @@ Useful commands for developing, building, and managing **Game Night**.
 - `npm run db:seed -w @game-night/server` — Populates `dev.db` with starter `Quip Clash` prompts and `Fibbage` trivia questions.
 
 ## Production
+- `npm run prod:setup` — Generates Prisma client, pushes SQLite schema, seeds prompts/questions, and builds both client and server.
 - `npm run start -w @game-night/server` — Runs the compiled Node.js server (set `NODE_ENV=production` so Express serves `apps/client/dist`).

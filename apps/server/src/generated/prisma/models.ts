@@ -8,6 +8,6 @@
  *
  * 🟢 You can import this file directly.
  */
-export type * from './models/QuiplashPrompt'
-export type * from './models/FibbageQuestion'
-export type * from './commonInputTypes'
+export type * from './models/QuiplashPrompt.js'
+export type * from './models/FibbageQuestion.js'
+export type * from './commonInputTypes.js'
