@@ -20,9 +20,9 @@ Brief overview of the core source files in **Game Night**.
 - `games/types.ts` — Common `GameModule` interface that every game implements.
 - `games/registry.ts` — Central registry of available server games.
 - `games/quiplash/index.ts` — Server state machine, pairings, voting, and scoring for `Quip Clash`.
-- `games/quiplash/prompts.ts` — 100 `Quip Clash` prompts used for seeding and fallback.
+- `games/quiplash/prompts.ts` — 300 `Quip Clash` prompts used for seeding and fallback.
 - `games/fibbage/index.ts` — Server state machine, truth-matching, lie collection, and scoring for `Fib & Seek`.
-- `games/fibbage/questions.ts` — 100 `Fib & Seek` trivia questions used for seeding and fallback.
+- `games/fibbage/questions.ts` — 300 `Fib & Seek` trivia questions used for seeding and fallback.
 
 ## Client (`apps/client/src`)
 - `App.tsx` — Top-level router (`/`, `/host`, `/join`, `/join/:code`).

@@ -1,1 +1,30 @@
-# Game_Night
+# Game Night
+
+A self-hosted, real-time multiplayer party game platform inspired by Jackbox. One host displays the game on a TV or computer while players join from their phones over the local network using a QR code or 4-letter room code.
+
+## Current Games
+- **Quip Clash** *(2–12 players)* — Players write funny answers to prompts and vote head-to-head on their favorites.
+- **Fib & Seek** *(2–12 players)* — Players invent believable lies to trivia questions, spot the real truth, and earn points for fooling others (automatically padded with House decoys so there are always 4+ choices).
+
+Includes **300 Quip Clash prompts** and **300 Fib & Seek trivia questions** stored in SQLite.
+
+## Tech Stack
+- **Frontend:** React, TypeScript, Vite, Tailwind CSS, `qrcode.react`
+- **Backend:** Node.js, Express, Socket.IO (server-authoritative state & timers)
+- **Database:** SQLite + Prisma (`@prisma/adapter-better-sqlite3`)
+- **Monorepo:** npm workspaces (`packages/shared`, `apps/server`, `apps/client`)
+
+## Quick Start (Development)
+```bash
+npm install
+npm run prod:setup
+npm run dev
+```
+- **Host (TV/PC):** Open `http://localhost:5173/host`
+- **Players (Phones on Wi-Fi):** Scan the QR code or visit `http://<YOUR_PC_IP>:5173/join`
+
+## Docs
+- [Commands.md](./Commands.md) — Dev, build, and database commands.
+- [LinuxInstall.md](./LinuxInstall.md) — Production self-hosting and update guide for Linux.
+- [FileInfo.md](./FileInfo.md) — Overview of core source files.
+- [NextSteps.md](./NextSteps.md) — Planned games and features.
