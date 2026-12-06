@@ -1,6 +1,7 @@
 import { CLOSEST_WINS_QUESTIONS } from '../games/closestWins/questions.js';
 import { FIBBAGE_QUESTIONS } from '../games/fibbage/questions.js';
 import { MOST_LIKELY_PROMPTS } from '../games/mostLikely/prompts.js';
+import { ADULT_QUIPLASH_PROMPTS } from '../games/quiplash/adultPrompts.js';
 import { QUIPLASH_PROMPTS } from '../games/quiplash/prompts.js';
 import { SKETCH_PROMPTS } from '../games/sketch/prompts.js';
 import { SPEED_TRIVIA_QUESTIONS } from '../games/speedTrivia/questions.js';
@@ -37,7 +38,10 @@ export interface ClosestWinsQuestionItem {
   unit: string;
 }
 
-let cachedQuiplashPrompts: string[] = [...QUIPLASH_PROMPTS];
+let cachedQuiplashPromptsByPack: Record<string, string[]> = {
+  base: [...QUIPLASH_PROMPTS],
+  adults: [...ADULT_QUIPLASH_PROMPTS],
+};
 let cachedFibbageQuestions: FibbageQuestionItem[] = FIBBAGE_QUESTIONS.map((q, idx) => ({
   id: idx + 1,
   ...q,
@@ -81,11 +85,21 @@ function parseStringArray(jsonText: string): string[] {
 export async function loadContentFromDb(): Promise<void> {
   const prompts = await prisma.quiplashPrompt.findMany({
     where: { active: true },
-    select: { text: true },
+    select: { text: true, pack: true },
   });
 
   if (prompts.length > 0) {
-    cachedQuiplashPrompts = prompts.map((p) => p.text);
+    const grouped: Record<string, string[]> = {};
+    for (const p of prompts) {
+      if (!grouped[p.pack]) grouped[p.pack] = [];
+      grouped[p.pack].push(p.text);
+    }
+    if (grouped.base?.length) {
+      cachedQuiplashPromptsByPack.base = grouped.base;
+    }
+    if (grouped.adults?.length) {
+      cachedQuiplashPromptsByPack.adults = grouped.adults;
+    }
   }
 
   const questions = await prisma.fibbageQuestion.findMany({
@@ -161,12 +175,12 @@ export async function loadContentFromDb(): Promise<void> {
   }
 
   console.log(
-    `[db] loaded ${cachedQuiplashPrompts.length} Quiplash prompts, ${cachedFibbageQuestions.length} Fibbage questions, ${cachedSpeedTriviaQuestions.length} Speed Trivia questions, ${cachedSketchPrompts.length} Sketch prompts, ${cachedMostLikelyPrompts.length} Most Likely prompts, ${cachedWhoSaidThatPrompts.length} Who Said That prompts, and ${cachedClosestWinsQuestions.length} Closest Wins questions`
+    `[db] loaded ${cachedQuiplashPromptsByPack.base.length} Standard & ${cachedQuiplashPromptsByPack.adults.length} Adults Quiplash prompts, ${cachedFibbageQuestions.length} Fibbage questions, ${cachedSpeedTriviaQuestions.length} Speed Trivia questions, ${cachedSketchPrompts.length} Sketch prompts, ${cachedMostLikelyPrompts.length} Most Likely prompts, ${cachedWhoSaidThatPrompts.length} Who Said That prompts, and ${cachedClosestWinsQuestions.length} Closest Wins questions`
   );
 }
 
-export function getQuiplashPrompts(): string[] {
-  return cachedQuiplashPrompts;
+export function getQuiplashPrompts(pack = 'base'): string[] {
+  return cachedQuiplashPromptsByPack[pack] ?? cachedQuiplashPromptsByPack.base;
 }
 
 export function getFibbageQuestions(): FibbageQuestionItem[] {

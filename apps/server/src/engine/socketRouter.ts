@@ -72,12 +72,12 @@ export function registerSocketRoutes(io: GameServer, roomManager: RoomManager): 
 
     socket.on(
       'host:startGame',
-      ({ code, hostToken, gameId, totalRounds, categoryMode, category }, callback) => {
+      ({ code, hostToken, gameId, totalRounds, categoryMode, category, pack }, callback) => {
         const result = roomManager.startGame(
           code,
           hostToken,
           gameId,
-          { totalRounds, categoryMode, category },
+          { totalRounds, categoryMode, category, pack },
           onPhaseTimeout
         );
       if (!result.ok) {
@@ -108,8 +108,8 @@ export function registerSocketRoutes(io: GameServer, roomManager: RoomManager): 
       callback?.({ ok: true });
     });
 
-    socket.on('player:joinRoom', ({ code, nickname }, callback) => {
-      const result = roomManager.joinRoom(code, nickname, socket.id);
+    socket.on('player:joinRoom', ({ code, nickname, avatar, color }, callback) => {
+      const result = roomManager.joinRoom(code, nickname, socket.id, { avatar, color });
       if (!result.ok) {
         callback({ ok: false, error: result.error });
         return;

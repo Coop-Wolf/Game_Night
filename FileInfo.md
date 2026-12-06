@@ -3,6 +3,7 @@
 Brief overview of the core source files in **Game Night**.
 
 ## Shared (`packages/shared/src`)
+- `avatars.ts` — Shared `PLAYER_AVATARS` and `PLAYER_COLORS` constants and types.
 - `room.ts` — Core room, player, and game metadata types shared between client and server.
 - `events.ts` — Typed Socket.IO event contracts for host and player communication.
 - `games/quiplash.ts` — State and action types for the Quiplash-style game (`Quip Clash`).
@@ -27,7 +28,8 @@ Brief overview of the core source files in **Game Night**.
 - `games/types.ts` — Common `GameModule` interface that every game implements.
 - `games/registry.ts` — Central registry of available server games.
 - `games/quiplash/index.ts` — Server state machine, pairings, voting, and scoring for `Quip Clash`.
-- `games/quiplash/prompts.ts` — 300 `Quip Clash` prompts used for seeding and fallback.
+- `games/quiplash/prompts.ts` — 300 Standard `Quip Clash` prompts used for seeding and fallback.
+- `games/quiplash/adultPrompts.ts` — 200 Adults `Quip Clash` prompts used for seeding and fallback.
 - `games/fibbage/index.ts` — Server state machine, truth-matching, lie collection, and scoring for `Fib & Seek`.
 - `games/fibbage/questions.ts` — 300 `Fib & Seek` trivia questions used for seeding and fallback.
 - `games/speedTrivia/index.ts` — Server state machine, speed-bonus scoring, and category modes for `Speed Trivia`.
@@ -52,6 +54,7 @@ Brief overview of the core source files in **Game Night**.
 - `hooks/useCountdown.ts` — Local countdown timer synced to the server's `phaseEndsAt` timestamp.
 - `hooks/useHostAudio.ts` — Watches host room/game state to trigger TV sound effects, countdown ticks, and music moods.
 - `audio/soundEngine.ts` — Web Audio API synthesizer for game SFX and background music loops.
+- `components/PlayerBadge.tsx` — Reusable avatar + color badge and `PlayersProvider` context for lobbies and scoreboards.
 - `pages/Home.tsx` — Landing page to host a game or join with a room code.
 - `pages/HostView.tsx` — TV/PC lobby (QR code, player list, game selector) and active game host shell.
 - `pages/PlayerView.tsx` — Phone join form, waiting lobby, and active game controller shell.

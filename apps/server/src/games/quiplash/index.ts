@@ -35,6 +35,7 @@ interface QuiplashState {
   phase: QuiplashPhase;
   round: number;
   totalRounds: number;
+  pack: string;
   players: GamePlayer[];
   scores: Record<string, number>;
   usedPrompts: string[];
@@ -51,8 +52,8 @@ function shuffle<T>(items: T[]): T[] {
   return copy;
 }
 
-function pickPrompts(count: number, used: string[]): string[] {
-  const pool = getQuiplashPrompts();
+function pickPrompts(count: number, used: string[], pack: string): string[] {
+  const pool = getQuiplashPrompts(pack);
   const available = shuffle(pool.filter((p) => !used.includes(p)));
   if (available.length >= count) {
     return available.slice(0, count);
@@ -61,10 +62,14 @@ function pickPrompts(count: number, used: string[]): string[] {
   return [...available, ...fallback].slice(0, count);
 }
 
-function buildRoundMatchups(players: GamePlayer[], usedPrompts: string[]): Matchup[] {
+function buildRoundMatchups(
+  players: GamePlayer[],
+  usedPrompts: string[],
+  pack: string
+): Matchup[] {
   const shuffledPlayers = shuffle(players);
   const count = shuffledPlayers.length;
-  const prompts = pickPrompts(count, usedPrompts);
+  const prompts = pickPrompts(count, usedPrompts, pack);
 
   return prompts.map((prompt, idx) => {
     const p1 = shuffledPlayers[idx];
@@ -138,22 +143,28 @@ export const quiplashGame: GameModule<
     description: 'Write funny answers to prompts and vote for your favorites.',
     minPlayers: 2,
     maxPlayers: 12,
+    packs: [
+      { id: 'base', label: 'Standard' },
+      { id: 'adults', label: 'Adults' },
+    ],
   },
 
   init(players, options) {
     const requested = options?.totalRounds;
     const totalRounds =
       requested && ALLOWED_ROUNDS.has(requested) ? requested : DEFAULT_ROUNDS;
+    const pack = options?.pack === 'adults' ? 'adults' : 'base';
 
     const scores: Record<string, number> = {};
     for (const p of players) {
       scores[p.id] = 0;
     }
-    const matchups = buildRoundMatchups(players, []);
+    const matchups = buildRoundMatchups(players, [], pack);
     const state: QuiplashState = {
       phase: 'PROMPT_WRITING',
       round: 1,
       totalRounds,
+      pack,
       players,
       scores,
       usedPrompts: matchups.map((m) => m.prompt),
@@ -265,7 +276,7 @@ export const quiplashGame: GameModule<
 
     if (state.phase === 'ROUND_SCOREBOARD') {
       state.round += 1;
-      const nextMatchups = buildRoundMatchups(state.players, state.usedPrompts);
+      const nextMatchups = buildRoundMatchups(state.players, state.usedPrompts, state.pack);
       state.usedPrompts.push(...nextMatchups.map((m) => m.prompt));
       state.matchups = nextMatchups;
       state.matchupIndex = 0;

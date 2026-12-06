@@ -1,4 +1,5 @@
 import type { MostLikelyHostState } from '@game-night/shared';
+import { PlayerBadge } from '../../components/PlayerBadge';
 import { useCountdown } from '../../hooks/useCountdown';
 
 interface HostScreenProps {
@@ -86,7 +87,7 @@ export function MostLikelyHostScreen({
                 }`}
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-xl font-extrabold text-white">{entry.nickname}</span>
+                  <PlayerBadge playerId={entry.playerId} name={entry.nickname} size="md" />
                   <div className="flex items-center gap-2">
                     {entry.isWinner && (
                       <span className="rounded-full bg-cyan-500/20 px-2.5 py-0.5 text-xs font-bold text-cyan-300">
@@ -125,7 +126,7 @@ export function MostLikelyHostScreen({
                     <span className="font-mono text-lg font-bold text-slate-500">
                       #{idx + 1}
                     </span>
-                    <span className="text-lg font-bold text-white">{entry.nickname}</span>
+                    <PlayerBadge playerId={entry.playerId} name={entry.nickname} size="md" />
                   </div>
                   <span className="font-mono text-xl font-black text-cyan-400">
                     {entry.score}

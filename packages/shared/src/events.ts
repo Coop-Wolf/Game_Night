@@ -1,3 +1,4 @@
+import type { PlayerColor } from './avatars.js';
 import type { AckResult, HostRoomState, PlayerRoomState } from './room.js';
 
 export interface ServerToClientEvents {
@@ -29,6 +30,7 @@ export interface ClientToServerEvents {
       totalRounds?: number;
       categoryMode?: 'fixed' | 'leader';
       category?: string;
+      pack?: string;
     },
     callback?: (ack: AckResult) => void
   ) => void;
@@ -42,7 +44,7 @@ export interface ClientToServerEvents {
   ) => void;
 
   'player:joinRoom': (
-    payload: { code: string; nickname: string },
+    payload: { code: string; nickname: string; avatar?: string; color?: PlayerColor },
     callback: (ack: AckResult<{ playerId: string; playerToken: string; state: PlayerRoomState }>) => void
   ) => void;
   'player:reconnect': (

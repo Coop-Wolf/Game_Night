@@ -13,7 +13,7 @@ A self-hosted, real-time multiplayer party game platform inspired by Jackbox. On
 - **Draw & Pass** *(3–12 players)* — Telestrations-style telephone: draw, pass, guess, and watch how wildly each sketchbook mutates (no points).
 - **Closest Wins** *(2–12 players)* — Estimate the exact number for trivia questions; absolute closest guess wins (+500 bonus for an exact bullseye).
 
-Includes **300 Quip Clash prompts**, **300 Fib & Seek trivia questions**, **380 Speed Trivia questions**, **200 drawable prompts**, **200 Most Likely prompts**, **200 Who Said That? prompts**, and **201 Closest Wins questions** stored in SQLite.
+Includes **500 Quip Clash prompts** (300 Standard + 200 Adults), **300 Fib & Seek trivia questions**, **380 Speed Trivia questions**, **200 drawable prompts**, **200 Most Likely prompts**, **200 Who Said That? prompts**, and **201 Closest Wins questions** stored in SQLite.
 
 ## Tech Stack
 - **Frontend:** React, TypeScript, Vite, Tailwind CSS, `qrcode.react`

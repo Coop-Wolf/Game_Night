@@ -1,6 +1,12 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import type { PlayerRoomState } from '@game-night/shared';
+import {
+  PLAYER_AVATARS,
+  PLAYER_COLORS,
+  type PlayerColor,
+  type PlayerRoomState,
+} from '@game-night/shared';
+import { PLAYER_COLOR_STYLES, PlayerBadge } from '../components/PlayerBadge';
 import { getGameUI } from '../games/registry';
 import {
   clearPlayerSession,
@@ -9,12 +15,38 @@ import {
 } from '../hooks/usePlayerSession';
 import { useSocket } from '../hooks/useSocket';
 
+const STYLE_STORAGE_KEY = 'game_night_player_style';
+
+function loadSavedStyle(): { avatar: string; color: PlayerColor } {
+  try {
+    const raw = localStorage.getItem(STYLE_STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw) as { avatar?: string; color?: PlayerColor };
+      if (
+        parsed.avatar &&
+        (PLAYER_AVATARS as readonly string[]).includes(parsed.avatar) &&
+        parsed.color &&
+        (PLAYER_COLORS as readonly string[]).includes(parsed.color)
+      ) {
+        return { avatar: parsed.avatar, color: parsed.color };
+      }
+    }
+  } catch {
+    // ignore
+  }
+  return {
+    avatar: PLAYER_AVATARS[Math.floor(Math.random() * PLAYER_AVATARS.length)],
+    color: PLAYER_COLORS[Math.floor(Math.random() * PLAYER_COLORS.length)],
+  };
+}
+
 export function PlayerView() {
   const { code: routeCode } = useParams<{ code?: string }>();
   const { socket, connected } = useSocket();
 
   const [code, setCode] = useState((routeCode ?? '').toUpperCase());
   const [nickname, setNickname] = useState('');
+  const [style, setStyle] = useState(() => loadSavedStyle());
   const [playerState, setPlayerState] = useState<PlayerRoomState | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [actionError, setActionError] = useState<string | null>(null);
@@ -69,7 +101,12 @@ export function PlayerView() {
     setError(null);
     setJoining(true);
 
-    socket.emit('player:joinRoom', { code, nickname }, (ack) => {
+    localStorage.setItem(STYLE_STORAGE_KEY, JSON.stringify(style));
+
+    socket.emit(
+      'player:joinRoom',
+      { code, nickname, avatar: style.avatar, color: style.color },
+      (ack) => {
       setJoining(false);
       if (!ack.ok) {
         setError(ack.error);
@@ -102,14 +139,22 @@ export function PlayerView() {
 
   if (playerState) {
     const activeGameUI = getGameUI(playerState.selectedGameId);
+    const me = playerState.players.find((p) => p.id === playerState.playerId);
 
     return (
       <main className="min-h-screen flex items-center justify-center p-5">
         <div className="w-full max-w-md rounded-2xl border border-slate-800 bg-slate-900/80 p-6 space-y-6 shadow-xl">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-xs uppercase tracking-wider text-slate-400">Room {playerState.code}</p>
-              <h1 className="text-2xl font-bold text-white">{playerState.nickname}</h1>
+              <p className="text-xs uppercase tracking-wider text-slate-400 mb-1">
+                Room {playerState.code}
+              </p>
+              <PlayerBadge
+                name={playerState.nickname}
+                avatar={me?.avatar}
+                color={me?.color}
+                size="lg"
+              />
             </div>
             <span
               className={`rounded-full px-3 py-1 text-xs font-medium ${
@@ -137,18 +182,18 @@ export function PlayerView() {
                     In Lobby ({playerState.players.length})
                   </p>
                   <div className="flex flex-wrap gap-2">
-                    {playerState.players.map((p) => (
-                      <span
-                        key={p.id}
-                        className={`rounded-lg px-2.5 py-1 text-xs font-medium ${
-                          p.id === playerState.playerId
-                            ? 'bg-indigo-600 text-white'
-                            : 'bg-slate-800 text-slate-300'
-                        }`}
-                      >
-                        {p.nickname}
-                      </span>
-                    ))}
+                    {playerState.players.map((p) => {
+                      const c = PLAYER_COLOR_STYLES[p.color] ?? PLAYER_COLOR_STYLES.indigo;
+                      return (
+                        <span
+                          key={p.id}
+                          className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-medium ${c.ring} ${c.bg} text-white`}
+                        >
+                          <span>{p.avatar}</span>
+                          <span>{p.nickname}</span>
+                        </span>
+                      );
+                    })}
                   </div>
                 </div>
               </div>
@@ -208,6 +253,46 @@ export function PlayerView() {
               required
               className="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-base text-white placeholder:text-slate-600 focus:border-indigo-500 focus:outline-none"
             />
+          </div>
+
+          <div className="space-y-2">
+            <span className="block text-sm font-medium text-slate-300">Avatar</span>
+            <div className="grid grid-cols-6 gap-2">
+              {PLAYER_AVATARS.map((emoji) => (
+                <button
+                  key={emoji}
+                  type="button"
+                  onClick={() => setStyle((s) => ({ ...s, avatar: emoji }))}
+                  className={`rounded-xl border py-2 text-xl transition ${
+                    style.avatar === emoji
+                      ? 'border-white bg-slate-800 scale-105'
+                      : 'border-slate-800 bg-slate-950/70 opacity-75 hover:opacity-100'
+                  }`}
+                >
+                  {emoji}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="space-y-2">
+            <span className="block text-sm font-medium text-slate-300">Color</span>
+            <div className="flex flex-wrap gap-2.5">
+              {PLAYER_COLORS.map((c) => {
+                const swatch = PLAYER_COLOR_STYLES[c].swatch;
+                return (
+                  <button
+                    key={c}
+                    type="button"
+                    aria-label={`Color ${c}`}
+                    onClick={() => setStyle((s) => ({ ...s, color: c }))}
+                    className={`h-8 w-8 rounded-full border-2 transition ${swatch} ${
+                      style.color === c ? 'border-white scale-110' : 'border-slate-700 opacity-80'
+                    }`}
+                  />
+                );
+              })}
+            </div>
           </div>
 
           {error && (

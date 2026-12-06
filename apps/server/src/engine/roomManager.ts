@@ -1,9 +1,12 @@
 import crypto from 'node:crypto';
-import type {
-  HostRoomState,
-  PlayerPublic,
-  PlayerRoomState,
-  RoomStatus,
+import {
+  PLAYER_AVATARS,
+  PLAYER_COLORS,
+  type HostRoomState,
+  type PlayerColor,
+  type PlayerPublic,
+  type PlayerRoomState,
+  type RoomStatus,
 } from '@game-night/shared';
 import { getGameModule, listGameMetadata } from '../games/registry.js';
 import type { GameStartOptions } from '../games/types.js';
@@ -20,6 +23,8 @@ export interface InternalPlayer {
   id: string;
   token: string;
   nickname: string;
+  avatar: string;
+  color: PlayerColor;
   socketId: string | null;
   connected: boolean;
   score: number;
@@ -70,6 +75,8 @@ export class RoomManager {
     return Array.from(room.players.values()).map((p) => ({
       id: p.id,
       nickname: p.nickname,
+      avatar: p.avatar,
+      color: p.color,
       connected: p.connected,
       score: p.score,
     }));
@@ -186,7 +193,8 @@ export class RoomManager {
   joinRoom(
     codeInput: string,
     nicknameInput: string,
-    socketId: string
+    socketId: string,
+    style?: { avatar?: string; color?: PlayerColor }
   ): { ok: true; room: InternalRoom; player: InternalPlayer } | { ok: false; error: string } {
     const room = this.getRoom(codeInput);
     if (!room) {
@@ -214,10 +222,22 @@ export class RoomManager {
       return { ok: false, error: 'That nickname is already taken in this room.' };
     }
 
+    const validAvatar =
+      style?.avatar && (PLAYER_AVATARS as readonly string[]).includes(style.avatar)
+        ? style.avatar
+        : PLAYER_AVATARS[Math.floor(Math.random() * PLAYER_AVATARS.length)];
+
+    const validColor: PlayerColor =
+      style?.color && (PLAYER_COLORS as readonly string[]).includes(style.color)
+        ? style.color
+        : PLAYER_COLORS[Math.floor(Math.random() * PLAYER_COLORS.length)];
+
     const player: InternalPlayer = {
       id: crypto.randomUUID(),
       token: crypto.randomUUID(),
       nickname,
+      avatar: validAvatar,
+      color: validColor,
       socketId,
       connected: true,
       score: 0,

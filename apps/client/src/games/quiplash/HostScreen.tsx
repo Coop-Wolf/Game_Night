@@ -1,4 +1,5 @@
 import type { QuiplashHostState } from '@game-night/shared';
+import { PlayerBadge } from '../../components/PlayerBadge';
 import { useCountdown } from '../../hooks/useCountdown';
 
 interface HostScreenProps {
@@ -149,7 +150,7 @@ export function QuiplashHostScreen({
                     <span className="font-mono text-lg font-bold text-slate-500">
                       #{idx + 1}
                     </span>
-                    <span className="text-lg font-bold text-white">{entry.nickname}</span>
+                    <PlayerBadge playerId={entry.playerId} name={entry.nickname} size="md" />
                   </div>
                   <span className="font-mono text-xl font-black text-indigo-400">
                     {entry.score}

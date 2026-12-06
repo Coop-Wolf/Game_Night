@@ -9,6 +9,7 @@ export interface GameStartOptions {
   totalRounds?: number;
   categoryMode?: 'fixed' | 'leader';
   category?: string;
+  pack?: string;
 }
 
 export interface GameModule<

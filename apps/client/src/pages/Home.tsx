@@ -19,8 +19,8 @@ export function Home() {
     <main className="min-h-screen flex items-center justify-center p-6">
       <div className="w-full max-w-md space-y-6 rounded-2xl border border-slate-800 bg-slate-900/80 p-7 shadow-2xl">
         <div className="text-center space-y-1">
-          <h1 className="text-3xl font-extrabold tracking-tight text-white">Game Night</h1>
-          <p className="text-sm text-slate-400">Self-hosted party games on your local network</p>
+          <h1 className="text-3xl font-extrabold tracking-tight text-white">Coop &amp; Kenz Games</h1>
+          <p className="text-sm text-slate-400">Welcome to Game Night.</p>
         </div>
 
         <button
@@ -28,7 +28,7 @@ export function Home() {
           onClick={() => navigate('/host')}
           className="w-full rounded-xl bg-indigo-600 px-5 py-3.5 text-base font-semibold text-white transition hover:bg-indigo-500"
         >
-          Host a Game (TV / PC)
+          Host a Game
         </button>
 
         <div className="relative flex items-center py-1">

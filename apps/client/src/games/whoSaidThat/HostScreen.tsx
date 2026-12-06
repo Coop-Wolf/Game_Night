@@ -1,4 +1,5 @@
 import type { WhoSaidThatHostState } from '@game-night/shared';
+import { PlayerBadge } from '../../components/PlayerBadge';
 import { useCountdown } from '../../hooks/useCountdown';
 
 interface HostScreenProps {
@@ -109,7 +110,7 @@ export function WhoSaidThatHostScreen({
                 }`}
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-lg font-bold text-white">{entry.nickname}</span>
+                  <PlayerBadge playerId={entry.playerId} name={entry.nickname} size="md" />
                   {entry.isAuthor && (
                     <span className="rounded-full bg-violet-500/20 px-2.5 py-0.5 text-xs font-bold text-violet-300">
                       AUTHOR
@@ -143,7 +144,7 @@ export function WhoSaidThatHostScreen({
                     <span className="font-mono text-lg font-bold text-slate-500">
                       #{idx + 1}
                     </span>
-                    <span className="text-lg font-bold text-white">{entry.nickname}</span>
+                    <PlayerBadge playerId={entry.playerId} name={entry.nickname} size="md" />
                   </div>
                   <span className="font-mono text-xl font-black text-violet-400">
                     {entry.score}

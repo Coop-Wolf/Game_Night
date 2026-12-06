@@ -1,4 +1,11 @@
+import type { PlayerColor } from './avatars.js';
+
 export type RoomStatus = 'LOBBY' | 'IN_GAME' | 'POST_GAME';
+
+export interface GamePackOption {
+  id: string;
+  label: string;
+}
 
 export interface GameMetadata {
   id: string;
@@ -8,11 +15,14 @@ export interface GameMetadata {
   maxPlayers: number;
   roundOptions?: number[];
   categories?: string[];
+  packs?: GamePackOption[];
 }
 
 export interface PlayerPublic {
   id: string;
   nickname: string;
+  avatar: string;
+  color: PlayerColor;
   connected: boolean;
   score: number;
 }

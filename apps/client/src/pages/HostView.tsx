@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { QRCodeSVG } from 'qrcode.react';
 import type { HostRoomState } from '@game-night/shared';
+import { PlayerBadge, PlayersProvider } from '../components/PlayerBadge';
 import { getGameUI } from '../games/registry';
 import { useHostAudio } from '../hooks/useHostAudio';
 import { useSocket } from '../hooks/useSocket';
@@ -35,8 +36,32 @@ export function HostView() {
   const [totalRounds, setTotalRounds] = useState<number>(3);
   const [categoryMode, setCategoryMode] = useState<'fixed' | 'leader'>('fixed');
   const [selectedCategory, setSelectedCategory] = useState<string>('ALL');
+  const [selectedPack, setSelectedPack] = useState<string>('base');
   const [error, setError] = useState<string | null>(null);
+  const [isFullscreen, setIsFullscreen] = useState<boolean>(() =>
+    typeof document !== 'undefined' ? Boolean(document.fullscreenElement) : false
+  );
   const audio = useHostAudio(roomState);
+
+  useEffect(() => {
+    const onFsChange = () => {
+      setIsFullscreen(Boolean(document.fullscreenElement));
+    };
+    document.addEventListener('fullscreenchange', onFsChange);
+    return () => document.removeEventListener('fullscreenchange', onFsChange);
+  }, []);
+
+  const toggleFullscreen = async () => {
+    try {
+      if (!document.fullscreenElement) {
+        await document.documentElement.requestFullscreen();
+      } else {
+        await document.exitFullscreen();
+      }
+    } catch {
+      // Ignore if browser blocks fullscreen
+    }
+  };
 
   const createNewRoom = () => {
     setError(null);
@@ -108,6 +133,7 @@ export function HostView() {
           selectedGame === 'speed-trivia' && categoryMode === 'fixed'
             ? selectedCategory
             : undefined,
+        pack: chosenMeta?.packs ? selectedPack : undefined,
       },
       (ack) => {
         if (!ack.ok) {
@@ -148,7 +174,7 @@ export function HostView() {
             &larr; Home
           </Link>
           <h1 className="text-3xl font-extrabold text-white">
-            Game Night <span className="font-mono text-indigo-400">#{roomState.code}</span>
+            Coop &amp; Kenz Games
           </h1>
         </div>
         <div className="flex flex-wrap items-center gap-2.5">
@@ -187,6 +213,14 @@ export function HostView() {
             />
           </div>
 
+          <button
+            type="button"
+            onClick={toggleFullscreen}
+            className="rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2 text-xs font-semibold text-slate-200 hover:bg-slate-800"
+          >
+            {isFullscreen ? 'Exit Fullscreen' : 'Fullscreen'}
+          </button>
+
           {roomState.status !== 'LOBBY' && (
             <button
               type="button"
@@ -213,11 +247,13 @@ export function HostView() {
       )}
 
       {roomState.status !== 'LOBBY' && activeGameUI && roomState.gameState ? (
-        <activeGameUI.HostScreen
-          gameState={roomState.gameState}
-          onNextPhase={handleNextPhase}
-          onReturnToLobby={handleReturnToLobby}
-        />
+        <PlayersProvider players={roomState.players}>
+          <activeGameUI.HostScreen
+            gameState={roomState.gameState}
+            onNextPhase={handleNextPhase}
+            onReturnToLobby={handleReturnToLobby}
+          />
+        </PlayersProvider>
       ) : (
         <div className="grid gap-8 md:grid-cols-2">
           <section className="rounded-2xl border border-slate-800 bg-slate-900/80 p-8 flex flex-col items-center text-center gap-5">
@@ -267,7 +303,12 @@ export function HostView() {
                           }`}
                           title={player.connected ? 'Connected' : 'Disconnected'}
                         />
-                        <span className="font-semibold text-white">{player.nickname}</span>
+                        <PlayerBadge
+                          name={player.nickname}
+                          avatar={player.avatar}
+                          color={player.color}
+                          size="sm"
+                        />
                         {!player.connected && (
                           <span className="text-xs text-amber-400">(reconnecting)</span>
                         )}
@@ -339,6 +380,30 @@ export function HostView() {
                   ))}
                 </div>
               </div>
+
+              {chosenMeta?.packs && (
+                <div className="space-y-2">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                    Prompt Pack
+                  </p>
+                  <div className="grid grid-cols-2 gap-2">
+                    {chosenMeta.packs.map((pack) => (
+                      <button
+                        key={pack.id}
+                        type="button"
+                        onClick={() => setSelectedPack(pack.id)}
+                        className={`rounded-xl border py-2.5 text-sm font-bold transition ${
+                          selectedPack === pack.id
+                            ? 'border-rose-500 bg-rose-950/40 text-white'
+                            : 'border-slate-800 bg-slate-950/60 text-slate-400 hover:border-slate-700 hover:text-slate-200'
+                        }`}
+                      >
+                        {pack.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
 
               {chosenMeta?.categories && (
                 <div className="space-y-2.5">

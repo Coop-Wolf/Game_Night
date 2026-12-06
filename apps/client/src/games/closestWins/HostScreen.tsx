@@ -1,4 +1,5 @@
 import type { ClosestWinsHostState } from '@game-night/shared';
+import { PlayerBadge } from '../../components/PlayerBadge';
 import { useCountdown } from '../../hooks/useCountdown';
 
 interface HostScreenProps {
@@ -93,7 +94,7 @@ export function ClosestWinsHostScreen({
                   <span className="font-mono text-base font-bold text-slate-400">
                     #{entry.rank}
                   </span>
-                  <span className="text-lg font-bold text-white">{entry.nickname}</span>
+                  <PlayerBadge playerId={entry.playerId} name={entry.nickname} size="md" />
                   {entry.isExact && (
                     <span className="rounded-full bg-amber-500 px-2.5 py-0.5 text-xs font-black uppercase text-slate-950">
                       EXACT!
@@ -141,7 +142,7 @@ export function ClosestWinsHostScreen({
                     <span className="font-mono text-lg font-bold text-slate-500">
                       #{idx + 1}
                     </span>
-                    <span className="text-lg font-bold text-white">{entry.nickname}</span>
+                    <PlayerBadge playerId={entry.playerId} name={entry.nickname} size="md" />
                   </div>
                   <span className="font-mono text-xl font-black text-lime-400">
                     {entry.score}
