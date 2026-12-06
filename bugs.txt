@@ -1,0 +1,2 @@
+sketch and bluff game. 
+    when timer is out, drawings shoulld be autosubmited.
