@@ -9,6 +9,8 @@ import { MostLikelyHostScreen } from './mostLikely/HostScreen';
 import { MostLikelyPlayerScreen } from './mostLikely/PlayerScreen';
 import { QuiplashHostScreen } from './quiplash/HostScreen';
 import { QuiplashPlayerScreen } from './quiplash/PlayerScreen';
+import { RankingGameHostScreen } from './rankingGame/HostScreen';
+import { RankingGamePlayerScreen } from './rankingGame/PlayerScreen';
 import { ShirtShowdownHostScreen } from './shirtShowdown/HostScreen';
 import { ShirtShowdownPlayerScreen } from './shirtShowdown/PlayerScreen';
 import { SketchHostScreen } from './sketch/HostScreen';
@@ -72,6 +74,18 @@ const gameUIRegistry: Record<string, RegisteredGameUI> = {
   'closest-wins': {
     HostScreen: ClosestWinsHostScreen,
     PlayerScreen: ClosestWinsPlayerScreen,
+  },
+  'worst-case': {
+    HostScreen: RankingGameHostScreen,
+    PlayerScreen: RankingGamePlayerScreen,
+  },
+  'best-case': {
+    HostScreen: RankingGameHostScreen,
+    PlayerScreen: RankingGamePlayerScreen,
+  },
+  'most-likely-happen': {
+    HostScreen: RankingGameHostScreen,
+    PlayerScreen: RankingGamePlayerScreen,
   },
 };
 

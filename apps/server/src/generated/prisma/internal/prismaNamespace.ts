@@ -403,7 +403,10 @@ export const ModelName = {
   SketchPrompt: 'SketchPrompt',
   MostLikelyPrompt: 'MostLikelyPrompt',
   WhoSaidThatPrompt: 'WhoSaidThatPrompt',
-  ClosestWinsQuestion: 'ClosestWinsQuestion'
+  ClosestWinsQuestion: 'ClosestWinsQuestion',
+  WorstCaseScenario: 'WorstCaseScenario',
+  BestCaseScenario: 'BestCaseScenario',
+  MostLikelyHappenScenario: 'MostLikelyHappenScenario'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -419,7 +422,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "quiplashPrompt" | "fibbageQuestion" | "speedTriviaQuestion" | "sketchPrompt" | "mostLikelyPrompt" | "whoSaidThatPrompt" | "closestWinsQuestion"
+    modelProps: "quiplashPrompt" | "fibbageQuestion" | "speedTriviaQuestion" | "sketchPrompt" | "mostLikelyPrompt" | "whoSaidThatPrompt" | "closestWinsQuestion" | "worstCaseScenario" | "bestCaseScenario" | "mostLikelyHappenScenario"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -941,6 +944,228 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    WorstCaseScenario: {
+      payload: Prisma.$WorstCaseScenarioPayload<ExtArgs>
+      fields: Prisma.WorstCaseScenarioFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.WorstCaseScenarioFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorstCaseScenarioPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.WorstCaseScenarioFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorstCaseScenarioPayload>
+        }
+        findFirst: {
+          args: Prisma.WorstCaseScenarioFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorstCaseScenarioPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.WorstCaseScenarioFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorstCaseScenarioPayload>
+        }
+        findMany: {
+          args: Prisma.WorstCaseScenarioFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorstCaseScenarioPayload>[]
+        }
+        create: {
+          args: Prisma.WorstCaseScenarioCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorstCaseScenarioPayload>
+        }
+        createMany: {
+          args: Prisma.WorstCaseScenarioCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.WorstCaseScenarioCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorstCaseScenarioPayload>[]
+        }
+        delete: {
+          args: Prisma.WorstCaseScenarioDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorstCaseScenarioPayload>
+        }
+        update: {
+          args: Prisma.WorstCaseScenarioUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorstCaseScenarioPayload>
+        }
+        deleteMany: {
+          args: Prisma.WorstCaseScenarioDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.WorstCaseScenarioUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.WorstCaseScenarioUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorstCaseScenarioPayload>[]
+        }
+        upsert: {
+          args: Prisma.WorstCaseScenarioUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WorstCaseScenarioPayload>
+        }
+        aggregate: {
+          args: Prisma.WorstCaseScenarioAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateWorstCaseScenario>
+        }
+        groupBy: {
+          args: Prisma.WorstCaseScenarioGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.WorstCaseScenarioGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.WorstCaseScenarioCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.WorstCaseScenarioCountAggregateOutputType> | number
+        }
+      }
+    }
+    BestCaseScenario: {
+      payload: Prisma.$BestCaseScenarioPayload<ExtArgs>
+      fields: Prisma.BestCaseScenarioFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.BestCaseScenarioFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BestCaseScenarioPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.BestCaseScenarioFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BestCaseScenarioPayload>
+        }
+        findFirst: {
+          args: Prisma.BestCaseScenarioFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BestCaseScenarioPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.BestCaseScenarioFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BestCaseScenarioPayload>
+        }
+        findMany: {
+          args: Prisma.BestCaseScenarioFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BestCaseScenarioPayload>[]
+        }
+        create: {
+          args: Prisma.BestCaseScenarioCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BestCaseScenarioPayload>
+        }
+        createMany: {
+          args: Prisma.BestCaseScenarioCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.BestCaseScenarioCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BestCaseScenarioPayload>[]
+        }
+        delete: {
+          args: Prisma.BestCaseScenarioDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BestCaseScenarioPayload>
+        }
+        update: {
+          args: Prisma.BestCaseScenarioUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BestCaseScenarioPayload>
+        }
+        deleteMany: {
+          args: Prisma.BestCaseScenarioDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.BestCaseScenarioUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.BestCaseScenarioUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BestCaseScenarioPayload>[]
+        }
+        upsert: {
+          args: Prisma.BestCaseScenarioUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BestCaseScenarioPayload>
+        }
+        aggregate: {
+          args: Prisma.BestCaseScenarioAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateBestCaseScenario>
+        }
+        groupBy: {
+          args: Prisma.BestCaseScenarioGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BestCaseScenarioGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.BestCaseScenarioCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BestCaseScenarioCountAggregateOutputType> | number
+        }
+      }
+    }
+    MostLikelyHappenScenario: {
+      payload: Prisma.$MostLikelyHappenScenarioPayload<ExtArgs>
+      fields: Prisma.MostLikelyHappenScenarioFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.MostLikelyHappenScenarioFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MostLikelyHappenScenarioPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.MostLikelyHappenScenarioFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MostLikelyHappenScenarioPayload>
+        }
+        findFirst: {
+          args: Prisma.MostLikelyHappenScenarioFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MostLikelyHappenScenarioPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.MostLikelyHappenScenarioFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MostLikelyHappenScenarioPayload>
+        }
+        findMany: {
+          args: Prisma.MostLikelyHappenScenarioFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MostLikelyHappenScenarioPayload>[]
+        }
+        create: {
+          args: Prisma.MostLikelyHappenScenarioCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MostLikelyHappenScenarioPayload>
+        }
+        createMany: {
+          args: Prisma.MostLikelyHappenScenarioCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.MostLikelyHappenScenarioCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MostLikelyHappenScenarioPayload>[]
+        }
+        delete: {
+          args: Prisma.MostLikelyHappenScenarioDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MostLikelyHappenScenarioPayload>
+        }
+        update: {
+          args: Prisma.MostLikelyHappenScenarioUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MostLikelyHappenScenarioPayload>
+        }
+        deleteMany: {
+          args: Prisma.MostLikelyHappenScenarioDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.MostLikelyHappenScenarioUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.MostLikelyHappenScenarioUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MostLikelyHappenScenarioPayload>[]
+        }
+        upsert: {
+          args: Prisma.MostLikelyHappenScenarioUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MostLikelyHappenScenarioPayload>
+        }
+        aggregate: {
+          args: Prisma.MostLikelyHappenScenarioAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMostLikelyHappenScenario>
+        }
+        groupBy: {
+          args: Prisma.MostLikelyHappenScenarioGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MostLikelyHappenScenarioGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.MostLikelyHappenScenarioCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MostLikelyHappenScenarioCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1062,6 +1287,39 @@ export const ClosestWinsQuestionScalarFieldEnum = {
 } as const
 
 export type ClosestWinsQuestionScalarFieldEnum = (typeof ClosestWinsQuestionScalarFieldEnum)[keyof typeof ClosestWinsQuestionScalarFieldEnum]
+
+
+export const WorstCaseScenarioScalarFieldEnum = {
+  id: 'id',
+  text: 'text',
+  pack: 'pack',
+  active: 'active',
+  createdAt: 'createdAt'
+} as const
+
+export type WorstCaseScenarioScalarFieldEnum = (typeof WorstCaseScenarioScalarFieldEnum)[keyof typeof WorstCaseScenarioScalarFieldEnum]
+
+
+export const BestCaseScenarioScalarFieldEnum = {
+  id: 'id',
+  text: 'text',
+  pack: 'pack',
+  active: 'active',
+  createdAt: 'createdAt'
+} as const
+
+export type BestCaseScenarioScalarFieldEnum = (typeof BestCaseScenarioScalarFieldEnum)[keyof typeof BestCaseScenarioScalarFieldEnum]
+
+
+export const MostLikelyHappenScenarioScalarFieldEnum = {
+  id: 'id',
+  text: 'text',
+  pack: 'pack',
+  active: 'active',
+  createdAt: 'createdAt'
+} as const
+
+export type MostLikelyHappenScenarioScalarFieldEnum = (typeof MostLikelyHappenScenarioScalarFieldEnum)[keyof typeof MostLikelyHappenScenarioScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -1270,6 +1528,9 @@ export type GlobalOmitConfig = {
   mostLikelyPrompt?: Prisma.MostLikelyPromptOmit
   whoSaidThatPrompt?: Prisma.WhoSaidThatPromptOmit
   closestWinsQuestion?: Prisma.ClosestWinsQuestionOmit
+  worstCaseScenario?: Prisma.WorstCaseScenarioOmit
+  bestCaseScenario?: Prisma.BestCaseScenarioOmit
+  mostLikelyHappenScenario?: Prisma.MostLikelyHappenScenarioOmit
 }
 
 /* Types for Logging */

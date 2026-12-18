@@ -35,6 +35,7 @@ export interface HostRoomState {
   availableGames: GameMetadata[];
   gameState: unknown | null;
   joinUrl: string;
+  paused?: boolean;
 }
 
 export interface PlayerRoomState {
@@ -45,6 +46,7 @@ export interface PlayerRoomState {
   players: PlayerPublic[];
   selectedGameId: string | null;
   gameState: unknown | null;
+  paused?: boolean;
 }
 
 export type AckResult<T = object> =

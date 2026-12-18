@@ -52,3 +52,18 @@ export type WhoSaidThatPrompt = Prisma.WhoSaidThatPromptModel
  * 
  */
 export type ClosestWinsQuestion = Prisma.ClosestWinsQuestionModel
+/**
+ * Model WorstCaseScenario
+ * 
+ */
+export type WorstCaseScenario = Prisma.WorstCaseScenarioModel
+/**
+ * Model BestCaseScenario
+ * 
+ */
+export type BestCaseScenario = Prisma.BestCaseScenarioModel
+/**
+ * Model MostLikelyHappenScenario
+ * 
+ */
+export type MostLikelyHappenScenario = Prisma.MostLikelyHappenScenarioModel

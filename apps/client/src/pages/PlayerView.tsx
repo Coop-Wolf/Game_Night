@@ -7,7 +7,9 @@ import {
   type PlayerRoomState,
 } from '@game-night/shared';
 import { PLAYER_COLOR_STYLES, PlayerBadge } from '../components/PlayerBadge';
+import { GamePauseProvider } from '../context/GamePauseContext';
 import { getGameUI } from '../games/registry';
+import { useSyncedTimers } from '../hooks/useSyncedTimers';
 import {
   clearPlayerSession,
   loadPlayerSession,
@@ -137,6 +139,26 @@ export function PlayerView() {
     });
   };
 
+  const activeRankingState =
+    playerState?.status !== 'LOBBY' &&
+    playerState?.gameState &&
+    typeof playerState.gameState === 'object' &&
+    'serverNow' in playerState.gameState
+      ? (playerState.gameState as {
+          phase?: string;
+          phaseEndsAt?: number | null;
+          phaseDurationMs?: number | null;
+          serverNow?: number;
+        })
+      : null;
+
+  const { secondsLeft: headerSecondsLeft } = useSyncedTimers(
+    activeRankingState?.phaseEndsAt ?? null,
+    activeRankingState?.phaseDurationMs ?? null,
+    activeRankingState?.serverNow ?? null,
+    Boolean(playerState?.paused)
+  );
+
   if (playerState) {
     const activeGameUI = getGameUI(playerState.selectedGameId);
     const me = playerState.players.find((p) => p.id === playerState.playerId);
@@ -146,9 +168,11 @@ export function PlayerView() {
         <div className="w-full max-w-md rounded-2xl border border-slate-800 bg-slate-900/80 p-6 space-y-6 shadow-xl">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-xs uppercase tracking-wider text-slate-400 mb-1">
-                Room {playerState.code}
-              </p>
+              {playerState.status === 'LOBBY' && (
+                <p className="text-xs uppercase tracking-wider text-slate-400 mb-1">
+                  Room {playerState.code}
+                </p>
+              )}
               <PlayerBadge
                 name={playerState.nickname}
                 avatar={me?.avatar}
@@ -156,21 +180,39 @@ export function PlayerView() {
                 size="lg"
               />
             </div>
-            <span
-              className={`rounded-full px-3 py-1 text-xs font-medium ${
-                connected ? 'bg-emerald-950 text-emerald-300' : 'bg-amber-950 text-amber-300'
-              }`}
-            >
-              {connected ? 'Connected' : 'Reconnecting...'}
-            </span>
+            {(playerState.status === 'LOBBY' || !connected) && (
+              <span
+                className={`rounded-full px-3 py-1 text-xs font-medium ${
+                  connected ? 'bg-emerald-950 text-emerald-300' : 'bg-amber-950 text-amber-300'
+                }`}
+              >
+                {connected ? 'Connected' : 'Reconnecting...'}
+              </span>
+            )}
+            {playerState.status !== 'LOBBY' &&
+              connected &&
+              headerSecondsLeft !== null &&
+              activeRankingState?.phase !== 'TRANSITION' && (
+                <span className="rounded-full border border-amber-500/30 bg-amber-500/10 px-3.5 py-1 font-mono text-sm font-bold text-amber-400">
+                  {headerSecondsLeft}s
+                </span>
+              )}
           </div>
 
+          {playerState.paused && playerState.status === 'IN_GAME' && (
+            <div className="rounded-xl border border-amber-500/40 bg-amber-950/40 px-3 py-2 text-center text-xs font-bold uppercase tracking-wider text-amber-300">
+              Game Paused by Host
+            </div>
+          )}
+
           {playerState.status !== 'LOBBY' && activeGameUI && playerState.gameState ? (
-            <activeGameUI.PlayerScreen
-              gameState={playerState.gameState}
-              onAction={handleGameAction}
-              actionError={actionError}
-            />
+            <GamePauseProvider value={Boolean(playerState.paused)}>
+              <activeGameUI.PlayerScreen
+                gameState={playerState.gameState}
+                onAction={handleGameAction}
+                actionError={actionError}
+              />
+            </GamePauseProvider>
           ) : (
             <>
               <div className="rounded-xl bg-slate-950/70 border border-slate-800 p-4 space-y-3">

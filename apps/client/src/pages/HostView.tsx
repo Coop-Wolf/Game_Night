@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { QRCodeSVG } from 'qrcode.react';
 import type { HostRoomState } from '@game-night/shared';
 import { PlayerBadge, PlayersProvider } from '../components/PlayerBadge';
+import { GamePauseProvider } from '../context/GamePauseContext';
 import { getGameUI } from '../games/registry';
 import { useHostAudio } from '../hooks/useHostAudio';
 import { useSocket } from '../hooks/useSocket';
@@ -153,6 +154,11 @@ export function HostView() {
     socket.emit('host:returnToLobby', { code: roomState.code, hostToken });
   };
 
+  const handleTogglePause = () => {
+    if (!roomState || !hostToken) return;
+    socket.emit('host:togglePause', { code: roomState.code, hostToken });
+  };
+
   if (!roomState) {
     return (
       <main className="min-h-screen flex items-center justify-center p-6">
@@ -213,6 +219,20 @@ export function HostView() {
             />
           </div>
 
+          {roomState.status === 'IN_GAME' && (
+            <button
+              type="button"
+              onClick={handleTogglePause}
+              className={`rounded-xl border px-3.5 py-2 text-xs font-bold transition ${
+                roomState.paused
+                  ? 'border-amber-400/60 bg-amber-500/20 text-amber-300 hover:bg-amber-500/30'
+                  : 'border-slate-700 bg-slate-900 text-slate-200 hover:bg-slate-800'
+              }`}
+            >
+              {roomState.paused ? 'Resume' : 'Pause'}
+            </button>
+          )}
+
           <button
             type="button"
             onClick={toggleFullscreen}
@@ -246,14 +266,22 @@ export function HostView() {
         </p>
       )}
 
+      {roomState.paused && roomState.status === 'IN_GAME' && (
+        <div className="rounded-xl border border-amber-500/40 bg-amber-950/40 px-4 py-2.5 text-center text-sm font-bold uppercase tracking-wider text-amber-300">
+          Game Paused — Click Resume to continue
+        </div>
+      )}
+
       {roomState.status !== 'LOBBY' && activeGameUI && roomState.gameState ? (
-        <PlayersProvider players={roomState.players}>
-          <activeGameUI.HostScreen
-            gameState={roomState.gameState}
-            onNextPhase={handleNextPhase}
-            onReturnToLobby={handleReturnToLobby}
-          />
-        </PlayersProvider>
+        <GamePauseProvider value={Boolean(roomState.paused)}>
+          <PlayersProvider players={roomState.players}>
+            <activeGameUI.HostScreen
+              gameState={roomState.gameState}
+              onNextPhase={handleNextPhase}
+              onReturnToLobby={handleReturnToLobby}
+            />
+          </PlayersProvider>
+        </GamePauseProvider>
       ) : (
         <div className="grid gap-8 md:grid-cols-2">
           <section className="rounded-2xl border border-slate-800 bg-slate-900/80 p-8 flex flex-col items-center text-center gap-5">

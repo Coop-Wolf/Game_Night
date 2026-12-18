@@ -37,6 +37,7 @@ export interface InternalRoom {
   status: RoomStatus;
   selectedGameId: string | null;
   gameState: unknown | null;
+  paused: boolean;
   players: Map<string, InternalPlayer>;
   createdAt: number;
   lastActivityAt: number;
@@ -111,6 +112,7 @@ export class RoomManager {
       availableGames: listGameMetadata(),
       gameState,
       joinUrl: `${this.getPublicBaseUrl()}/join/${room.code}`,
+      paused: room.paused,
     };
   }
 
@@ -135,6 +137,7 @@ export class RoomManager {
       players: this.getPublicPlayers(room),
       selectedGameId: room.selectedGameId,
       gameState,
+      paused: room.paused,
     };
   }
 
@@ -157,6 +160,7 @@ export class RoomManager {
       status: 'LOBBY',
       selectedGameId: null,
       gameState: null,
+      paused: false,
       players: new Map(),
       createdAt: Date.now(),
       lastActivityAt: Date.now(),
@@ -357,6 +361,7 @@ export class RoomManager {
     const { state, phaseDurationMs } = game.init(players, options);
     room.selectedGameId = gameId;
     room.gameState = state;
+    room.paused = false;
     room.status = 'IN_GAME';
     room.lastActivityAt = Date.now();
     for (const p of room.players.values()) {
@@ -404,6 +409,26 @@ export class RoomManager {
     return { ok: true, room };
   }
 
+  togglePause(
+    codeInput: string,
+    hostToken: string
+  ): { ok: true; room: InternalRoom } | { ok: false; error: string } {
+    const room = this.getRoom(codeInput);
+    if (!room) return { ok: false, error: 'Room not found.' };
+    if (room.hostToken !== hostToken) return { ok: false, error: 'Unauthorized.' };
+    if (room.status !== 'IN_GAME') return { ok: false, error: 'Game is not running.' };
+
+    room.paused = !room.paused;
+    room.lastActivityAt = Date.now();
+    if (room.paused) {
+      this.timerManager.pause(room.code);
+    } else {
+      this.timerManager.resume(room.code);
+    }
+
+    return { ok: true, room };
+  }
+
   advancePhaseByHost(
     codeInput: string,
     hostToken: string,
@@ -431,6 +456,7 @@ export class RoomManager {
 
     const { state, phaseDurationMs, gameOver } = game.advancePhase(room.gameState);
     room.gameState = state;
+    room.paused = false;
     room.status = gameOver ? 'POST_GAME' : 'IN_GAME';
     room.lastActivityAt = Date.now();
     this.syncScores(room);
@@ -457,6 +483,7 @@ export class RoomManager {
     room.status = 'LOBBY';
     room.selectedGameId = null;
     room.gameState = null;
+    room.paused = false;
     room.lastActivityAt = Date.now();
     for (const p of room.players.values()) {
       p.score = 0;

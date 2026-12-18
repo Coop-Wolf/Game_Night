@@ -1,13 +1,16 @@
 import { PrismaBetterSqlite3 } from '@prisma/adapter-better-sqlite3';
 import { PrismaClient } from '../src/generated/prisma/client.js';
+import { BEST_CASE_SCENARIOS } from '../src/games/bestCase/scenarios.js';
 import { CLOSEST_WINS_QUESTIONS } from '../src/games/closestWins/questions.js';
 import { FIBBAGE_QUESTIONS } from '../src/games/fibbage/questions.js';
 import { MOST_LIKELY_PROMPTS } from '../src/games/mostLikely/prompts.js';
+import { MOST_LIKELY_HAPPEN_SCENARIOS } from '../src/games/mostLikelyHappen/scenarios.js';
 import { ADULT_QUIPLASH_PROMPTS } from '../src/games/quiplash/adultPrompts.js';
 import { QUIPLASH_PROMPTS } from '../src/games/quiplash/prompts.js';
 import { SKETCH_PROMPTS } from '../src/games/sketch/prompts.js';
 import { SPEED_TRIVIA_QUESTIONS } from '../src/games/speedTrivia/questions.js';
 import { WHO_SAID_THAT_PROMPTS } from '../src/games/whoSaidThat/prompts.js';
+import { WORST_CASE_SCENARIOS } from '../src/games/worstCase/scenarios.js';
 
 const dbUrl = process.env.DATABASE_URL ?? 'file:./prisma/dev.db';
 const adapter = new PrismaBetterSqlite3({ url: dbUrl });
@@ -115,8 +118,37 @@ async function main() {
     });
   }
 
+  const uniqueWorstCaseScenarios = Array.from(new Set(WORST_CASE_SCENARIOS));
+  for (const text of uniqueWorstCaseScenarios) {
+    await prisma.worstCaseScenario.upsert({
+      where: { text },
+      update: {},
+      create: { text, pack: 'base', active: true },
+    });
+  }
+
+  const uniqueBestCaseScenarios = Array.from(new Set(BEST_CASE_SCENARIOS));
+  for (const text of uniqueBestCaseScenarios) {
+    await prisma.bestCaseScenario.upsert({
+      where: { text },
+      update: {},
+      create: { text, pack: 'base', active: true },
+    });
+  }
+
+  const uniqueMostLikelyHappenScenarios = Array.from(
+    new Set(MOST_LIKELY_HAPPEN_SCENARIOS)
+  );
+  for (const text of uniqueMostLikelyHappenScenarios) {
+    await prisma.mostLikelyHappenScenario.upsert({
+      where: { text },
+      update: {},
+      create: { text, pack: 'base', active: true },
+    });
+  }
+
   console.log(
-    `Seeded ${QUIPLASH_PROMPTS.length} Standard Quiplash prompts, ${ADULT_QUIPLASH_PROMPTS.length} Adults Quiplash prompts, ${FIBBAGE_QUESTIONS.length} Fibbage questions, ${SPEED_TRIVIA_QUESTIONS.length} Speed Trivia questions, ${SKETCH_PROMPTS.length} Sketch prompts, ${MOST_LIKELY_PROMPTS.length} Most Likely prompts, ${WHO_SAID_THAT_PROMPTS.length} Who Said That prompts, and ${CLOSEST_WINS_QUESTIONS.length} Closest Wins questions.`
+    `Seeded ${QUIPLASH_PROMPTS.length} Standard Quiplash prompts, ${ADULT_QUIPLASH_PROMPTS.length} Adults Quiplash prompts, ${FIBBAGE_QUESTIONS.length} Fibbage questions, ${SPEED_TRIVIA_QUESTIONS.length} Speed Trivia questions, ${SKETCH_PROMPTS.length} Sketch prompts, ${MOST_LIKELY_PROMPTS.length} Most Likely prompts, ${WHO_SAID_THAT_PROMPTS.length} Who Said That prompts, ${CLOSEST_WINS_QUESTIONS.length} Closest Wins questions, ${uniqueWorstCaseScenarios.length} Worst Case scenarios, ${uniqueBestCaseScenarios.length} Best Case scenarios, and ${uniqueMostLikelyHappenScenarios.length} Most Likely To Happen scenarios.`
   );
 }
 

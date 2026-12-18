@@ -38,6 +38,10 @@ export interface ClientToServerEvents {
     payload: { code: string; hostToken: string },
     callback?: (ack: AckResult) => void
   ) => void;
+  'host:togglePause': (
+    payload: { code: string; hostToken: string },
+    callback?: (ack: AckResult) => void
+  ) => void;
   'host:returnToLobby': (
     payload: { code: string; hostToken: string },
     callback?: (ack: AckResult) => void

@@ -73,3 +73,27 @@ model ClosestWinsQuestion {
   active    Boolean  @default(true)
   createdAt DateTime @default(now())
 }
+
+model WorstCaseScenario {
+  id        Int      @id @default(autoincrement())
+  text      String   @unique
+  pack      String   @default("base")
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+}
+
+model BestCaseScenario {
+  id        Int      @id @default(autoincrement())
+  text      String   @unique
+  pack      String   @default("base")
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+}
+
+model MostLikelyHappenScenario {
+  id        Int      @id @default(autoincrement())
+  text      String   @unique
+  pack      String   @default("base")
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+}

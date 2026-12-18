@@ -57,7 +57,10 @@ export const ModelName = {
   SketchPrompt: 'SketchPrompt',
   MostLikelyPrompt: 'MostLikelyPrompt',
   WhoSaidThatPrompt: 'WhoSaidThatPrompt',
-  ClosestWinsQuestion: 'ClosestWinsQuestion'
+  ClosestWinsQuestion: 'ClosestWinsQuestion',
+  WorstCaseScenario: 'WorstCaseScenario',
+  BestCaseScenario: 'BestCaseScenario',
+  MostLikelyHappenScenario: 'MostLikelyHappenScenario'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -158,6 +161,39 @@ export const ClosestWinsQuestionScalarFieldEnum = {
 } as const
 
 export type ClosestWinsQuestionScalarFieldEnum = (typeof ClosestWinsQuestionScalarFieldEnum)[keyof typeof ClosestWinsQuestionScalarFieldEnum]
+
+
+export const WorstCaseScenarioScalarFieldEnum = {
+  id: 'id',
+  text: 'text',
+  pack: 'pack',
+  active: 'active',
+  createdAt: 'createdAt'
+} as const
+
+export type WorstCaseScenarioScalarFieldEnum = (typeof WorstCaseScenarioScalarFieldEnum)[keyof typeof WorstCaseScenarioScalarFieldEnum]
+
+
+export const BestCaseScenarioScalarFieldEnum = {
+  id: 'id',
+  text: 'text',
+  pack: 'pack',
+  active: 'active',
+  createdAt: 'createdAt'
+} as const
+
+export type BestCaseScenarioScalarFieldEnum = (typeof BestCaseScenarioScalarFieldEnum)[keyof typeof BestCaseScenarioScalarFieldEnum]
+
+
+export const MostLikelyHappenScenarioScalarFieldEnum = {
+  id: 'id',
+  text: 'text',
+  pack: 'pack',
+  active: 'active',
+  createdAt: 'createdAt'
+} as const
+
+export type MostLikelyHappenScenarioScalarFieldEnum = (typeof MostLikelyHappenScenarioScalarFieldEnum)[keyof typeof MostLikelyHappenScenarioScalarFieldEnum]
 
 
 export const SortOrder = {

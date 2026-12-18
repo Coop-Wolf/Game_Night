@@ -98,6 +98,16 @@ export function registerSocketRoutes(io: GameServer, roomManager: RoomManager): 
       callback?.({ ok: true });
     });
 
+    socket.on('host:togglePause', ({ code, hostToken }, callback) => {
+      const result = roomManager.togglePause(code, hostToken);
+      if (!result.ok) {
+        callback?.({ ok: false, error: result.error });
+        return;
+      }
+      broadcastRoomState(io, roomManager, result.room);
+      callback?.({ ok: true });
+    });
+
     socket.on('host:returnToLobby', ({ code, hostToken }, callback) => {
       const result = roomManager.returnToLobby(code, hostToken);
       if (!result.ok) {

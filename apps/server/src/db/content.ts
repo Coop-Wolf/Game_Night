@@ -1,11 +1,14 @@
+import { BEST_CASE_SCENARIOS } from '../games/bestCase/scenarios.js';
 import { CLOSEST_WINS_QUESTIONS } from '../games/closestWins/questions.js';
 import { FIBBAGE_QUESTIONS } from '../games/fibbage/questions.js';
 import { MOST_LIKELY_PROMPTS } from '../games/mostLikely/prompts.js';
+import { MOST_LIKELY_HAPPEN_SCENARIOS } from '../games/mostLikelyHappen/scenarios.js';
 import { ADULT_QUIPLASH_PROMPTS } from '../games/quiplash/adultPrompts.js';
 import { QUIPLASH_PROMPTS } from '../games/quiplash/prompts.js';
 import { SKETCH_PROMPTS } from '../games/sketch/prompts.js';
 import { SPEED_TRIVIA_QUESTIONS } from '../games/speedTrivia/questions.js';
 import { WHO_SAID_THAT_PROMPTS } from '../games/whoSaidThat/prompts.js';
+import { WORST_CASE_SCENARIOS } from '../games/worstCase/scenarios.js';
 import { prisma } from './client.js';
 
 export interface FibbageQuestionItem {
@@ -69,6 +72,9 @@ let cachedClosestWinsQuestions: ClosestWinsQuestionItem[] =
     answer: q.answer,
     unit: q.unit,
   }));
+let cachedWorstCaseScenarios: string[] = [...WORST_CASE_SCENARIOS];
+let cachedBestCaseScenarios: string[] = [...BEST_CASE_SCENARIOS];
+let cachedMostLikelyHappenScenarios: string[] = [...MOST_LIKELY_HAPPEN_SCENARIOS];
 
 function parseStringArray(jsonText: string): string[] {
   try {
@@ -174,8 +180,35 @@ export async function loadContentFromDb(): Promise<void> {
     }));
   }
 
+  const worstCaseRows = await prisma.worstCaseScenario.findMany({
+    where: { active: true },
+    select: { text: true },
+  });
+
+  if (worstCaseRows.length > 0) {
+    cachedWorstCaseScenarios = worstCaseRows.map((s) => s.text);
+  }
+
+  const bestCaseRows = await prisma.bestCaseScenario.findMany({
+    where: { active: true },
+    select: { text: true },
+  });
+
+  if (bestCaseRows.length > 0) {
+    cachedBestCaseScenarios = bestCaseRows.map((s) => s.text);
+  }
+
+  const mostLikelyHappenRows = await prisma.mostLikelyHappenScenario.findMany({
+    where: { active: true },
+    select: { text: true },
+  });
+
+  if (mostLikelyHappenRows.length > 0) {
+    cachedMostLikelyHappenScenarios = mostLikelyHappenRows.map((s) => s.text);
+  }
+
   console.log(
-    `[db] loaded ${cachedQuiplashPromptsByPack.base.length} Standard & ${cachedQuiplashPromptsByPack.adults.length} Adults Quiplash prompts, ${cachedFibbageQuestions.length} Fibbage questions, ${cachedSpeedTriviaQuestions.length} Speed Trivia questions, ${cachedSketchPrompts.length} Sketch prompts, ${cachedMostLikelyPrompts.length} Most Likely prompts, ${cachedWhoSaidThatPrompts.length} Who Said That prompts, and ${cachedClosestWinsQuestions.length} Closest Wins questions`
+    `[db] loaded ${cachedQuiplashPromptsByPack.base.length} Standard & ${cachedQuiplashPromptsByPack.adults.length} Adults Quiplash prompts, ${cachedFibbageQuestions.length} Fibbage questions, ${cachedSpeedTriviaQuestions.length} Speed Trivia questions, ${cachedSketchPrompts.length} Sketch prompts, ${cachedMostLikelyPrompts.length} Most Likely prompts, ${cachedWhoSaidThatPrompts.length} Who Said That prompts, ${cachedClosestWinsQuestions.length} Closest Wins questions, ${cachedWorstCaseScenarios.length} Worst Case scenarios, ${cachedBestCaseScenarios.length} Best Case scenarios, and ${cachedMostLikelyHappenScenarios.length} Most Likely To Happen scenarios`
   );
 }
 
@@ -205,4 +238,16 @@ export function getWhoSaidThatPrompts(): string[] {
 
 export function getClosestWinsQuestions(): ClosestWinsQuestionItem[] {
   return cachedClosestWinsQuestions;
+}
+
+export function getWorstCaseScenarios(): string[] {
+  return cachedWorstCaseScenarios;
+}
+
+export function getBestCaseScenarios(): string[] {
+  return cachedBestCaseScenarios;
+}
+
+export function getMostLikelyHappenScenarios(): string[] {
+  return cachedMostLikelyHappenScenarios;
 }
