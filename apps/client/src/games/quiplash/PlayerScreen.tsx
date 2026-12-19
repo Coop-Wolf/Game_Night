@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import type { QuiplashAction, QuiplashPlayerState } from '@game-night/shared';
-import { useCountdown } from '../../hooks/useCountdown';
+import { useSyncedTimers } from '../../hooks/useSyncedTimers';
 
 interface PlayerScreenProps {
   gameState: QuiplashPlayerState;
@@ -13,7 +13,11 @@ export function QuiplashPlayerScreen({
   onAction,
   actionError,
 }: PlayerScreenProps) {
-  const secondsLeft = useCountdown(gameState.phaseEndsAt);
+  const { secondsLeft, progressPct } = useSyncedTimers(
+    gameState.phaseEndsAt,
+    gameState.phaseDurationMs,
+    gameState.serverNow
+  );
   const [drafts, setDrafts] = useState<Record<string, string>>({});
 
   const pendingPrompt = gameState.assignedPrompts?.find((p) => !p.submitted);
@@ -37,7 +41,7 @@ export function QuiplashPlayerScreen({
           Round {gameState.round}/{gameState.totalRounds}
         </span>
         <span>Score: {gameState.myScore}</span>
-        {secondsLeft !== null && (
+        {secondsLeft !== null && gameState.phase !== 'TRANSITION' && (
           <span className="font-mono text-sm font-bold text-amber-400">{secondsLeft}s</span>
         )}
       </div>
@@ -46,6 +50,24 @@ export function QuiplashPlayerScreen({
         <p className="rounded-lg border border-rose-800/70 bg-rose-950/50 px-3 py-2 text-xs text-rose-300">
           {actionError}
         </p>
+      )}
+
+      {gameState.phase === 'TRANSITION' && gameState.transition && (
+        <div className="relative overflow-hidden rounded-2xl border border-slate-800 bg-slate-950/90 px-5 py-12 text-center space-y-3">
+          <span className="inline-block rounded-full border border-indigo-500/30 bg-indigo-500/15 px-3 py-0.5 text-[11px] font-bold uppercase tracking-widest text-indigo-300">
+            {gameState.transition.eyebrow}
+          </span>
+          <h3 className="text-2xl font-black text-white">
+            {gameState.transition.headline}
+          </h3>
+          <p className="text-sm text-slate-300">{gameState.transition.subtitle}</p>
+          <div className="absolute inset-x-0 bottom-0 h-1.5 bg-slate-800">
+            <div
+              className="h-full bg-gradient-to-r from-indigo-500 via-amber-400 to-emerald-400 transition-[width] duration-75 ease-linear"
+              style={{ width: `${progressPct}%` }}
+            />
+          </div>
+        </div>
       )}
 
       {gameState.phase === 'PROMPT_WRITING' && (

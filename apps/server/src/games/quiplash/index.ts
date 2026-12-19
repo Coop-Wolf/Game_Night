@@ -5,17 +5,58 @@ import type {
   QuiplashPhase,
   QuiplashPlayerState,
   QuiplashScoreEntry,
+  QuiplashTransitionInfo,
 } from '@game-night/shared';
 import { getQuiplashPrompts } from '../../db/content.js';
 import type { GameModule, GamePlayer } from '../types.js';
 
 const DEFAULT_ROUNDS = 3;
 const ALLOWED_ROUNDS = new Set([3, 5, 10]);
-const WRITING_DURATION_MS = 60_000;
+const WRITING_DURATION_MS = 120_000;
 const VOTING_DURATION_MS = 25_000;
+const TRANSITION_DURATION_MS = 3_000;
 const REVEAL_DURATION_MS = 8_000;
 const SCOREBOARD_DURATION_MS = 8_000;
 const MAX_ANSWER_LENGTH = 80;
+
+const VOTING_TRANSITION_SUBTITLES: string[] = [
+  'Time to judge your friends’ questionable sense of humor.',
+  'Two answers enter. Only one leaves with dignity.',
+  'Vote with your heart—or just pick the weirdest one.',
+  'Brace yourself for what your friends actually typed.',
+  'Let’s see who understood the assignment and who panicked.',
+  'No mercy. Pick the funniest answer.',
+  'Someone spent two full minutes on this. Hopefully it’s good.',
+  'Prepare to lose respect for at least one person in this room.',
+  'Comedy showdown incoming. Cast your vote!',
+  'Let’s find out who’s actually funny and who’s just loud.',
+];
+
+const SCOREBOARD_TRANSITION_SUBTITLES: string[] = [
+  'Let’s see who’s winning and who’s bombing.',
+  'Points are in! Time to check the comedy leaderboard.',
+  'Who’s carrying the laughs and who needs a writer’s room?',
+  'Checking the standings before things get personal.',
+  'Some of you are thriving. Others... tried.',
+  'The scoreboard doesn’t lie, unfortunately.',
+  'Let’s see who’s leading the pack so far.',
+  'Tallying the votes and the bruised egos.',
+  'Bragging rights check incoming...',
+  'Who’s on top and who needs a miracle comeback?',
+];
+
+const NEXT_ROUND_TRANSITION_SUBTITLES: string[] = [
+  'Fresh prompts incoming. Be funnier this time.',
+  'Round {nextRound}: New prompts, worse decisions.',
+  'Shake off that last round and bring the heat.',
+  'More prompts, more chaos, zero filter.',
+  'Round {nextRound}: Your chance for a comedy redemption arc.',
+  'New round, clean slate. Make them laugh!',
+  'Warm up your thumbs—fresh prompts are dropping.',
+  'Round {nextRound}: Don’t overthink it. Or definitely overthink it.',
+  'Time to out-quip everyone all over again.',
+  'Round {nextRound} starts now. No boring answers allowed!',
+];
 
 interface MatchupAnswer {
   id: string;
@@ -33,6 +74,10 @@ interface Matchup {
 
 interface QuiplashState {
   phase: QuiplashPhase;
+  nextPhaseAfterTransition: QuiplashPhase | null;
+  phaseDurationMs: number | null;
+  transition: QuiplashTransitionInfo | null;
+  subtitleBag: Record<string, string[]>;
   round: number;
   totalRounds: number;
   pack: string;
@@ -50,6 +95,24 @@ function shuffle<T>(items: T[]): T[] {
     [copy[i], copy[j]] = [copy[j], copy[i]];
   }
   return copy;
+}
+
+function pickSubtitle(
+  state: QuiplashState,
+  bagKey: string,
+  pool: string[],
+  replacements?: Record<string, string>
+): string {
+  if (!state.subtitleBag[bagKey] || state.subtitleBag[bagKey].length === 0) {
+    state.subtitleBag[bagKey] = shuffle(pool);
+  }
+  let template = state.subtitleBag[bagKey].pop() ?? pool[0];
+  if (replacements) {
+    for (const [key, val] of Object.entries(replacements)) {
+      template = template.replaceAll(`{${key}}`, val);
+    }
+  }
+  return template;
 }
 
 function pickPrompts(count: number, used: string[], pack: string): string[] {
@@ -162,6 +225,10 @@ export const quiplashGame: GameModule<
     const matchups = buildRoundMatchups(players, [], pack);
     const state: QuiplashState = {
       phase: 'PROMPT_WRITING',
+      nextPhaseAfterTransition: null,
+      phaseDurationMs: WRITING_DURATION_MS,
+      transition: null,
+      subtitleBag: {},
       round: 1,
       totalRounds,
       pack,
@@ -244,9 +311,45 @@ export const quiplashGame: GameModule<
           }
         }
       }
-      state.phase = 'VOTING';
       state.matchupIndex = 0;
-      return { state, phaseDurationMs: VOTING_DURATION_MS, gameOver: false };
+      state.phase = 'TRANSITION';
+      state.nextPhaseAfterTransition = 'VOTING';
+      state.phaseDurationMs = TRANSITION_DURATION_MS;
+      state.transition = {
+        eyebrow: 'Up Next',
+        headline: 'Time to Vote!',
+        subtitle: pickSubtitle(state, 'voting', VOTING_TRANSITION_SUBTITLES),
+      };
+      return { state, phaseDurationMs: TRANSITION_DURATION_MS, gameOver: false };
+    }
+
+    if (state.phase === 'TRANSITION') {
+      const next = state.nextPhaseAfterTransition;
+      state.nextPhaseAfterTransition = null;
+      state.transition = null;
+
+      if (next === 'VOTING') {
+        state.phase = 'VOTING';
+        state.phaseDurationMs = VOTING_DURATION_MS;
+        return { state, phaseDurationMs: VOTING_DURATION_MS, gameOver: false };
+      }
+
+      if (next === 'ROUND_SCOREBOARD') {
+        state.phase = 'ROUND_SCOREBOARD';
+        state.phaseDurationMs = SCOREBOARD_DURATION_MS;
+        return { state, phaseDurationMs: SCOREBOARD_DURATION_MS, gameOver: false };
+      }
+
+      if (next === 'PROMPT_WRITING') {
+        state.round += 1;
+        const nextMatchups = buildRoundMatchups(state.players, state.usedPrompts, state.pack);
+        state.usedPrompts.push(...nextMatchups.map((m) => m.prompt));
+        state.matchups = nextMatchups;
+        state.matchupIndex = 0;
+        state.phase = 'PROMPT_WRITING';
+        state.phaseDurationMs = WRITING_DURATION_MS;
+        return { state, phaseDurationMs: WRITING_DURATION_MS, gameOver: false };
+      }
     }
 
     if (state.phase === 'VOTING') {
@@ -255,33 +358,54 @@ export const quiplashGame: GameModule<
         scoreMatchup(state, matchup);
       }
       state.phase = 'MATCHUP_REVEAL';
+      state.phaseDurationMs = REVEAL_DURATION_MS;
       return { state, phaseDurationMs: REVEAL_DURATION_MS, gameOver: false };
     }
 
     if (state.phase === 'MATCHUP_REVEAL') {
       if (state.matchupIndex + 1 < state.matchups.length) {
         state.matchupIndex += 1;
-        state.phase = 'VOTING';
-        return { state, phaseDurationMs: VOTING_DURATION_MS, gameOver: false };
+        state.phase = 'TRANSITION';
+        state.nextPhaseAfterTransition = 'VOTING';
+        state.phaseDurationMs = TRANSITION_DURATION_MS;
+        state.transition = {
+          eyebrow: 'Up Next',
+          headline: `Matchup ${state.matchupIndex + 1} of ${state.matchups.length}`,
+          subtitle: pickSubtitle(state, 'voting', VOTING_TRANSITION_SUBTITLES),
+        };
+        return { state, phaseDurationMs: TRANSITION_DURATION_MS, gameOver: false };
       }
 
       if (state.round < state.totalRounds) {
-        state.phase = 'ROUND_SCOREBOARD';
-        return { state, phaseDurationMs: SCOREBOARD_DURATION_MS, gameOver: false };
+        state.phase = 'TRANSITION';
+        state.nextPhaseAfterTransition = 'ROUND_SCOREBOARD';
+        state.phaseDurationMs = TRANSITION_DURATION_MS;
+        state.transition = {
+          eyebrow: 'Up Next',
+          headline: `Round ${state.round} Complete!`,
+          subtitle: pickSubtitle(state, 'scoreboard', SCOREBOARD_TRANSITION_SUBTITLES),
+        };
+        return { state, phaseDurationMs: TRANSITION_DURATION_MS, gameOver: false };
       }
 
       state.phase = 'FINAL_RESULTS';
+      state.phaseDurationMs = null;
       return { state, phaseDurationMs: null, gameOver: true };
     }
 
     if (state.phase === 'ROUND_SCOREBOARD') {
-      state.round += 1;
-      const nextMatchups = buildRoundMatchups(state.players, state.usedPrompts, state.pack);
-      state.usedPrompts.push(...nextMatchups.map((m) => m.prompt));
-      state.matchups = nextMatchups;
-      state.matchupIndex = 0;
-      state.phase = 'PROMPT_WRITING';
-      return { state, phaseDurationMs: WRITING_DURATION_MS, gameOver: false };
+      const nextRound = state.round + 1;
+      state.phase = 'TRANSITION';
+      state.nextPhaseAfterTransition = 'PROMPT_WRITING';
+      state.phaseDurationMs = TRANSITION_DURATION_MS;
+      state.transition = {
+        eyebrow: 'Up Next',
+        headline: `Round ${nextRound}`,
+        subtitle: pickSubtitle(state, 'nextRound', NEXT_ROUND_TRANSITION_SUBTITLES, {
+          nextRound: String(nextRound),
+        }),
+      };
+      return { state, phaseDurationMs: TRANSITION_DURATION_MS, gameOver: false };
     }
 
     return { state, phaseDurationMs: null, gameOver: true };
@@ -311,6 +435,9 @@ export const quiplashGame: GameModule<
       round: state.round,
       totalRounds: state.totalRounds,
       phaseEndsAt,
+      phaseDurationMs: state.phaseDurationMs,
+      serverNow: Date.now(),
+      transition: state.transition ?? undefined,
       submittedCount,
       totalExpected,
       matchupIndex: state.matchupIndex,
@@ -360,6 +487,9 @@ export const quiplashGame: GameModule<
       round: state.round,
       totalRounds: state.totalRounds,
       phaseEndsAt,
+      phaseDurationMs: state.phaseDurationMs,
+      serverNow: Date.now(),
+      transition: state.transition ?? undefined,
       myScore: state.scores[playerId] ?? 0,
     };
 

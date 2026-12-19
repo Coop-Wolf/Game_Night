@@ -2,17 +2,13 @@
 
 Planned expansions for **Game Night**.
 
-## Tab Icon
-
-Need ideas on what the tab icon should be.
-
 # Transitions screens
 
-Add transition sceens for each games rounds/phases similar to worst case scenario.
+Add transition sceens for each games rounds/phases similar to worst case scenario. (Already added for ranking games and quiplash)
 
-# Menu Redesign
+# Stop game
 
-Want to make the menu better.
+Currently while playing quiplash, im unable to quit the game.
 
 ## 1. New Games
 Implement via the existing `GameModule` interface (`apps/server/src/games`) and client `registry.ts`:

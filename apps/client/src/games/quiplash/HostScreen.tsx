@@ -1,6 +1,6 @@
 import type { QuiplashHostState } from '@game-night/shared';
 import { PlayerBadge } from '../../components/PlayerBadge';
-import { useCountdown } from '../../hooks/useCountdown';
+import { useSyncedTimers } from '../../hooks/useSyncedTimers';
 
 interface HostScreenProps {
   gameState: QuiplashHostState;
@@ -13,7 +13,11 @@ export function QuiplashHostScreen({
   onNextPhase,
   onReturnToLobby,
 }: HostScreenProps) {
-  const secondsLeft = useCountdown(gameState.phaseEndsAt);
+  const { secondsLeft, progressPct } = useSyncedTimers(
+    gameState.phaseEndsAt,
+    gameState.phaseDurationMs,
+    gameState.serverNow
+  );
 
   return (
     <div className="space-y-6">
@@ -28,7 +32,7 @@ export function QuiplashHostScreen({
         </div>
 
         <div className="flex items-center gap-4">
-          {secondsLeft !== null && (
+          {secondsLeft !== null && gameState.phase !== 'TRANSITION' && (
             <span className="font-mono text-2xl font-black text-amber-400">
               {secondsLeft}s
             </span>
@@ -52,6 +56,28 @@ export function QuiplashHostScreen({
           )}
         </div>
       </div>
+
+      {gameState.phase === 'TRANSITION' && gameState.transition && (
+        <section className="relative overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/90 px-8 py-16 text-center">
+          <div className="mx-auto max-w-2xl space-y-4">
+            <span className="inline-block rounded-full border border-indigo-500/30 bg-indigo-500/15 px-4 py-1 text-xs font-bold uppercase tracking-widest text-indigo-300">
+              {gameState.transition.eyebrow}
+            </span>
+            <h2 className="text-4xl md:text-5xl font-black tracking-tight text-white">
+              {gameState.transition.headline}
+            </h2>
+            <p className="text-lg md:text-xl text-slate-300">
+              {gameState.transition.subtitle}
+            </p>
+          </div>
+          <div className="absolute inset-x-0 bottom-0 h-2 bg-slate-800">
+            <div
+              className="h-full bg-gradient-to-r from-indigo-500 via-amber-400 to-emerald-400 transition-[width] duration-75 ease-linear"
+              style={{ width: `${progressPct}%` }}
+            />
+          </div>
+        </section>
+      )}
 
       {gameState.phase === 'PROMPT_WRITING' && (
         <section className="rounded-2xl border border-slate-800 bg-slate-900/80 p-10 text-center space-y-4">

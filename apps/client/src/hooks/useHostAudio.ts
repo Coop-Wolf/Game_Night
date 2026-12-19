@@ -1,19 +1,28 @@
 import { useEffect, useRef, useState } from 'react';
 import type { HostRoomState } from '@game-night/shared';
-import { soundEngine } from '../audio/soundEngine';
+import { soundEngine, SOUND_THEMES, type SoundThemeId } from '../audio/soundEngine';
 
 const AUDIO_PREFS_KEY = 'game_night_host_audio';
+const VALID_THEME_IDS = new Set<SoundThemeId>(SOUND_THEMES.map((t) => t.id));
 
 interface AudioPrefs {
   sfxEnabled: boolean;
   musicEnabled: boolean;
   volume: number;
+  themeId: SoundThemeId;
 }
 
 function loadAudioPrefs(): AudioPrefs {
   try {
     const raw = localStorage.getItem(AUDIO_PREFS_KEY);
-    if (!raw) return { sfxEnabled: true, musicEnabled: true, volume: 0.6 };
+    if (!raw) {
+      return {
+        sfxEnabled: true,
+        musicEnabled: true,
+        volume: 0.6,
+        themeId: 'party-arcade',
+      };
+    }
     const parsed = JSON.parse(raw) as Partial<AudioPrefs>;
     return {
       sfxEnabled: typeof parsed.sfxEnabled === 'boolean' ? parsed.sfxEnabled : true,
@@ -22,9 +31,18 @@ function loadAudioPrefs(): AudioPrefs {
         typeof parsed.volume === 'number' && parsed.volume >= 0 && parsed.volume <= 1
           ? parsed.volume
           : 0.6,
+      themeId:
+        parsed.themeId && VALID_THEME_IDS.has(parsed.themeId)
+          ? parsed.themeId
+          : 'party-arcade',
     };
   } catch {
-    return { sfxEnabled: true, musicEnabled: true, volume: 0.6 };
+    return {
+      sfxEnabled: true,
+      musicEnabled: true,
+      volume: 0.6,
+      themeId: 'party-arcade',
+    };
   }
 }
 
@@ -129,6 +147,8 @@ export function useHostAudio(roomState: HostRoomState | null) {
     sfxEnabled: prefs.sfxEnabled,
     musicEnabled: prefs.musicEnabled,
     volume: prefs.volume,
+    themeId: prefs.themeId,
+    themes: SOUND_THEMES,
     toggleSfx: () =>
       setPrefs((p) => {
         soundEngine.unlock();
@@ -143,6 +163,11 @@ export function useHostAudio(roomState: HostRoomState | null) {
       setPrefs((p) => {
         soundEngine.unlock();
         return { ...p, volume };
+      }),
+    setThemeId: (themeId: SoundThemeId) =>
+      setPrefs((p) => {
+        soundEngine.unlock();
+        return { ...p, themeId };
       }),
   };
 }

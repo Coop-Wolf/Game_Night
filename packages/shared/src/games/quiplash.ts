@@ -1,9 +1,16 @@
 export type QuiplashPhase =
   | 'PROMPT_WRITING'
+  | 'TRANSITION'
   | 'VOTING'
   | 'MATCHUP_REVEAL'
   | 'ROUND_SCOREBOARD'
   | 'FINAL_RESULTS';
+
+export interface QuiplashTransitionInfo {
+  eyebrow: string;
+  headline: string;
+  subtitle: string;
+}
 
 export interface QuiplashAnswerReveal {
   id: string;
@@ -26,6 +33,9 @@ export interface QuiplashHostState {
   round: number;
   totalRounds: number;
   phaseEndsAt: number | null;
+  phaseDurationMs: number | null;
+  serverNow: number;
+  transition?: QuiplashTransitionInfo;
   submittedCount: number;
   totalExpected: number;
   matchupIndex: number;
@@ -46,6 +56,9 @@ export interface QuiplashPlayerState {
   round: number;
   totalRounds: number;
   phaseEndsAt: number | null;
+  phaseDurationMs: number | null;
+  serverNow: number;
+  transition?: QuiplashTransitionInfo;
   assignedPrompts?: {
     promptId: string;
     prompt: string;
