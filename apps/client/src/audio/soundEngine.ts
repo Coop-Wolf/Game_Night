@@ -1,4 +1,13 @@
-export type SfxName = 'join' | 'leave' | 'start' | 'tick' | 'reveal' | 'winner';
+export type SfxName =
+  | 'join'
+  | 'leave'
+  | 'start'
+  | 'tick'
+  | 'reveal'
+  | 'drumroll'
+  | 'knock'
+  | 'doorOpen'
+  | 'winner';
 export type MusicMood = 'none' | 'lobby' | 'game';
 export type SoundThemeId =
   | 'party-arcade'
@@ -574,6 +583,7 @@ class SoundEngine {
   private currentMood: MusicMood = 'none';
   private musicTimer: number | null = null;
   private stepIndex = 0;
+  private drumrollTimer: number | null = null;
 
   private ensureContext(): AudioContext | null {
     if (typeof window === 'undefined') return null;
@@ -878,31 +888,183 @@ class SoundEngine {
         });
         break;
       case 'winner':
-        this.playTone(523.25 * m, 0.15, {
-          type: wave,
-          gain: 0.28 * sfxGainScale,
+        this.stopDrumroll();
+        // Celebratory cymbal crash + triumphant fanfare + sparkling high chimes
+        this.playSfxCymbal(0.36);
+        this.playTone(523.25 * m, 0.14, {
+          type: 'triangle',
+          gain: 0.3,
           filterHz,
         });
-        this.playTone(659.25 * m, 0.15, {
-          type: wave,
-          delaySec: 0.11,
-          gain: 0.28 * sfxGainScale,
+        this.playTone(659.25 * m, 0.14, {
+          type: 'triangle',
+          delaySec: 0.1,
+          gain: 0.3,
           filterHz,
         });
-        this.playTone(783.99 * m, 0.15, {
-          type: wave,
-          delaySec: 0.22,
-          gain: 0.3 * sfxGainScale,
+        this.playTone(783.99 * m, 0.14, {
+          type: 'triangle',
+          delaySec: 0.2,
+          gain: 0.32,
           filterHz,
         });
-        this.playTone(1046.5 * m, 0.45, {
-          type: wave,
-          delaySec: 0.33,
-          gain: 0.35 * sfxGainScale,
+        // Big final chord + octave punch
+        this.playTone(1046.5 * m, 0.85, {
+          type: 'triangle',
+          delaySec: 0.3,
+          gain: 0.38,
           filterHz,
+        });
+        this.playTone(523.25 * m, 0.85, {
+          type: 'sawtooth',
+          delaySec: 0.3,
+          gain: 0.12,
+          filterHz: 2200,
+        });
+        this.playTone(783.99 * m, 0.85, {
+          type: 'triangle',
+          delaySec: 0.3,
+          gain: 0.24,
+          filterHz,
+        });
+        // Sparkly victory chimes during confetti
+        this.playTone(1318.51 * m, 0.22, {
+          type: 'sine',
+          delaySec: 0.45,
+          gain: 0.18,
+        });
+        this.playTone(1567.98 * m, 0.26, {
+          type: 'sine',
+          delaySec: 0.58,
+          gain: 0.18,
+        });
+        this.playTone(2093.0 * m, 0.45, {
+          type: 'sine',
+          delaySec: 0.72,
+          gain: 0.2,
+        });
+        break;
+      case 'drumroll':
+        this.startDrumroll();
+        break;
+      case 'knock':
+        this.playKnock(0);
+        this.playKnock(0.22);
+        this.playKnock(0.44);
+        break;
+      case 'doorOpen':
+        this.playTone(210, 0.22, { type: 'triangle', gain: 0.14, filterHz: 900 });
+        this.playTone(320, 0.24, {
+          type: 'sine',
+          delaySec: 0.08,
+          gain: 0.12,
+          filterHz: 1200,
         });
         break;
     }
+  }
+
+  private playKnock(delaySec: number): void {
+    const ctx = this.ensureContext();
+    if (!ctx || ctx.state !== 'running' || !this.sfxGain) return;
+    const now = ctx.currentTime + delaySec;
+
+    // Woody knock body
+    const osc = ctx.createOscillator();
+    const env = ctx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(165, now);
+    osc.frequency.exponentialRampToValueAtTime(72, now + 0.065);
+    env.gain.setValueAtTime(0.42, now);
+    env.gain.exponentialRampToValueAtTime(0.0001, now + 0.085);
+    osc.connect(env);
+    env.connect(this.sfxGain);
+    osc.start(now);
+    osc.stop(now + 0.095);
+
+    // Crisp wood tap transient
+    const tap = ctx.createOscillator();
+    const tapEnv = ctx.createGain();
+    tap.type = 'sine';
+    tap.frequency.setValueAtTime(520, now);
+    tap.frequency.exponentialRampToValueAtTime(190, now + 0.025);
+    tapEnv.gain.setValueAtTime(0.22, now);
+    tapEnv.gain.exponentialRampToValueAtTime(0.0001, now + 0.03);
+    tap.connect(tapEnv);
+    tapEnv.connect(this.sfxGain);
+    tap.start(now);
+    tap.stop(now + 0.04);
+  }
+
+  stopDrumroll(): void {
+    if (this.drumrollTimer !== null) {
+      window.clearTimeout(this.drumrollTimer);
+      this.drumrollTimer = null;
+    }
+  }
+
+  private playSfxSnare(gain: number): void {
+    const ctx = this.ensureContext();
+    if (!ctx || ctx.state !== 'running' || !this.sfxGain) return;
+    const now = ctx.currentTime;
+    const src = ctx.createBufferSource();
+    src.buffer = this.getNoiseBuffer(ctx);
+    const filter = ctx.createBiquadFilter();
+    filter.type = 'bandpass';
+    filter.frequency.setValueAtTime(1900, now);
+    const env = ctx.createGain();
+    env.gain.setValueAtTime(gain, now);
+    env.gain.exponentialRampToValueAtTime(0.0001, now + 0.08);
+    src.connect(filter);
+    filter.connect(env);
+    env.connect(this.sfxGain);
+    src.start(now);
+    src.stop(now + 0.09);
+  }
+
+  private playSfxCymbal(gain: number): void {
+    const ctx = this.ensureContext();
+    if (!ctx || ctx.state !== 'running' || !this.sfxGain) return;
+    const now = ctx.currentTime;
+    const src = ctx.createBufferSource();
+    src.buffer = this.getNoiseBuffer(ctx);
+    const filter = ctx.createBiquadFilter();
+    filter.type = 'highpass';
+    filter.frequency.setValueAtTime(5200, now);
+    const env = ctx.createGain();
+    env.gain.setValueAtTime(gain, now);
+    env.gain.exponentialRampToValueAtTime(0.0001, now + 0.75);
+    src.connect(filter);
+    filter.connect(env);
+    env.connect(this.sfxGain);
+    src.start(now);
+    src.stop(now + 0.78);
+  }
+
+  private startDrumroll(): void {
+    this.stopDrumroll();
+    if (typeof window === 'undefined') return;
+    const totalMs = 4700;
+    const startAt = Date.now();
+
+    const step = () => {
+      if (!this.sfxEnabled) {
+        this.drumrollTimer = null;
+        return;
+      }
+      const elapsed = Date.now() - startAt;
+      if (elapsed >= totalMs) {
+        this.drumrollTimer = null;
+        return;
+      }
+      const progress = elapsed / totalMs; // 0 -> 1
+      const gain = 0.06 + progress * 0.28;
+      this.playSfxSnare(gain);
+      const nextDelay = Math.max(45, Math.round(145 - progress * 95));
+      this.drumrollTimer = window.setTimeout(step, nextDelay);
+    };
+
+    step();
   }
 
   setMusicMood(mood: MusicMood): void {

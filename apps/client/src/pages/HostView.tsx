@@ -4,6 +4,10 @@ import type { HostRoomState } from '@game-night/shared';
 import { PlayersProvider } from '../components/PlayerBadge';
 // Swap between JackboxLobby and ClassicLobby anytime to compare layouts
 import { JackboxLobby as ActiveLobby } from '../components/lobby/JackboxLobby';
+import { PodiumFinisher } from '../components/postGame/PodiumFinisher';
+import { ThreeDoorsFinisher } from '../components/postGame/ThreeDoorsFinisher';
+
+const POST_GAME_FINISHERS = [PodiumFinisher, ThreeDoorsFinisher] as const;
 import { GamePauseProvider } from '../context/GamePauseContext';
 import { getGameUI } from '../games/registry';
 import { useHostAudio } from '../hooks/useHostAudio';
@@ -44,8 +48,23 @@ export function HostView() {
     typeof document !== 'undefined' ? Boolean(document.fullscreenElement) : false
   );
   const [soundMenuOpen, setSoundMenuOpen] = useState(false);
+  const [postGameIndex, setPostGameIndex] = useState(0);
+  const prevStatusRef = useRef<string | null>(null);
   const soundMenuRef = useRef<HTMLDivElement | null>(null);
   const audio = useHostAudio(roomState);
+
+  useEffect(() => {
+    const status = roomState?.status ?? null;
+    if (status === 'POST_GAME' && prevStatusRef.current !== 'POST_GAME') {
+      setPostGameIndex((prev) => {
+        if (POST_GAME_FINISHERS.length <= 1) return 0;
+        const offset =
+          1 + Math.floor(Math.random() * (POST_GAME_FINISHERS.length - 1));
+        return (prev + offset) % POST_GAME_FINISHERS.length;
+      });
+    }
+    prevStatusRef.current = status;
+  }, [roomState?.status]);
 
   useEffect(() => {
     if (!soundMenuOpen) return;
@@ -126,11 +145,20 @@ export function HostView() {
 
   const handleKick = (playerId: string) => {
     if (!roomState || !hostToken) return;
-    socket.emit('host:kickPlayer', {
-      code: roomState.code,
-      hostToken,
-      playerId,
-    });
+    setError(null);
+    socket.emit(
+      'host:kickPlayer',
+      {
+        code: roomState.code,
+        hostToken,
+        playerId,
+      },
+      (ack) => {
+        if (ack && !ack.ok) {
+          setError(ack.error);
+        }
+      }
+    );
   };
 
   const handleStartGame = () => {
@@ -160,17 +188,32 @@ export function HostView() {
 
   const handleNextPhase = () => {
     if (!roomState || !hostToken) return;
-    socket.emit('host:nextPhase', { code: roomState.code, hostToken });
+    setError(null);
+    socket.emit('host:nextPhase', { code: roomState.code, hostToken }, (ack) => {
+      if (ack && !ack.ok) {
+        setError(ack.error);
+      }
+    });
   };
 
   const handleReturnToLobby = () => {
     if (!roomState || !hostToken) return;
-    socket.emit('host:returnToLobby', { code: roomState.code, hostToken });
+    setError(null);
+    socket.emit('host:returnToLobby', { code: roomState.code, hostToken }, (ack) => {
+      if (ack && !ack.ok) {
+        setError(ack.error);
+      }
+    });
   };
 
   const handleTogglePause = () => {
     if (!roomState || !hostToken) return;
-    socket.emit('host:togglePause', { code: roomState.code, hostToken });
+    setError(null);
+    socket.emit('host:togglePause', { code: roomState.code, hostToken }, (ack) => {
+      if (ack && !ack.ok) {
+        setError(ack.error);
+      }
+    });
   };
 
   if (!roomState) {
@@ -341,7 +384,21 @@ export function HostView() {
         </div>
       )}
 
-      {roomState.status !== 'LOBBY' && activeGameUI && roomState.gameState ? (
+      {roomState.status === 'POST_GAME' && roomState.selectedGameId !== 'draw-and-pass' ? (
+        (() => {
+          const ActivePostGame = POST_GAME_FINISHERS[postGameIndex];
+          return (
+            <ActivePostGame
+              gameName={
+                roomState.availableGames.find((g) => g.id === roomState.selectedGameId)
+                  ?.name ?? 'Game Night'
+              }
+              players={roomState.players}
+              onReturnToLobby={handleReturnToLobby}
+            />
+          );
+        })()
+      ) : roomState.status !== 'LOBBY' && activeGameUI && roomState.gameState ? (
         <GamePauseProvider value={Boolean(roomState.paused)}>
           <PlayersProvider players={roomState.players}>
             <activeGameUI.HostScreen

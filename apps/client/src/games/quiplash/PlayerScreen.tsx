@@ -13,7 +13,7 @@ export function QuiplashPlayerScreen({
   onAction,
   actionError,
 }: PlayerScreenProps) {
-  const { secondsLeft, progressPct } = useSyncedTimers(
+  const { progressPct } = useSyncedTimers(
     gameState.phaseEndsAt,
     gameState.phaseDurationMs,
     gameState.serverNow
@@ -41,9 +41,6 @@ export function QuiplashPlayerScreen({
           Round {gameState.round}/{gameState.totalRounds}
         </span>
         <span>Score: {gameState.myScore}</span>
-        {secondsLeft !== null && gameState.phase !== 'TRANSITION' && (
-          <span className="font-mono text-sm font-bold text-amber-400">{secondsLeft}s</span>
-        )}
       </div>
 
       {actionError && (

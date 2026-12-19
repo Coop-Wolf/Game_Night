@@ -118,7 +118,10 @@ export function useHostAudio(roomState: HostRoomState | null) {
     if (phase && phase !== prevPhaseRef.current) {
       if (REVEAL_PHASES.has(phase)) {
         soundEngine.playSfx('reveal');
-      } else if (phase === 'FINAL_RESULTS' || phase === 'FINISHED') {
+      } else if (
+        (phase === 'FINAL_RESULTS' || phase === 'FINISHED') &&
+        (roomState.status !== 'POST_GAME' || roomState.selectedGameId === 'draw-and-pass')
+      ) {
         soundEngine.playSfx('winner');
       }
       lastTickSecondRef.current = null;

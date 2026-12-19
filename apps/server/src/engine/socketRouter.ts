@@ -61,6 +61,7 @@ export function registerSocketRoutes(io: GameServer, roomManager: RoomManager): 
         callback?.({ ok: false, error: result.error });
         return;
       }
+      roomManager.bindHostSocket(result.room, socket.id);
       if (result.kickedSocketId) {
         io.to(result.kickedSocketId).emit('player:kicked', {
           reason: 'You were removed from the room by the host.',
@@ -84,6 +85,7 @@ export function registerSocketRoutes(io: GameServer, roomManager: RoomManager): 
         callback?.({ ok: false, error: result.error });
         return;
       }
+      roomManager.bindHostSocket(result.room, socket.id);
       broadcastRoomState(io, roomManager, result.room);
       callback?.({ ok: true });
     });
@@ -94,6 +96,7 @@ export function registerSocketRoutes(io: GameServer, roomManager: RoomManager): 
         callback?.({ ok: false, error: result.error });
         return;
       }
+      roomManager.bindHostSocket(result.room, socket.id);
       broadcastRoomState(io, roomManager, result.room);
       callback?.({ ok: true });
     });
@@ -104,6 +107,7 @@ export function registerSocketRoutes(io: GameServer, roomManager: RoomManager): 
         callback?.({ ok: false, error: result.error });
         return;
       }
+      roomManager.bindHostSocket(result.room, socket.id);
       broadcastRoomState(io, roomManager, result.room);
       callback?.({ ok: true });
     });
@@ -114,6 +118,7 @@ export function registerSocketRoutes(io: GameServer, roomManager: RoomManager): 
         callback?.({ ok: false, error: result.error });
         return;
       }
+      roomManager.bindHostSocket(result.room, socket.id);
       broadcastRoomState(io, roomManager, result.room);
       callback?.({ ok: true });
     });

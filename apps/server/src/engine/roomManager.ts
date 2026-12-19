@@ -194,6 +194,15 @@ export class RoomManager {
     return { ok: true, room };
   }
 
+  bindHostSocket(room: InternalRoom, socketId: string): void {
+    if (room.hostSocketId === socketId) return;
+    if (room.hostSocketId) {
+      this.socketIndex.delete(room.hostSocketId);
+    }
+    room.hostSocketId = socketId;
+    this.socketIndex.set(socketId, { code: room.code, role: 'host' });
+  }
+
   joinRoom(
     codeInput: string,
     nicknameInput: string,
