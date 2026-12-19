@@ -66,10 +66,15 @@ export const drawAndPassGame: GameModule<
     minPlayers: 3,
     maxPlayers: 12,
     roundOptions: [1],
+    packs: [
+      { id: 'base', label: 'Standard' },
+      { id: 'adults', label: 'Adults' },
+    ],
   },
 
-  init(players) {
-    const promptPool = shuffle(getSketchPrompts());
+  init(players, options) {
+    const pack = options?.pack === 'adults' ? 'adults' : 'base';
+    const promptPool = shuffle(getSketchPrompts(pack));
     const totalSteps = Math.min(players.length, 4);
 
     const chains: SketchbookChain[] = players.map((p, idx) => ({

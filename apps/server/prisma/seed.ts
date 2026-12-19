@@ -89,6 +89,7 @@ async function main() {
     });
   }
 
+  await prisma.sketchPrompt.deleteMany({ where: { pack: 'adults' } });
   for (const s of ADULT_SKETCH_PROMPTS) {
     await prisma.sketchPrompt.upsert({
       where: { prompt: s.prompt },
