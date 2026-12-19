@@ -126,14 +126,19 @@ export const mostLikelyGame: GameModule<
     minPlayers: 3,
     maxPlayers: 12,
     roundOptions: [3, 5, 10],
+    packs: [
+      { id: 'base', label: 'Standard' },
+      { id: 'adults', label: 'Adults' },
+    ],
   },
 
   init(players, options) {
     const requested = options?.totalRounds;
     const totalRounds =
       requested && ALLOWED_ROUNDS.has(requested) ? requested : DEFAULT_ROUNDS;
+    const pack = options?.pack === 'adults' ? 'adults' : 'base';
 
-    const pool = shuffle(getMostLikelyPrompts());
+    const pool = shuffle(getMostLikelyPrompts(pack));
     const prompts = pool.slice(0, totalRounds);
 
     const scores: Record<string, number> = {};

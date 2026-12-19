@@ -44,6 +44,7 @@ interface SketchState {
   phase: SketchPhase;
   round: number;
   totalRounds: number;
+  pack: string;
   players: GamePlayer[];
   scores: Record<string, number>;
   usedPromptIds: number[];
@@ -71,9 +72,10 @@ function normalizeText(value: string): string {
 
 function pickRoundDrawings(
   players: GamePlayer[],
-  usedPromptIds: number[]
+  usedPromptIds: number[],
+  pack: string
 ): DrawingEntry[] {
-  const all = getSketchPrompts();
+  const all = getSketchPrompts(pack);
   const usedSet = new Set(usedPromptIds);
   const unused = shuffle(all.filter((p) => !usedSet.has(p.id)));
   const fallback = shuffle(all);
@@ -179,23 +181,29 @@ export const sketchGame: GameModule<
     minPlayers: 2,
     maxPlayers: 12,
     roundOptions: [1, 3, 5],
+    packs: [
+      { id: 'base', label: 'Standard' },
+      { id: 'adults', label: 'Adults' },
+    ],
   },
 
   init(players, options) {
     const requested = options?.totalRounds;
     const totalRounds =
       requested && ALLOWED_ROUNDS.has(requested) ? requested : DEFAULT_ROUNDS;
+    const pack = options?.pack === 'adults' ? 'adults' : 'base';
 
     const scores: Record<string, number> = {};
     for (const p of players) {
       scores[p.id] = 0;
     }
 
-    const drawings = pickRoundDrawings(players, []);
+    const drawings = pickRoundDrawings(players, [], pack);
     const state: SketchState = {
       phase: 'DRAWING',
       round: 1,
       totalRounds,
+      pack,
       players,
       scores,
       usedPromptIds: drawings.map((d) => d.promptItem.id),
@@ -361,7 +369,7 @@ export const sketchGame: GameModule<
 
     if (state.phase === 'ROUND_SCOREBOARD') {
       state.round += 1;
-      const nextDrawings = pickRoundDrawings(state.players, state.usedPromptIds);
+      const nextDrawings = pickRoundDrawings(state.players, state.usedPromptIds, state.pack);
       state.usedPromptIds.push(...nextDrawings.map((d) => d.promptItem.id));
       state.drawings = nextDrawings;
       state.drawingIndex = 0;

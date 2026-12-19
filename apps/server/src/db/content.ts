@@ -1,12 +1,15 @@
 import { BEST_CASE_SCENARIOS } from '../games/bestCase/scenarios.js';
 import { CLOSEST_WINS_QUESTIONS } from '../games/closestWins/questions.js';
 import { FIBBAGE_QUESTIONS } from '../games/fibbage/questions.js';
+import { ADULT_MOST_LIKELY_PROMPTS } from '../games/mostLikely/adultPrompts.js';
 import { MOST_LIKELY_PROMPTS } from '../games/mostLikely/prompts.js';
 import { MOST_LIKELY_HAPPEN_SCENARIOS } from '../games/mostLikelyHappen/scenarios.js';
 import { ADULT_QUIPLASH_PROMPTS } from '../games/quiplash/adultPrompts.js';
 import { QUIPLASH_PROMPTS } from '../games/quiplash/prompts.js';
+import { ADULT_SKETCH_PROMPTS } from '../games/sketch/adultPrompts.js';
 import { SKETCH_PROMPTS } from '../games/sketch/prompts.js';
 import { SPEED_TRIVIA_QUESTIONS } from '../games/speedTrivia/questions.js';
+import { ADULT_WHO_SAID_THAT_PROMPTS } from '../games/whoSaidThat/adultPrompts.js';
 import { WHO_SAID_THAT_PROMPTS } from '../games/whoSaidThat/prompts.js';
 import { WORST_CASE_SCENARIOS } from '../games/worstCase/scenarios.js';
 import { prisma } from './client.js';
@@ -58,13 +61,26 @@ let cachedSpeedTriviaQuestions: SpeedTriviaQuestionItem[] = SPEED_TRIVIA_QUESTIO
     wrongChoices: [...q.wrongChoices],
   })
 );
-let cachedSketchPrompts: SketchPromptItem[] = SKETCH_PROMPTS.map((p, idx) => ({
-  id: idx + 1,
-  prompt: p.prompt,
-  decoys: [...p.decoys],
-}));
-let cachedMostLikelyPrompts: string[] = [...MOST_LIKELY_PROMPTS];
-let cachedWhoSaidThatPrompts: string[] = [...WHO_SAID_THAT_PROMPTS];
+let cachedSketchPromptsByPack: Record<string, SketchPromptItem[]> = {
+  base: SKETCH_PROMPTS.map((p, idx) => ({
+    id: idx + 1,
+    prompt: p.prompt,
+    decoys: [...p.decoys],
+  })),
+  adults: ADULT_SKETCH_PROMPTS.map((p, idx) => ({
+    id: 100_000 + idx + 1,
+    prompt: p.prompt,
+    decoys: [...p.decoys],
+  })),
+};
+let cachedMostLikelyPromptsByPack: Record<string, string[]> = {
+  base: [...MOST_LIKELY_PROMPTS],
+  adults: [...ADULT_MOST_LIKELY_PROMPTS],
+};
+let cachedWhoSaidThatPromptsByPack: Record<string, string[]> = {
+  base: [...WHO_SAID_THAT_PROMPTS],
+  adults: [...ADULT_WHO_SAID_THAT_PROMPTS],
+};
 let cachedClosestWinsQuestions: ClosestWinsQuestionItem[] =
   CLOSEST_WINS_QUESTIONS.map((q, idx) => ({
     id: idx + 1,
@@ -142,29 +158,47 @@ export async function loadContentFromDb(): Promise<void> {
   });
 
   if (sketchRows.length > 0) {
-    cachedSketchPrompts = sketchRows.map((p) => ({
-      id: p.id,
-      prompt: p.prompt,
-      decoys: parseStringArray(p.decoys),
-    }));
+    const grouped: Record<string, SketchPromptItem[]> = {};
+    for (const p of sketchRows) {
+      if (!grouped[p.pack]) grouped[p.pack] = [];
+      grouped[p.pack].push({
+        id: p.id,
+        prompt: p.prompt,
+        decoys: parseStringArray(p.decoys),
+      });
+    }
+    if (grouped.base?.length) cachedSketchPromptsByPack.base = grouped.base;
+    if (grouped.adults?.length) cachedSketchPromptsByPack.adults = grouped.adults;
   }
 
   const mostLikelyRows = await prisma.mostLikelyPrompt.findMany({
     where: { active: true },
-    select: { text: true },
+    select: { text: true, pack: true },
   });
 
   if (mostLikelyRows.length > 0) {
-    cachedMostLikelyPrompts = mostLikelyRows.map((p) => p.text);
+    const grouped: Record<string, string[]> = {};
+    for (const p of mostLikelyRows) {
+      if (!grouped[p.pack]) grouped[p.pack] = [];
+      grouped[p.pack].push(p.text);
+    }
+    if (grouped.base?.length) cachedMostLikelyPromptsByPack.base = grouped.base;
+    if (grouped.adults?.length) cachedMostLikelyPromptsByPack.adults = grouped.adults;
   }
 
   const whoSaidThatRows = await prisma.whoSaidThatPrompt.findMany({
     where: { active: true },
-    select: { text: true },
+    select: { text: true, pack: true },
   });
 
   if (whoSaidThatRows.length > 0) {
-    cachedWhoSaidThatPrompts = whoSaidThatRows.map((p) => p.text);
+    const grouped: Record<string, string[]> = {};
+    for (const p of whoSaidThatRows) {
+      if (!grouped[p.pack]) grouped[p.pack] = [];
+      grouped[p.pack].push(p.text);
+    }
+    if (grouped.base?.length) cachedWhoSaidThatPromptsByPack.base = grouped.base;
+    if (grouped.adults?.length) cachedWhoSaidThatPromptsByPack.adults = grouped.adults;
   }
 
   const closestWinsRows = await prisma.closestWinsQuestion.findMany({
@@ -208,7 +242,7 @@ export async function loadContentFromDb(): Promise<void> {
   }
 
   console.log(
-    `[db] loaded ${cachedQuiplashPromptsByPack.base.length} Standard & ${cachedQuiplashPromptsByPack.adults.length} Adults Quiplash prompts, ${cachedFibbageQuestions.length} Fibbage questions, ${cachedSpeedTriviaQuestions.length} Speed Trivia questions, ${cachedSketchPrompts.length} Sketch prompts, ${cachedMostLikelyPrompts.length} Most Likely prompts, ${cachedWhoSaidThatPrompts.length} Who Said That prompts, ${cachedClosestWinsQuestions.length} Closest Wins questions, ${cachedWorstCaseScenarios.length} Worst Case scenarios, ${cachedBestCaseScenarios.length} Best Case scenarios, and ${cachedMostLikelyHappenScenarios.length} Most Likely To Happen scenarios`
+    `[db] loaded ${cachedQuiplashPromptsByPack.base.length} Standard & ${cachedQuiplashPromptsByPack.adults.length} Adults Quiplash prompts, ${cachedFibbageQuestions.length} Fibbage questions, ${cachedSpeedTriviaQuestions.length} Speed Trivia questions, ${cachedSketchPromptsByPack.base.length} Standard & ${cachedSketchPromptsByPack.adults.length} Adults Sketch prompts, ${cachedMostLikelyPromptsByPack.base.length} Standard & ${cachedMostLikelyPromptsByPack.adults.length} Adults Most Likely prompts, ${cachedWhoSaidThatPromptsByPack.base.length} Standard & ${cachedWhoSaidThatPromptsByPack.adults.length} Adults Who Said That prompts, ${cachedClosestWinsQuestions.length} Closest Wins questions, ${cachedWorstCaseScenarios.length} Worst Case scenarios, ${cachedBestCaseScenarios.length} Best Case scenarios, and ${cachedMostLikelyHappenScenarios.length} Most Likely To Happen scenarios`
   );
 }
 
@@ -224,16 +258,16 @@ export function getSpeedTriviaQuestions(): SpeedTriviaQuestionItem[] {
   return cachedSpeedTriviaQuestions;
 }
 
-export function getSketchPrompts(): SketchPromptItem[] {
-  return cachedSketchPrompts;
+export function getSketchPrompts(pack = 'base'): SketchPromptItem[] {
+  return cachedSketchPromptsByPack[pack] ?? cachedSketchPromptsByPack.base;
 }
 
-export function getMostLikelyPrompts(): string[] {
-  return cachedMostLikelyPrompts;
+export function getMostLikelyPrompts(pack = 'base'): string[] {
+  return cachedMostLikelyPromptsByPack[pack] ?? cachedMostLikelyPromptsByPack.base;
 }
 
-export function getWhoSaidThatPrompts(): string[] {
-  return cachedWhoSaidThatPrompts;
+export function getWhoSaidThatPrompts(pack = 'base'): string[] {
+  return cachedWhoSaidThatPromptsByPack[pack] ?? cachedWhoSaidThatPromptsByPack.base;
 }
 
 export function getClosestWinsQuestions(): ClosestWinsQuestionItem[] {

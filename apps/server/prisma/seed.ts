@@ -3,12 +3,15 @@ import { PrismaClient } from '../src/generated/prisma/client.js';
 import { BEST_CASE_SCENARIOS } from '../src/games/bestCase/scenarios.js';
 import { CLOSEST_WINS_QUESTIONS } from '../src/games/closestWins/questions.js';
 import { FIBBAGE_QUESTIONS } from '../src/games/fibbage/questions.js';
+import { ADULT_MOST_LIKELY_PROMPTS } from '../src/games/mostLikely/adultPrompts.js';
 import { MOST_LIKELY_PROMPTS } from '../src/games/mostLikely/prompts.js';
 import { MOST_LIKELY_HAPPEN_SCENARIOS } from '../src/games/mostLikelyHappen/scenarios.js';
 import { ADULT_QUIPLASH_PROMPTS } from '../src/games/quiplash/adultPrompts.js';
 import { QUIPLASH_PROMPTS } from '../src/games/quiplash/prompts.js';
+import { ADULT_SKETCH_PROMPTS } from '../src/games/sketch/adultPrompts.js';
 import { SKETCH_PROMPTS } from '../src/games/sketch/prompts.js';
 import { SPEED_TRIVIA_QUESTIONS } from '../src/games/speedTrivia/questions.js';
+import { ADULT_WHO_SAID_THAT_PROMPTS } from '../src/games/whoSaidThat/adultPrompts.js';
 import { WHO_SAID_THAT_PROMPTS } from '../src/games/whoSaidThat/prompts.js';
 import { WORST_CASE_SCENARIOS } from '../src/games/worstCase/scenarios.js';
 
@@ -75,6 +78,7 @@ async function main() {
       where: { prompt: s.prompt },
       update: {
         decoys: JSON.stringify(s.decoys),
+        pack: 'base',
       },
       create: {
         prompt: s.prompt,
@@ -85,19 +89,51 @@ async function main() {
     });
   }
 
+  for (const s of ADULT_SKETCH_PROMPTS) {
+    await prisma.sketchPrompt.upsert({
+      where: { prompt: s.prompt },
+      update: {
+        decoys: JSON.stringify(s.decoys),
+        pack: 'adults',
+      },
+      create: {
+        prompt: s.prompt,
+        decoys: JSON.stringify(s.decoys),
+        pack: 'adults',
+        active: true,
+      },
+    });
+  }
+
   for (const text of MOST_LIKELY_PROMPTS) {
     await prisma.mostLikelyPrompt.upsert({
       where: { text },
-      update: {},
+      update: { pack: 'base' },
       create: { text, pack: 'base', active: true },
+    });
+  }
+
+  for (const text of ADULT_MOST_LIKELY_PROMPTS) {
+    await prisma.mostLikelyPrompt.upsert({
+      where: { text },
+      update: { pack: 'adults' },
+      create: { text, pack: 'adults', active: true },
     });
   }
 
   for (const text of WHO_SAID_THAT_PROMPTS) {
     await prisma.whoSaidThatPrompt.upsert({
       where: { text },
-      update: {},
+      update: { pack: 'base' },
       create: { text, pack: 'base', active: true },
+    });
+  }
+
+  for (const text of ADULT_WHO_SAID_THAT_PROMPTS) {
+    await prisma.whoSaidThatPrompt.upsert({
+      where: { text },
+      update: { pack: 'adults' },
+      create: { text, pack: 'adults', active: true },
     });
   }
 
@@ -148,7 +184,7 @@ async function main() {
   }
 
   console.log(
-    `Seeded ${QUIPLASH_PROMPTS.length} Standard Quiplash prompts, ${ADULT_QUIPLASH_PROMPTS.length} Adults Quiplash prompts, ${FIBBAGE_QUESTIONS.length} Fibbage questions, ${SPEED_TRIVIA_QUESTIONS.length} Speed Trivia questions, ${SKETCH_PROMPTS.length} Sketch prompts, ${MOST_LIKELY_PROMPTS.length} Most Likely prompts, ${WHO_SAID_THAT_PROMPTS.length} Who Said That prompts, ${CLOSEST_WINS_QUESTIONS.length} Closest Wins questions, ${uniqueWorstCaseScenarios.length} Worst Case scenarios, ${uniqueBestCaseScenarios.length} Best Case scenarios, and ${uniqueMostLikelyHappenScenarios.length} Most Likely To Happen scenarios.`
+    `Seeded ${QUIPLASH_PROMPTS.length} Standard & ${ADULT_QUIPLASH_PROMPTS.length} Adults Quiplash prompts, ${FIBBAGE_QUESTIONS.length} Fibbage questions, ${SPEED_TRIVIA_QUESTIONS.length} Speed Trivia questions, ${SKETCH_PROMPTS.length} Standard & ${ADULT_SKETCH_PROMPTS.length} Adults Sketch prompts, ${MOST_LIKELY_PROMPTS.length} Standard & ${ADULT_MOST_LIKELY_PROMPTS.length} Adults Most Likely prompts, ${WHO_SAID_THAT_PROMPTS.length} Standard & ${ADULT_WHO_SAID_THAT_PROMPTS.length} Adults Who Said That prompts, ${CLOSEST_WINS_QUESTIONS.length} Closest Wins questions, ${uniqueWorstCaseScenarios.length} Worst Case scenarios, ${uniqueBestCaseScenarios.length} Best Case scenarios, and ${uniqueMostLikelyHappenScenarios.length} Most Likely To Happen scenarios.`
   );
 }
 
