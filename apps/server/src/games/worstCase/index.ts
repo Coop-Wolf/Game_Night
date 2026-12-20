@@ -13,5 +13,9 @@ export const worstCaseGame = createRankingGameModule({
     '2nd Least Bad',
     'Least Bad',
   ],
+  packs: [
+    { id: 'base', label: 'Standard' },
+    { id: 'adults', label: 'Adults' },
+  ],
   getScenarioPool: getWorstCaseScenarios,
 });

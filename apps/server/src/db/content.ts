@@ -11,6 +11,7 @@ import { SKETCH_PROMPTS } from '../games/sketch/prompts.js';
 import { SPEED_TRIVIA_QUESTIONS } from '../games/speedTrivia/questions.js';
 import { ADULT_WHO_SAID_THAT_PROMPTS } from '../games/whoSaidThat/adultPrompts.js';
 import { WHO_SAID_THAT_PROMPTS } from '../games/whoSaidThat/prompts.js';
+import { ADULT_WORST_CASE_SCENARIOS } from '../games/worstCase/adultPrompts.js';
 import { WORST_CASE_SCENARIOS } from '../games/worstCase/scenarios.js';
 import { prisma } from './client.js';
 
@@ -88,7 +89,10 @@ let cachedClosestWinsQuestions: ClosestWinsQuestionItem[] =
     answer: q.answer,
     unit: q.unit,
   }));
-let cachedWorstCaseScenarios: string[] = [...WORST_CASE_SCENARIOS];
+let cachedWorstCaseScenariosByPack: Record<string, string[]> = {
+  base: [...WORST_CASE_SCENARIOS],
+  adults: [...ADULT_WORST_CASE_SCENARIOS],
+};
 let cachedBestCaseScenarios: string[] = [...BEST_CASE_SCENARIOS];
 let cachedMostLikelyHappenScenarios: string[] = [...MOST_LIKELY_HAPPEN_SCENARIOS];
 
@@ -216,11 +220,17 @@ export async function loadContentFromDb(): Promise<void> {
 
   const worstCaseRows = await prisma.worstCaseScenario.findMany({
     where: { active: true },
-    select: { text: true },
+    select: { text: true, pack: true },
   });
 
   if (worstCaseRows.length > 0) {
-    cachedWorstCaseScenarios = worstCaseRows.map((s) => s.text);
+    const grouped: Record<string, string[]> = {};
+    for (const s of worstCaseRows) {
+      if (!grouped[s.pack]) grouped[s.pack] = [];
+      grouped[s.pack].push(s.text);
+    }
+    if (grouped.base?.length) cachedWorstCaseScenariosByPack.base = grouped.base;
+    if (grouped.adults?.length) cachedWorstCaseScenariosByPack.adults = grouped.adults;
   }
 
   const bestCaseRows = await prisma.bestCaseScenario.findMany({
@@ -242,7 +252,7 @@ export async function loadContentFromDb(): Promise<void> {
   }
 
   console.log(
-    `[db] loaded ${cachedQuiplashPromptsByPack.base.length} Standard & ${cachedQuiplashPromptsByPack.adults.length} Adults Quiplash prompts, ${cachedFibbageQuestions.length} Fibbage questions, ${cachedSpeedTriviaQuestions.length} Speed Trivia questions, ${cachedSketchPromptsByPack.base.length} Standard & ${cachedSketchPromptsByPack.adults.length} Adults Sketch prompts, ${cachedMostLikelyPromptsByPack.base.length} Standard & ${cachedMostLikelyPromptsByPack.adults.length} Adults Most Likely prompts, ${cachedWhoSaidThatPromptsByPack.base.length} Standard & ${cachedWhoSaidThatPromptsByPack.adults.length} Adults Who Said That prompts, ${cachedClosestWinsQuestions.length} Closest Wins questions, ${cachedWorstCaseScenarios.length} Worst Case scenarios, ${cachedBestCaseScenarios.length} Best Case scenarios, and ${cachedMostLikelyHappenScenarios.length} Most Likely To Happen scenarios`
+    `[db] loaded ${cachedQuiplashPromptsByPack.base.length} Standard & ${cachedQuiplashPromptsByPack.adults.length} Adults Quiplash prompts, ${cachedFibbageQuestions.length} Fibbage questions, ${cachedSpeedTriviaQuestions.length} Speed Trivia questions, ${cachedSketchPromptsByPack.base.length} Standard & ${cachedSketchPromptsByPack.adults.length} Adults Sketch prompts, ${cachedMostLikelyPromptsByPack.base.length} Standard & ${cachedMostLikelyPromptsByPack.adults.length} Adults Most Likely prompts, ${cachedWhoSaidThatPromptsByPack.base.length} Standard & ${cachedWhoSaidThatPromptsByPack.adults.length} Adults Who Said That prompts, ${cachedClosestWinsQuestions.length} Closest Wins questions, ${cachedWorstCaseScenariosByPack.base.length} Standard & ${cachedWorstCaseScenariosByPack.adults.length} Adults Worst Case scenarios, ${cachedBestCaseScenarios.length} Best Case scenarios, and ${cachedMostLikelyHappenScenarios.length} Most Likely To Happen scenarios`
   );
 }
 
@@ -274,8 +284,8 @@ export function getClosestWinsQuestions(): ClosestWinsQuestionItem[] {
   return cachedClosestWinsQuestions;
 }
 
-export function getWorstCaseScenarios(): string[] {
-  return cachedWorstCaseScenarios;
+export function getWorstCaseScenarios(pack = 'base'): string[] {
+  return cachedWorstCaseScenariosByPack[pack] ?? cachedWorstCaseScenariosByPack.base;
 }
 
 export function getBestCaseScenarios(): string[] {

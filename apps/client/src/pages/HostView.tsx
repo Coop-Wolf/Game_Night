@@ -6,8 +6,19 @@ import { PlayersProvider } from '../components/PlayerBadge';
 import { JackboxLobby as ActiveLobby } from '../components/lobby/JackboxLobby';
 import { PodiumFinisher } from '../components/postGame/PodiumFinisher';
 import { ThreeDoorsFinisher } from '../components/postGame/ThreeDoorsFinisher';
+import { ArcadeRaceFinisher } from '../components/postGame/ArcadeRaceFinisher';
+import { SlotMachineFinisher } from '../components/postGame/SlotMachineFinisher';
+import { GoldEnvelopesFinisher } from '../components/postGame/GoldEnvelopesFinisher';
+import { RocketLaunchFinisher } from '../components/postGame/RocketLaunchFinisher';
 
-const POST_GAME_FINISHERS = [PodiumFinisher, ThreeDoorsFinisher] as const;
+const POST_GAME_FINISHERS = [
+  PodiumFinisher,
+  ThreeDoorsFinisher,
+  ArcadeRaceFinisher,
+  SlotMachineFinisher,
+  GoldEnvelopesFinisher,
+  RocketLaunchFinisher,
+] as const;
 import { GamePauseProvider } from '../context/GamePauseContext';
 import { getGameUI } from '../games/registry';
 import { useHostAudio } from '../hooks/useHostAudio';

@@ -102,7 +102,10 @@ export function ShirtShowdownPlayerScreen({
           ) : (
             <div className="space-y-3">
               <p className="text-sm font-bold text-center text-orange-300">
-                Drawing {gameState.drawingsSubmitted + 1} of {gameState.drawingsRequired} — Draw anything!
+                Drawing {gameState.drawingsSubmitted + 1} of {gameState.drawingsRequired}
+                {gameState.drawingPrompt
+                  ? ` — Draw: ${gameState.drawingPrompt}`
+                  : ' — Draw anything!'}
               </p>
               <DrawingPad
                 key={gameState.drawingsSubmitted}

@@ -58,6 +58,7 @@ export interface ShirtShowdownPlayerState {
   phaseEndsAt: number | null;
   drawingsSubmitted: number;
   drawingsRequired: number;
+  drawingPrompt?: string;
   slogansSubmitted: number;
   slogansRequired: number;
   assembleOptions?: {

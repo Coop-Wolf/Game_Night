@@ -1,5 +1,6 @@
 import type {
   GameMetadata,
+  GamePackOption,
   RankingGameAction,
   RankingGameHostState,
   RankingGamePhase,
@@ -92,7 +93,8 @@ export interface RankingGameConfig {
   name: string;
   description: string;
   rankLabels: [string, string, string, string, string];
-  getScenarioPool: () => string[];
+  packs?: GamePackOption[];
+  getScenarioPool: (pack?: string) => string[];
   predictHeadlineFirst?: string;
 }
 
@@ -103,6 +105,7 @@ interface RankingEngineState {
   transition: RankingTransitionInfo | null;
   round: number;
   totalRounds: number;
+  pack: string;
   players: GamePlayer[];
   scores: Record<string, number>;
   usedScenarios: string[];
@@ -370,6 +373,7 @@ export function createRankingGameModule(
     minPlayers: 2,
     maxPlayers: 12,
     roundOptions: [1, 3, 5],
+    packs: config.packs,
   };
 
   return {
@@ -380,6 +384,7 @@ export function createRankingGameModule(
         options?.totalRounds && ALLOWED_ROUNDS.has(options.totalRounds)
           ? options.totalRounds
           : DEFAULT_ROUNDS;
+      const pack = options?.pack === 'adults' ? 'adults' : 'base';
 
       const scores: Record<string, number> = {};
       for (const p of players) {
@@ -393,6 +398,7 @@ export function createRankingGameModule(
         transition: null,
         round: 1,
         totalRounds,
+        pack,
         players: [...players],
         scores,
         usedScenarios: [],
@@ -409,7 +415,7 @@ export function createRankingGameModule(
         subtitleBag: {},
       };
 
-      startRankingRound(state, config.getScenarioPool());
+      startRankingRound(state, config.getScenarioPool(state.pack));
       return { state, phaseDurationMs: RANKING_DURATION_MS };
     },
 
@@ -511,7 +517,7 @@ export function createRankingGameModule(
 
         if (next === 'RANKING') {
           state.round += 1;
-          startRankingRound(state, config.getScenarioPool());
+          startRankingRound(state, config.getScenarioPool(state.pack));
           return { state, phaseDurationMs: RANKING_DURATION_MS, gameOver: false };
         }
       }

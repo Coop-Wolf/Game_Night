@@ -13,6 +13,7 @@ import { SKETCH_PROMPTS } from '../src/games/sketch/prompts.js';
 import { SPEED_TRIVIA_QUESTIONS } from '../src/games/speedTrivia/questions.js';
 import { ADULT_WHO_SAID_THAT_PROMPTS } from '../src/games/whoSaidThat/adultPrompts.js';
 import { WHO_SAID_THAT_PROMPTS } from '../src/games/whoSaidThat/prompts.js';
+import { ADULT_WORST_CASE_SCENARIOS } from '../src/games/worstCase/adultPrompts.js';
 import { WORST_CASE_SCENARIOS } from '../src/games/worstCase/scenarios.js';
 
 const dbUrl = process.env.DATABASE_URL ?? 'file:./prisma/dev.db';
@@ -159,8 +160,20 @@ async function main() {
   for (const text of uniqueWorstCaseScenarios) {
     await prisma.worstCaseScenario.upsert({
       where: { text },
-      update: {},
+      update: { pack: 'base' },
       create: { text, pack: 'base', active: true },
+    });
+  }
+
+  await prisma.worstCaseScenario.deleteMany({ where: { pack: 'adults' } });
+  const uniqueAdultWorstCaseScenarios = Array.from(
+    new Set(ADULT_WORST_CASE_SCENARIOS)
+  );
+  for (const text of uniqueAdultWorstCaseScenarios) {
+    await prisma.worstCaseScenario.upsert({
+      where: { text },
+      update: { pack: 'adults' },
+      create: { text, pack: 'adults', active: true },
     });
   }
 
@@ -185,7 +198,7 @@ async function main() {
   }
 
   console.log(
-    `Seeded ${QUIPLASH_PROMPTS.length} Standard & ${ADULT_QUIPLASH_PROMPTS.length} Adults Quiplash prompts, ${FIBBAGE_QUESTIONS.length} Fibbage questions, ${SPEED_TRIVIA_QUESTIONS.length} Speed Trivia questions, ${SKETCH_PROMPTS.length} Standard & ${ADULT_SKETCH_PROMPTS.length} Adults Sketch prompts, ${MOST_LIKELY_PROMPTS.length} Standard & ${ADULT_MOST_LIKELY_PROMPTS.length} Adults Most Likely prompts, ${WHO_SAID_THAT_PROMPTS.length} Standard & ${ADULT_WHO_SAID_THAT_PROMPTS.length} Adults Who Said That prompts, ${CLOSEST_WINS_QUESTIONS.length} Closest Wins questions, ${uniqueWorstCaseScenarios.length} Worst Case scenarios, ${uniqueBestCaseScenarios.length} Best Case scenarios, and ${uniqueMostLikelyHappenScenarios.length} Most Likely To Happen scenarios.`
+    `Seeded ${QUIPLASH_PROMPTS.length} Standard & ${ADULT_QUIPLASH_PROMPTS.length} Adults Quiplash prompts, ${FIBBAGE_QUESTIONS.length} Fibbage questions, ${SPEED_TRIVIA_QUESTIONS.length} Speed Trivia questions, ${SKETCH_PROMPTS.length} Standard & ${ADULT_SKETCH_PROMPTS.length} Adults Sketch prompts, ${MOST_LIKELY_PROMPTS.length} Standard & ${ADULT_MOST_LIKELY_PROMPTS.length} Adults Most Likely prompts, ${WHO_SAID_THAT_PROMPTS.length} Standard & ${ADULT_WHO_SAID_THAT_PROMPTS.length} Adults Who Said That prompts, ${CLOSEST_WINS_QUESTIONS.length} Closest Wins questions, ${uniqueWorstCaseScenarios.length} Standard & ${uniqueAdultWorstCaseScenarios.length} Adults Worst Case scenarios, ${uniqueBestCaseScenarios.length} Best Case scenarios, and ${uniqueMostLikelyHappenScenarios.length} Most Likely To Happen scenarios.`
   );
 }
 

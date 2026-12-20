@@ -6,6 +6,7 @@ import type {
 } from '@game-night/shared';
 import { getSketchPrompts } from '../../db/content.js';
 import type { GameModule, GamePlayer } from '../types.js';
+import { ADULT_DRAW_AND_PASS_PROMPTS } from './adultPrompts.js';
 
 const DRAW_DURATION_MS = 60_000;
 const GUESS_DURATION_MS = 25_000;
@@ -74,7 +75,10 @@ export const drawAndPassGame: GameModule<
 
   init(players, options) {
     const pack = options?.pack === 'adults' ? 'adults' : 'base';
-    const promptPool = shuffle(getSketchPrompts(pack));
+    const promptPool =
+      pack === 'adults'
+        ? shuffle(ADULT_DRAW_AND_PASS_PROMPTS)
+        : shuffle(getSketchPrompts('base').map((p) => p.prompt));
     const totalSteps = Math.min(players.length, 4);
 
     const chains: SketchbookChain[] = players.map((p, idx) => ({
@@ -83,7 +87,7 @@ export const drawAndPassGame: GameModule<
         {
           kind: 'PROMPT',
           authorId: null,
-          content: promptPool[idx % promptPool.length]?.prompt ?? 'A happy cat',
+          content: promptPool[idx % promptPool.length] ?? 'A happy cat',
         },
       ],
     }));

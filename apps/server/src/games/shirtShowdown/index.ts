@@ -9,6 +9,7 @@ import type {
   ShirtShowdownPlayerState,
 } from '@game-night/shared';
 import type { GameModule, GamePlayer } from '../types.js';
+import { ADULT_SHIRT_SHOWDOWN_PROMPTS } from './adultPrompts.js';
 
 const DEFAULT_ROUNDS = 1;
 const ALLOWED_ROUNDS = new Set([1, 2, 3]);
@@ -63,6 +64,9 @@ interface ShirtShowdownState {
   phase: ShirtShowdownPhase;
   round: number;
   totalRounds: number;
+  pack: string;
+  usedDrawingPrompts: string[];
+  drawingPrompts: Record<string, string[]>;
   players: GamePlayer[];
   scores: Record<string, number>;
   drawings: DrawingItem[];
@@ -85,6 +89,30 @@ function shuffle<T>(items: T[]): T[] {
     [copy[i], copy[j]] = [copy[j], copy[i]];
   }
   return copy;
+}
+
+function dealDrawingPrompts(
+  players: GamePlayer[],
+  used: string[],
+  pack: string
+): Record<string, string[]> {
+  if (pack !== 'adults') return {};
+  const usedSet = new Set(used);
+  const available = shuffle(ADULT_SHIRT_SHOWDOWN_PROMPTS.filter((p) => !usedSet.has(p)));
+  const pool =
+    available.length >= players.length * DRAWINGS_PER_PLAYER
+      ? available
+      : [...available, ...shuffle(ADULT_SHIRT_SHOWDOWN_PROMPTS)];
+
+  const result: Record<string, string[]> = {};
+  let cursor = 0;
+  for (const player of players) {
+    const slice = pool.slice(cursor, cursor + DRAWINGS_PER_PLAYER);
+    cursor += DRAWINGS_PER_PLAYER;
+    used.push(...slice);
+    result[player.id] = slice;
+  }
+  return result;
 }
 
 function dealOptions(state: ShirtShowdownState): void {
@@ -245,22 +273,33 @@ export const shirtShowdownGame: GameModule<
     minPlayers: 3,
     maxPlayers: 12,
     roundOptions: [1, 2, 3],
+    packs: [
+      { id: 'base', label: 'Standard' },
+      { id: 'adults', label: 'Adults' },
+    ],
   },
 
   init(players, options) {
     const requested = options?.totalRounds;
     const totalRounds =
       requested && ALLOWED_ROUNDS.has(requested) ? requested : DEFAULT_ROUNDS;
+    const pack = options?.pack === 'adults' ? 'adults' : 'base';
 
     const scores: Record<string, number> = {};
     for (const p of players) {
       scores[p.id] = 0;
     }
 
+    const usedDrawingPrompts: string[] = [];
+    const drawingPrompts = dealDrawingPrompts(players, usedDrawingPrompts, pack);
+
     const state: ShirtShowdownState = {
       phase: 'DRAWING',
       round: 1,
       totalRounds,
+      pack,
+      usedDrawingPrompts,
+      drawingPrompts,
       players,
       scores,
       drawings: [],
@@ -470,6 +509,11 @@ export const shirtShowdownGame: GameModule<
       state.round += 1;
       state.drawings = [];
       state.slogans = [];
+      state.drawingPrompts = dealDrawingPrompts(
+        state.players,
+        state.usedDrawingPrompts,
+        state.pack
+      );
       state.dealtDrawings = {};
       state.dealtSlogans = {};
       state.assembledShirts = {};
@@ -562,13 +606,18 @@ export const shirtShowdownGame: GameModule<
   getPlayerView(state, playerId, phaseEndsAt) {
     const nicknameById = new Map(state.players.map((p) => [p.id, p.nickname]));
 
+    const drawingsSubmitted = state.drawings.filter((d) => d.artistId === playerId).length;
     const view: ShirtShowdownPlayerState = {
       phase: state.phase,
       round: state.round,
       totalRounds: state.totalRounds,
       phaseEndsAt,
-      drawingsSubmitted: state.drawings.filter((d) => d.artistId === playerId).length,
+      drawingsSubmitted,
       drawingsRequired: DRAWINGS_PER_PLAYER,
+      drawingPrompt:
+        state.pack === 'adults'
+          ? state.drawingPrompts[playerId]?.[drawingsSubmitted]
+          : undefined,
       slogansSubmitted: state.slogans.filter((s) => s.writerId === playerId).length,
       slogansRequired: SLOGANS_PER_PLAYER,
       hasAssembled: Boolean(state.assembledShirts[playerId]),
