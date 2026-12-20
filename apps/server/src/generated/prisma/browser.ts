@@ -67,3 +67,8 @@ export type BestCaseScenario = Prisma.BestCaseScenarioModel
  * 
  */
 export type MostLikelyHappenScenario = Prisma.MostLikelyHappenScenarioModel
+/**
+ * Model TextMeBackPrompt
+ * 
+ */
+export type TextMeBackPrompt = Prisma.TextMeBackPromptModel

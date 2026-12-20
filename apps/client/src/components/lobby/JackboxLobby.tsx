@@ -17,6 +17,7 @@ const GAME_CATEGORY_MAP: Record<string, Exclude<GameFilter, 'all' | 'adults'>> =
   fibbage: 'party',
   'most-likely': 'party',
   'who-said-that': 'party',
+  'text-me-back': 'party',
   'speed-trivia': 'trivia',
   'closest-wins': 'trivia',
 };

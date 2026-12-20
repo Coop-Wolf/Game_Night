@@ -60,7 +60,8 @@ export const ModelName = {
   ClosestWinsQuestion: 'ClosestWinsQuestion',
   WorstCaseScenario: 'WorstCaseScenario',
   BestCaseScenario: 'BestCaseScenario',
-  MostLikelyHappenScenario: 'MostLikelyHappenScenario'
+  MostLikelyHappenScenario: 'MostLikelyHappenScenario',
+  TextMeBackPrompt: 'TextMeBackPrompt'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -194,6 +195,18 @@ export const MostLikelyHappenScenarioScalarFieldEnum = {
 } as const
 
 export type MostLikelyHappenScenarioScalarFieldEnum = (typeof MostLikelyHappenScenarioScalarFieldEnum)[keyof typeof MostLikelyHappenScenarioScalarFieldEnum]
+
+
+export const TextMeBackPromptScalarFieldEnum = {
+  id: 'id',
+  contact: 'contact',
+  text: 'text',
+  pack: 'pack',
+  active: 'active',
+  createdAt: 'createdAt'
+} as const
+
+export type TextMeBackPromptScalarFieldEnum = (typeof TextMeBackPromptScalarFieldEnum)[keyof typeof TextMeBackPromptScalarFieldEnum]
 
 
 export const SortOrder = {

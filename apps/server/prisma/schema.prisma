@@ -97,3 +97,12 @@ model MostLikelyHappenScenario {
   active    Boolean  @default(true)
   createdAt DateTime @default(now())
 }
+
+model TextMeBackPrompt {
+  id        Int      @id @default(autoincrement())
+  contact   String
+  text      String   @unique
+  pack      String   @default("base")
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+}

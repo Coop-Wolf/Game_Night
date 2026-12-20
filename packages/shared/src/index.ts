@@ -11,3 +11,4 @@ export * from './games/whoSaidThat.js';
 export * from './games/drawAndPass.js';
 export * from './games/closestWins.js';
 export * from './games/rankingGame.js';
+export * from './games/textMeBack.js';

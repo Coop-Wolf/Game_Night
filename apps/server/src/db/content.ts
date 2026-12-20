@@ -9,6 +9,11 @@ import { QUIPLASH_PROMPTS } from '../games/quiplash/prompts.js';
 import { ADULT_SKETCH_PROMPTS } from '../games/sketch/adultPrompts.js';
 import { SKETCH_PROMPTS } from '../games/sketch/prompts.js';
 import { SPEED_TRIVIA_QUESTIONS } from '../games/speedTrivia/questions.js';
+import { ADULT_TEXT_ME_BACK_PROMPTS } from '../games/textMeBack/adultPrompts.js';
+import {
+  TEXT_ME_BACK_PROMPTS,
+  type TextMeBackPromptItem,
+} from '../games/textMeBack/prompts.js';
 import { ADULT_WHO_SAID_THAT_PROMPTS } from '../games/whoSaidThat/adultPrompts.js';
 import { WHO_SAID_THAT_PROMPTS } from '../games/whoSaidThat/prompts.js';
 import { ADULT_WORST_CASE_SCENARIOS } from '../games/worstCase/adultPrompts.js';
@@ -95,6 +100,10 @@ let cachedWorstCaseScenariosByPack: Record<string, string[]> = {
 };
 let cachedBestCaseScenarios: string[] = [...BEST_CASE_SCENARIOS];
 let cachedMostLikelyHappenScenarios: string[] = [...MOST_LIKELY_HAPPEN_SCENARIOS];
+let cachedTextMeBackPromptsByPack: Record<string, TextMeBackPromptItem[]> = {
+  base: [...TEXT_ME_BACK_PROMPTS],
+  adults: [...ADULT_TEXT_ME_BACK_PROMPTS],
+};
 
 function parseStringArray(jsonText: string): string[] {
   try {
@@ -251,8 +260,23 @@ export async function loadContentFromDb(): Promise<void> {
     cachedMostLikelyHappenScenarios = mostLikelyHappenRows.map((s) => s.text);
   }
 
+  const textMeBackRows = await prisma.textMeBackPrompt.findMany({
+    where: { active: true },
+    select: { contact: true, text: true, pack: true },
+  });
+
+  if (textMeBackRows.length > 0) {
+    const grouped: Record<string, TextMeBackPromptItem[]> = {};
+    for (const row of textMeBackRows) {
+      if (!grouped[row.pack]) grouped[row.pack] = [];
+      grouped[row.pack].push({ contact: row.contact, text: row.text });
+    }
+    if (grouped.base?.length) cachedTextMeBackPromptsByPack.base = grouped.base;
+    if (grouped.adults?.length) cachedTextMeBackPromptsByPack.adults = grouped.adults;
+  }
+
   console.log(
-    `[db] loaded ${cachedQuiplashPromptsByPack.base.length} Standard & ${cachedQuiplashPromptsByPack.adults.length} Adults Quiplash prompts, ${cachedFibbageQuestions.length} Fibbage questions, ${cachedSpeedTriviaQuestions.length} Speed Trivia questions, ${cachedSketchPromptsByPack.base.length} Standard & ${cachedSketchPromptsByPack.adults.length} Adults Sketch prompts, ${cachedMostLikelyPromptsByPack.base.length} Standard & ${cachedMostLikelyPromptsByPack.adults.length} Adults Most Likely prompts, ${cachedWhoSaidThatPromptsByPack.base.length} Standard & ${cachedWhoSaidThatPromptsByPack.adults.length} Adults Who Said That prompts, ${cachedClosestWinsQuestions.length} Closest Wins questions, ${cachedWorstCaseScenariosByPack.base.length} Standard & ${cachedWorstCaseScenariosByPack.adults.length} Adults Worst Case scenarios, ${cachedBestCaseScenarios.length} Best Case scenarios, and ${cachedMostLikelyHappenScenarios.length} Most Likely To Happen scenarios`
+    `[db] loaded ${cachedQuiplashPromptsByPack.base.length} Standard & ${cachedQuiplashPromptsByPack.adults.length} Adults Quiplash prompts, ${cachedFibbageQuestions.length} Fibbage questions, ${cachedSpeedTriviaQuestions.length} Speed Trivia questions, ${cachedSketchPromptsByPack.base.length} Standard & ${cachedSketchPromptsByPack.adults.length} Adults Sketch prompts, ${cachedMostLikelyPromptsByPack.base.length} Standard & ${cachedMostLikelyPromptsByPack.adults.length} Adults Most Likely prompts, ${cachedWhoSaidThatPromptsByPack.base.length} Standard & ${cachedWhoSaidThatPromptsByPack.adults.length} Adults Who Said That prompts, ${cachedClosestWinsQuestions.length} Closest Wins questions, ${cachedWorstCaseScenariosByPack.base.length} Standard & ${cachedWorstCaseScenariosByPack.adults.length} Adults Worst Case scenarios, ${cachedBestCaseScenarios.length} Best Case scenarios, ${cachedMostLikelyHappenScenarios.length} Most Likely To Happen scenarios, and ${cachedTextMeBackPromptsByPack.base.length} Standard & ${cachedTextMeBackPromptsByPack.adults.length} Adults Text Me Back prompts`
   );
 }
 
@@ -294,4 +318,8 @@ export function getBestCaseScenarios(): string[] {
 
 export function getMostLikelyHappenScenarios(): string[] {
   return cachedMostLikelyHappenScenarios;
+}
+
+export function getTextMeBackPrompts(pack = 'base'): TextMeBackPromptItem[] {
+  return cachedTextMeBackPromptsByPack[pack] ?? cachedTextMeBackPromptsByPack.base;
 }

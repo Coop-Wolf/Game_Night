@@ -10,6 +10,7 @@ import { quiplashGame } from './quiplash/index.js';
 import { shirtShowdownGame } from './shirtShowdown/index.js';
 import { sketchGame } from './sketch/index.js';
 import { speedTriviaGame } from './speedTrivia/index.js';
+import { textMeBackGame } from './textMeBack/index.js';
 import { whoSaidThatGame } from './whoSaidThat/index.js';
 import { worstCaseGame } from './worstCase/index.js';
 
@@ -27,6 +28,7 @@ const games = new Map<string, GameModule<any, any, any, any>>([
   [worstCaseGame.meta.id, worstCaseGame],
   [bestCaseGame.meta.id, bestCaseGame],
   [mostLikelyHappenGame.meta.id, mostLikelyHappenGame],
+  [textMeBackGame.meta.id, textMeBackGame],
 ]);
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any

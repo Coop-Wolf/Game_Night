@@ -406,7 +406,8 @@ export const ModelName = {
   ClosestWinsQuestion: 'ClosestWinsQuestion',
   WorstCaseScenario: 'WorstCaseScenario',
   BestCaseScenario: 'BestCaseScenario',
-  MostLikelyHappenScenario: 'MostLikelyHappenScenario'
+  MostLikelyHappenScenario: 'MostLikelyHappenScenario',
+  TextMeBackPrompt: 'TextMeBackPrompt'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -422,7 +423,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "quiplashPrompt" | "fibbageQuestion" | "speedTriviaQuestion" | "sketchPrompt" | "mostLikelyPrompt" | "whoSaidThatPrompt" | "closestWinsQuestion" | "worstCaseScenario" | "bestCaseScenario" | "mostLikelyHappenScenario"
+    modelProps: "quiplashPrompt" | "fibbageQuestion" | "speedTriviaQuestion" | "sketchPrompt" | "mostLikelyPrompt" | "whoSaidThatPrompt" | "closestWinsQuestion" | "worstCaseScenario" | "bestCaseScenario" | "mostLikelyHappenScenario" | "textMeBackPrompt"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1166,6 +1167,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    TextMeBackPrompt: {
+      payload: Prisma.$TextMeBackPromptPayload<ExtArgs>
+      fields: Prisma.TextMeBackPromptFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.TextMeBackPromptFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TextMeBackPromptPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.TextMeBackPromptFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TextMeBackPromptPayload>
+        }
+        findFirst: {
+          args: Prisma.TextMeBackPromptFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TextMeBackPromptPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.TextMeBackPromptFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TextMeBackPromptPayload>
+        }
+        findMany: {
+          args: Prisma.TextMeBackPromptFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TextMeBackPromptPayload>[]
+        }
+        create: {
+          args: Prisma.TextMeBackPromptCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TextMeBackPromptPayload>
+        }
+        createMany: {
+          args: Prisma.TextMeBackPromptCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.TextMeBackPromptCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TextMeBackPromptPayload>[]
+        }
+        delete: {
+          args: Prisma.TextMeBackPromptDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TextMeBackPromptPayload>
+        }
+        update: {
+          args: Prisma.TextMeBackPromptUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TextMeBackPromptPayload>
+        }
+        deleteMany: {
+          args: Prisma.TextMeBackPromptDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.TextMeBackPromptUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.TextMeBackPromptUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TextMeBackPromptPayload>[]
+        }
+        upsert: {
+          args: Prisma.TextMeBackPromptUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TextMeBackPromptPayload>
+        }
+        aggregate: {
+          args: Prisma.TextMeBackPromptAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTextMeBackPrompt>
+        }
+        groupBy: {
+          args: Prisma.TextMeBackPromptGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TextMeBackPromptGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.TextMeBackPromptCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TextMeBackPromptCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1320,6 +1395,18 @@ export const MostLikelyHappenScenarioScalarFieldEnum = {
 } as const
 
 export type MostLikelyHappenScenarioScalarFieldEnum = (typeof MostLikelyHappenScenarioScalarFieldEnum)[keyof typeof MostLikelyHappenScenarioScalarFieldEnum]
+
+
+export const TextMeBackPromptScalarFieldEnum = {
+  id: 'id',
+  contact: 'contact',
+  text: 'text',
+  pack: 'pack',
+  active: 'active',
+  createdAt: 'createdAt'
+} as const
+
+export type TextMeBackPromptScalarFieldEnum = (typeof TextMeBackPromptScalarFieldEnum)[keyof typeof TextMeBackPromptScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -1531,6 +1618,7 @@ export type GlobalOmitConfig = {
   worstCaseScenario?: Prisma.WorstCaseScenarioOmit
   bestCaseScenario?: Prisma.BestCaseScenarioOmit
   mostLikelyHappenScenario?: Prisma.MostLikelyHappenScenarioOmit
+  textMeBackPrompt?: Prisma.TextMeBackPromptOmit
 }
 
 /* Types for Logging */

@@ -11,6 +11,8 @@ import { QUIPLASH_PROMPTS } from '../src/games/quiplash/prompts.js';
 import { ADULT_SKETCH_PROMPTS } from '../src/games/sketch/adultPrompts.js';
 import { SKETCH_PROMPTS } from '../src/games/sketch/prompts.js';
 import { SPEED_TRIVIA_QUESTIONS } from '../src/games/speedTrivia/questions.js';
+import { ADULT_TEXT_ME_BACK_PROMPTS } from '../src/games/textMeBack/adultPrompts.js';
+import { TEXT_ME_BACK_PROMPTS } from '../src/games/textMeBack/prompts.js';
 import { ADULT_WHO_SAID_THAT_PROMPTS } from '../src/games/whoSaidThat/adultPrompts.js';
 import { WHO_SAID_THAT_PROMPTS } from '../src/games/whoSaidThat/prompts.js';
 import { ADULT_WORST_CASE_SCENARIOS } from '../src/games/worstCase/adultPrompts.js';
@@ -197,8 +199,24 @@ async function main() {
     });
   }
 
+  for (const p of TEXT_ME_BACK_PROMPTS) {
+    await prisma.textMeBackPrompt.upsert({
+      where: { text: p.text },
+      update: { contact: p.contact, pack: 'base' },
+      create: { contact: p.contact, text: p.text, pack: 'base', active: true },
+    });
+  }
+
+  for (const p of ADULT_TEXT_ME_BACK_PROMPTS) {
+    await prisma.textMeBackPrompt.upsert({
+      where: { text: p.text },
+      update: { contact: p.contact, pack: 'adults' },
+      create: { contact: p.contact, text: p.text, pack: 'adults', active: true },
+    });
+  }
+
   console.log(
-    `Seeded ${QUIPLASH_PROMPTS.length} Standard & ${ADULT_QUIPLASH_PROMPTS.length} Adults Quiplash prompts, ${FIBBAGE_QUESTIONS.length} Fibbage questions, ${SPEED_TRIVIA_QUESTIONS.length} Speed Trivia questions, ${SKETCH_PROMPTS.length} Standard & ${ADULT_SKETCH_PROMPTS.length} Adults Sketch prompts, ${MOST_LIKELY_PROMPTS.length} Standard & ${ADULT_MOST_LIKELY_PROMPTS.length} Adults Most Likely prompts, ${WHO_SAID_THAT_PROMPTS.length} Standard & ${ADULT_WHO_SAID_THAT_PROMPTS.length} Adults Who Said That prompts, ${CLOSEST_WINS_QUESTIONS.length} Closest Wins questions, ${uniqueWorstCaseScenarios.length} Standard & ${uniqueAdultWorstCaseScenarios.length} Adults Worst Case scenarios, ${uniqueBestCaseScenarios.length} Best Case scenarios, and ${uniqueMostLikelyHappenScenarios.length} Most Likely To Happen scenarios.`
+    `Seeded ${QUIPLASH_PROMPTS.length} Standard & ${ADULT_QUIPLASH_PROMPTS.length} Adults Quiplash prompts, ${FIBBAGE_QUESTIONS.length} Fibbage questions, ${SPEED_TRIVIA_QUESTIONS.length} Speed Trivia questions, ${SKETCH_PROMPTS.length} Standard & ${ADULT_SKETCH_PROMPTS.length} Adults Sketch prompts, ${MOST_LIKELY_PROMPTS.length} Standard & ${ADULT_MOST_LIKELY_PROMPTS.length} Adults Most Likely prompts, ${WHO_SAID_THAT_PROMPTS.length} Standard & ${ADULT_WHO_SAID_THAT_PROMPTS.length} Adults Who Said That prompts, ${CLOSEST_WINS_QUESTIONS.length} Closest Wins questions, ${uniqueWorstCaseScenarios.length} Standard & ${uniqueAdultWorstCaseScenarios.length} Adults Worst Case scenarios, ${uniqueBestCaseScenarios.length} Best Case scenarios, ${uniqueMostLikelyHappenScenarios.length} Most Likely To Happen scenarios, and ${TEXT_ME_BACK_PROMPTS.length} Standard & ${ADULT_TEXT_ME_BACK_PROMPTS.length} Adults Text Me Back prompts.`
   );
 }
 

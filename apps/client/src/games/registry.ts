@@ -17,6 +17,8 @@ import { SketchHostScreen } from './sketch/HostScreen';
 import { SketchPlayerScreen } from './sketch/PlayerScreen';
 import { SpeedTriviaHostScreen } from './speedTrivia/HostScreen';
 import { SpeedTriviaPlayerScreen } from './speedTrivia/PlayerScreen';
+import { TextMeBackHostScreen } from './textMeBack/HostScreen';
+import { TextMeBackPlayerScreen } from './textMeBack/PlayerScreen';
 import { WhoSaidThatHostScreen } from './whoSaidThat/HostScreen';
 import { WhoSaidThatPlayerScreen } from './whoSaidThat/PlayerScreen';
 
@@ -86,6 +88,10 @@ const gameUIRegistry: Record<string, RegisteredGameUI> = {
   'most-likely-happen': {
     HostScreen: RankingGameHostScreen,
     PlayerScreen: RankingGamePlayerScreen,
+  },
+  'text-me-back': {
+    HostScreen: TextMeBackHostScreen,
+    PlayerScreen: TextMeBackPlayerScreen,
   },
 };
 
