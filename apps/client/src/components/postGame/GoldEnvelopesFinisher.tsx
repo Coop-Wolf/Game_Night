@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { PlayerPublic } from '@game-night/shared';
 import { soundEngine } from '../../audio/soundEngine';
-import { PLAYER_COLOR_STYLES } from '../PlayerBadge';
+import { AvatarIcon, PLAYER_COLOR_STYLES } from '../PlayerBadge';
 import type { PostGameProps } from './types';
 
 const CONFETTI_PIECES = Array.from({ length: 42 }, (_, idx) => {
@@ -55,13 +55,13 @@ function EnvelopeCard({ place, player, opened }: EnvelopeCardProps) {
             {subtitle}
           </p>
           <div
-            className={`flex h-20 w-20 items-center justify-center rounded-full border-4 text-4xl ${colorStyle.bg} ${
+            className={`flex h-20 w-20 items-center justify-center overflow-hidden rounded-full border-4 p-0.5 ${colorStyle.bg} ${
               place === 1
                 ? 'border-amber-400 shadow-[0_0_25px_rgba(251,191,36,0.4)]'
                 : colorStyle.ring
             }`}
           >
-            {player.avatar}
+            <AvatarIcon avatar={player.avatar} alt={player.nickname} />
           </div>
           <p className="mt-3 text-xl font-black text-white">{player.nickname}</p>
           <p className="font-mono text-sm font-extrabold text-amber-300 mt-0.5">
@@ -225,7 +225,7 @@ export function GoldEnvelopesFinisher({
               >
                 <span className="flex items-center gap-2 text-slate-200 font-semibold">
                   <span className="font-mono text-xs text-slate-500">#{idx + 4}</span>
-                  <span>{player.avatar}</span>
+                  <AvatarIcon avatar={player.avatar} alt={player.nickname} className="h-6 w-6" />
                   <span>{player.nickname}</span>
                 </span>
                 <span className="font-mono font-bold text-slate-300">

@@ -35,6 +35,7 @@ export interface SpeedTriviaHostState {
   leaderName?: string;
   categoryChoices?: string[];
   question?: string;
+  imageUrl?: string;
   options?: SpeedTriviaOption[];
   submittedCount: number;
   totalExpected: number;
@@ -57,6 +58,7 @@ export interface SpeedTriviaPlayerState {
   leaderName?: string;
   categoryChoices?: string[];
   question?: string;
+  imageUrl?: string;
   options?: SpeedTriviaOption[];
   hasAnswered: boolean;
   lastResult?: {

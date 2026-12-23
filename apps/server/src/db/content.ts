@@ -35,6 +35,7 @@ export interface SpeedTriviaQuestionItem {
   prompt: string;
   answer: string;
   wrongChoices: string[];
+  imageUrl?: string;
 }
 
 export interface SketchPromptItem {
@@ -58,6 +59,10 @@ let cachedFibbageQuestions: FibbageQuestionItem[] = FIBBAGE_QUESTIONS.map((q, id
   id: idx + 1,
   ...q,
 }));
+const SPEED_TRIVIA_IMAGE_BY_PROMPT = new Map<string, string>(
+  SPEED_TRIVIA_QUESTIONS.filter((q) => q.imageUrl).map((q) => [q.prompt, q.imageUrl!])
+);
+
 let cachedSpeedTriviaQuestions: SpeedTriviaQuestionItem[] = SPEED_TRIVIA_QUESTIONS.map(
   (q, idx) => ({
     id: idx + 1,
@@ -65,6 +70,7 @@ let cachedSpeedTriviaQuestions: SpeedTriviaQuestionItem[] = SPEED_TRIVIA_QUESTIO
     prompt: q.prompt,
     answer: q.answer,
     wrongChoices: [...q.wrongChoices],
+    imageUrl: q.imageUrl,
   })
 );
 let cachedSketchPromptsByPack: Record<string, SketchPromptItem[]> = {
@@ -163,6 +169,7 @@ export async function loadContentFromDb(): Promise<void> {
       prompt: q.prompt,
       answer: q.answer,
       wrongChoices: parseStringArray(q.choices),
+      imageUrl: SPEED_TRIVIA_IMAGE_BY_PROMPT.get(q.prompt),
     }));
   }
 

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { soundEngine } from '../../audio/soundEngine';
-import { PLAYER_COLOR_STYLES } from '../PlayerBadge';
+import { AvatarIcon, PLAYER_COLOR_STYLES } from '../PlayerBadge';
 import type { PostGameProps } from './types';
 
 const CONFETTI_PIECES = Array.from({ length: 42 }, (_, idx) => {
@@ -170,7 +170,7 @@ export function RocketLaunchFinisher({
                   </span>
                 )}
                 <div
-                  className={`flex h-12 w-12 items-center justify-center rounded-full border-2 text-2xl ${
+                  className={`flex h-12 w-12 items-center justify-center overflow-hidden rounded-full border-2 p-0.5 ${
                     colorStyle.bg
                   } ${
                     isWinner
@@ -178,7 +178,7 @@ export function RocketLaunchFinisher({
                       : colorStyle.ring
                   }`}
                 >
-                  {player.avatar}
+                  <AvatarIcon avatar={player.avatar} alt={player.nickname} />
                 </div>
                 <span className="text-2xl mt-1">🚀</span>
                 {countdown === 0 && !finished && (

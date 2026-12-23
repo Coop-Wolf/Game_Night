@@ -6,7 +6,7 @@ import {
   type PlayerColor,
   type PlayerRoomState,
 } from '@game-night/shared';
-import { PLAYER_COLOR_STYLES, PlayerBadge } from '../components/PlayerBadge';
+import { AvatarIcon, PLAYER_COLOR_STYLES, PlayerBadge } from '../components/PlayerBadge';
 import { GamePauseProvider } from '../context/GamePauseContext';
 import { getGameUI } from '../games/registry';
 import { useSyncedTimers } from '../hooks/useSyncedTimers';
@@ -231,7 +231,7 @@ export function PlayerView() {
                           key={p.id}
                           className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-medium ${c.ring} ${c.bg} text-white`}
                         >
-                          <span>{p.avatar}</span>
+                          <AvatarIcon avatar={p.avatar} alt={p.nickname} className="h-5 w-5" />
                           <span>{p.nickname}</span>
                         </span>
                       );
@@ -299,19 +299,20 @@ export function PlayerView() {
 
           <div className="space-y-2">
             <span className="block text-sm font-medium text-slate-300">Avatar</span>
-            <div className="grid grid-cols-6 gap-2">
-              {PLAYER_AVATARS.map((emoji) => (
+            <div className="grid grid-cols-5 gap-2">
+              {PLAYER_AVATARS.map((avatarId) => (
                 <button
-                  key={emoji}
+                  key={avatarId}
                   type="button"
-                  onClick={() => setStyle((s) => ({ ...s, avatar: emoji }))}
-                  className={`rounded-xl border py-2 text-xl transition ${
-                    style.avatar === emoji
+                  title={avatarId}
+                  onClick={() => setStyle((s) => ({ ...s, avatar: avatarId }))}
+                  className={`flex items-center justify-center rounded-xl border p-1.5 transition ${
+                    style.avatar === avatarId
                       ? 'border-white bg-slate-800 scale-105'
                       : 'border-slate-800 bg-slate-950/70 opacity-75 hover:opacity-100'
                   }`}
                 >
-                  {emoji}
+                  <AvatarIcon avatar={avatarId} className="h-11 w-11" />
                 </button>
               ))}
             </div>

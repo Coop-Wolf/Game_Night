@@ -18,7 +18,7 @@ import { SPEED_TRIVIA_CATEGORIES } from './questions.js';
 const DEFAULT_ROUNDS = 5;
 const ALLOWED_ROUNDS = new Set([3, 5, 10]);
 const CATEGORY_SELECT_DURATION_MS = 15_000;
-const QUESTION_DURATION_MS = 20_000;
+const QUESTION_DURATION_MS = 30_000;
 const REVEAL_DURATION_MS = 7_000;
 const SCOREBOARD_DURATION_MS = 6_000;
 const BASE_CORRECT_POINTS = 500;
@@ -340,11 +340,13 @@ export const speedTriviaGame: GameModule<
 
     if (state.phase === 'QUESTION' && state.currentQuestion) {
       view.question = state.currentQuestion.prompt;
+      view.imageUrl = state.currentQuestion.imageUrl;
       view.options = state.options.map((o) => ({ id: o.id, text: o.text }));
     }
 
     if (state.phase === 'ANSWER_REVEAL' && state.currentQuestion) {
       view.question = state.currentQuestion.prompt;
+      view.imageUrl = state.currentQuestion.imageUrl;
       const correctOption = state.options.find((o) => o.isCorrect);
       view.reveal = {
         correctOptionId: correctOption?.id ?? '',
@@ -393,6 +395,7 @@ export const speedTriviaGame: GameModule<
 
     if (state.phase === 'QUESTION' && state.currentQuestion) {
       view.question = state.currentQuestion.prompt;
+      view.imageUrl = state.currentQuestion.imageUrl;
       view.options = state.options.map((o) => ({ id: o.id, text: o.text }));
     }
 

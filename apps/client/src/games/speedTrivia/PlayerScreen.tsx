@@ -66,6 +66,17 @@ export function SpeedTriviaPlayerScreen({
           <p className="text-xs uppercase tracking-wider text-amber-400">{gameState.category}</p>
           <p className="text-base font-bold text-white">{gameState.question}</p>
 
+          {gameState.imageUrl && (
+            <div className="mx-auto flex h-36 w-36 items-center justify-center rounded-xl border border-slate-700 bg-slate-950 p-3">
+              <img
+                src={gameState.imageUrl}
+                alt="Mystery logo"
+                className="h-full w-full object-contain select-none"
+                draggable={false}
+              />
+            </div>
+          )}
+
           {gameState.hasAnswered ? (
             <div className="rounded-xl bg-slate-950/70 border border-slate-800 p-6 text-center">
               <p className="font-semibold text-emerald-400">Answer locked in!</p>

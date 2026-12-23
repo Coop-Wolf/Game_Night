@@ -92,6 +92,17 @@ export function SpeedTriviaHostScreen({
             {gameState.question}
           </h2>
 
+          {gameState.imageUrl && (
+            <div className="mx-auto flex h-48 w-48 items-center justify-center rounded-2xl border border-slate-700 bg-slate-950 p-4 shadow-inner">
+              <img
+                src={gameState.imageUrl}
+                alt="Mystery logo"
+                className="h-full w-full object-contain select-none"
+                draggable={false}
+              />
+            </div>
+          )}
+
           <div className="grid gap-3 md:grid-cols-2">
             {gameState.options.map((opt, idx) => (
               <div
@@ -111,6 +122,17 @@ export function SpeedTriviaHostScreen({
       {gameState.phase === 'ANSWER_REVEAL' && gameState.reveal && (
         <section className="rounded-2xl border border-slate-800 bg-slate-900/80 p-8 space-y-6">
           <h2 className="text-center text-2xl font-bold text-slate-300">{gameState.question}</h2>
+
+          {gameState.imageUrl && (
+            <div className="mx-auto flex h-32 w-32 items-center justify-center rounded-2xl border border-slate-700 bg-slate-950 p-3">
+              <img
+                src={gameState.imageUrl}
+                alt="Mystery logo"
+                className="h-full w-full object-contain select-none"
+                draggable={false}
+              />
+            </div>
+          )}
 
           {gameState.reveal.fastestCorrectName && (
             <p className="text-center text-sm font-semibold text-amber-400">

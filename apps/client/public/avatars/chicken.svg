@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <rect width="256" height="256" fill="#1e293b"/>
+  <circle cx="128" cy="128" r="102" fill="#fef3c7" stroke="#0f172a" stroke-width="10"/>
+  <circle cx="128" cy="128" r="92" fill="none" stroke="#312e81" stroke-width="6"/>
+  <!-- Red Comb -->
+  <path d="M98 76 C92 48, 114 40, 120 58 C126 36, 150 38, 148 62 C160 48, 174 62, 158 82 Z" fill="#ef4444" stroke="#0f172a" stroke-width="6" stroke-linejoin="round"/>
+  <!-- Body/Neck -->
+  <path d="M74 205 C78 164, 96 150, 128 150 C160 150, 178 164, 182 205" fill="#ffffff" stroke="#0f172a" stroke-width="7" stroke-linecap="round"/>
+  <!-- Head -->
+  <ellipse cx="128" cy="122" rx="46" ry="44" fill="#ffffff" stroke="#0f172a" stroke-width="7"/>
+  <!-- Shading -->
+  <path d="M88 134 C92 154, 112 162, 134 162 C154 162, 168 150, 172 134 C162 148, 144 154, 126 154 C108 154, 96 146, 88 134 Z" fill="#e2e8f0"/>
+  <!-- Wattle -->
+  <path d="M118 144 C112 164, 128 172, 136 158 C142 170, 154 160, 144 142 Z" fill="#ef4444" stroke="#0f172a" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Eyes -->
+  <ellipse cx="110" cy="112" rx="14" ry="17" fill="#ffffff" stroke="#0f172a" stroke-width="5"/>
+  <ellipse cx="146" cy="112" rx="14" ry="17" fill="#ffffff" stroke="#0f172a" stroke-width="5"/>
+  <circle cx="113" cy="113" r="7" fill="#0f172a"/>
+  <circle cx="143" cy="113" r="7" fill="#0f172a"/>
+  <circle cx="115" cy="110" r="2.5" fill="#ffffff"/>
+  <circle cx="145" cy="110" r="2.5" fill="#ffffff"/>
+  <!-- Eyebrows -->
+  <path d="M96 92 L120 96" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/>
+  <path d="M138 96 L160 90" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/>
+  <!-- Beak -->
+  <path d="M114 128 L156 132 L126 146 Z" fill="#f59e0b" stroke="#0f172a" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M118 135 L146 134" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

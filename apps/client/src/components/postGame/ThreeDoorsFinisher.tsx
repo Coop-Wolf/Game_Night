@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { PlayerPublic } from '@game-night/shared';
 import { soundEngine } from '../../audio/soundEngine';
-import { PLAYER_COLOR_STYLES } from '../PlayerBadge';
+import { AvatarIcon, PLAYER_COLOR_STYLES } from '../PlayerBadge';
 import type { PostGameProps } from './types';
 
 const CONFETTI_PIECES = Array.from({ length: 42 }, (_, idx) => {
@@ -102,9 +102,9 @@ function DoorSlot({ place, player, openLevel, knocking }: DoorSlotProps) {
             <div className="flex flex-col items-center animate-fadeIn">
               <span className="text-3xl mb-1">{placeConfig.medal}</span>
               <div
-                className={`flex h-20 w-20 items-center justify-center rounded-full border-4 text-4xl ${colorStyle.bg} ${placeConfig.ring}`}
+                className={`flex h-20 w-20 items-center justify-center overflow-hidden rounded-full border-4 p-0.5 ${colorStyle.bg} ${placeConfig.ring}`}
               >
-                {player.avatar}
+                <AvatarIcon avatar={player.avatar} alt={player.nickname} />
               </div>
               <p className="mt-3 text-xl font-black text-white tracking-tight">
                 {player.nickname}
@@ -376,7 +376,7 @@ export function ThreeDoorsFinisher({
               >
                 <span className="flex items-center gap-2 text-slate-200 font-semibold">
                   <span className="font-mono text-xs text-slate-500">#{idx + 4}</span>
-                  <span>{player.avatar}</span>
+                  <AvatarIcon avatar={player.avatar} alt={player.nickname} className="h-6 w-6" />
                   <span>{player.nickname}</span>
                 </span>
                 <span className="font-mono font-bold text-slate-300">

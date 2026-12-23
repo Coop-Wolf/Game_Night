@@ -3,6 +3,7 @@ export interface SeedSpeedTriviaQuestion {
   prompt: string;
   answer: string;
   wrongChoices: [string, string, string];
+  imageUrl?: string;
 }
 
 export const GENERAL_TRIVIA_QUESTIONS: SeedSpeedTriviaQuestion[] = [

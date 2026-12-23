@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { soundEngine } from '../../audio/soundEngine';
-import { PLAYER_COLOR_STYLES } from '../PlayerBadge';
+import { AvatarIcon, PLAYER_COLOR_STYLES } from '../PlayerBadge';
 import type { PostGameProps } from './types';
 
 const CONFETTI_PIECES = Array.from({ length: 42 }, (_, idx) => {
@@ -147,11 +147,11 @@ export function ArcadeRaceFinisher({
               )}
 
               <div
-                className={`mb-2 flex h-12 w-12 items-center justify-center rounded-full border-2 text-2xl ${
+                className={`mb-2 flex h-12 w-12 items-center justify-center overflow-hidden rounded-full border-2 p-0.5 ${
                   colorStyle.bg
                 } ${isWinner ? 'border-amber-400 shadow-[0_0_24px_rgba(251,191,36,0.5)]' : colorStyle.ring}`}
               >
-                {player.avatar}
+                <AvatarIcon avatar={player.avatar} alt={player.nickname} />
               </div>
 
               <span className="font-mono text-sm font-black text-cyan-300 mb-1.5">

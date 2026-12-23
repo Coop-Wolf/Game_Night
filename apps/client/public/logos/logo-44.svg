@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="24" fill="#0f172a"/>
+  
+    <clipPath id="bmw44"><circle cx="100" cy="100" r="50"/></clipPath>
+    <g clip-path="url(#bmw44)">
+      <rect x="50" y="50" width="50" height="50" fill="#0066B1"/>
+      <rect x="100" y="50" width="50" height="50" fill="#ffffff"/>
+      <rect x="50" y="100" width="50" height="50" fill="#ffffff"/>
+      <rect x="100" y="100" width="50" height="50" fill="#0066B1"/>
+    </g>
+    <circle cx="100" cy="100" r="50" fill="none" stroke="#94a3b8" stroke-width="4"/>
+  
+</svg>

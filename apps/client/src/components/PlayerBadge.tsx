@@ -53,7 +53,71 @@ export const PLAYER_COLOR_STYLES: Record<
     swatch: 'bg-pink-500',
     text: 'text-pink-300',
   },
+  teal: {
+    ring: 'border-teal-500/60',
+    bg: 'bg-teal-500/20',
+    swatch: 'bg-teal-500',
+    text: 'text-teal-300',
+  },
+  lime: {
+    ring: 'border-lime-500/60',
+    bg: 'bg-lime-500/20',
+    swatch: 'bg-lime-500',
+    text: 'text-lime-300',
+  },
+  sky: {
+    ring: 'border-sky-500/60',
+    bg: 'bg-sky-500/20',
+    swatch: 'bg-sky-500',
+    text: 'text-sky-300',
+  },
+  blue: {
+    ring: 'border-blue-500/60',
+    bg: 'bg-blue-500/20',
+    swatch: 'bg-blue-500',
+    text: 'text-blue-300',
+  },
+  red: {
+    ring: 'border-red-500/60',
+    bg: 'bg-red-500/20',
+    swatch: 'bg-red-500',
+    text: 'text-red-300',
+  },
+  fuchsia: {
+    ring: 'border-fuchsia-500/60',
+    bg: 'bg-fuchsia-500/20',
+    swatch: 'bg-fuchsia-500',
+    text: 'text-fuchsia-300',
+  },
+  yellow: {
+    ring: 'border-yellow-500/60',
+    bg: 'bg-yellow-500/20',
+    swatch: 'bg-yellow-500',
+    text: 'text-yellow-300',
+  },
 };
+
+const SVG_AVATARS = new Set(['chicken']);
+
+export function AvatarIcon({
+  avatar,
+  alt,
+  className = 'h-full w-full',
+}: {
+  avatar: string;
+  alt?: string;
+  className?: string;
+}) {
+  const ext = SVG_AVATARS.has(avatar) ? 'svg' : 'jpg';
+  return (
+    <img
+      src={`/avatars/${avatar}.${ext}`}
+      alt={alt ?? avatar}
+      className={`rounded-full object-cover ${className}`}
+      draggable={false}
+    />
+  );
+}
 
 const PlayersContext = createContext<Map<string, PlayerPublic>>(new Map());
 
@@ -86,16 +150,16 @@ export function PlayerBadge({
   const playersMap = useContext(PlayersContext);
   const found = playerId ? playersMap.get(playerId) : undefined;
 
-  const avatar = avatarProp ?? found?.avatar ?? '🦊';
+  const avatar = avatarProp ?? found?.avatar ?? 'fox';
   const color = colorProp ?? found?.color ?? 'indigo';
   const style = PLAYER_COLOR_STYLES[color] ?? PLAYER_COLOR_STYLES.indigo;
 
   const avatarBoxClass =
     size === 'sm'
-      ? 'h-7 w-7 text-sm'
+      ? 'h-7 w-7'
       : size === 'lg'
-        ? 'h-10 w-10 text-xl'
-        : 'h-8 w-8 text-base';
+        ? 'h-10 w-10'
+        : 'h-8 w-8';
 
   const nameClass =
     size === 'sm'
@@ -107,9 +171,9 @@ export function PlayerBadge({
   return (
     <span className="inline-flex items-center gap-2.5 min-w-0">
       <span
-        className={`inline-flex shrink-0 items-center justify-center rounded-full border ${style.ring} ${style.bg} ${avatarBoxClass}`}
+        className={`inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full border p-0.5 ${style.ring} ${style.bg} ${avatarBoxClass}`}
       >
-        {avatar}
+        <AvatarIcon avatar={avatar} alt={name} />
       </span>
       <span className={`truncate ${nameClass}`}>{name}</span>
     </span>

@@ -1,16 +1,19 @@
 export const PLAYER_AVATARS = [
-  '🦊',
-  '🐸',
-  '🐼',
-  '🐙',
-  '🦁',
-  '🦄',
-  '🦖',
-  '🐧',
-  '🤖',
-  '👾',
-  '🐝',
-  '🌮',
+  'cow',
+  'fox',
+  'frog',
+  'panda',
+  'turtle',
+  'burger',
+  'pizza',
+  'crab',
+  'chicken',
+  'tree',
+  'saber-tooth-tiger',
+  'octopus',
+  'robot',
+  'alien',
+  'taco',
 ] as const;
 
 export const PLAYER_COLORS = [
@@ -22,6 +25,13 @@ export const PLAYER_COLORS = [
   'purple',
   'orange',
   'pink',
+  'teal',
+  'lime',
+  'sky',
+  'blue',
+  'red',
+  'fuchsia',
+  'yellow',
 ] as const;
 
 export type PlayerColor = (typeof PLAYER_COLORS)[number];
