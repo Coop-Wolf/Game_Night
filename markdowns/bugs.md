@@ -1,0 +1,1 @@
+Make sure the times are in sync for trivia game and most likely game
